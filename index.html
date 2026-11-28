@@ -15,178 +15,7 @@
   <meta property="og:image:alt" content="IBLoud IVXX Story Lab project artwork">
   
   
-  <style>
-    :root {
-      color-scheme: dark;
-      /* "Everything's Strange Here" — Contaminated Signal Palette */
-      --bg: #050606;
-      --panel: #0b1110;
-      --line: #1c3430;
-      --ink: #f3fff7;
-      --muted: #b0c8c0;
-      --acid: #72ff79;
-      --cyan: #25d7ff;
-      --daylight: #9ed9e8;
-      --yellow: #f3df8a;
-      --notice-bg: #08100e;
-      --acid-rgb: 114, 255, 121;
-      --cyan-rgb: 37, 215, 255;
-    }
-
-    /* === Texture System === */
-
-    /* Film grain overlay on body */
-    body::before {
-      content: '';
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 9999;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
-      opacity: 0.035;
-      mix-blend-mode: overlay;
-    }
-
-    /* Panels: dark green gradient instead of flat */
-    .card, .oracle-card, .spread-card {
-      background: linear-gradient(160deg, #0c211b 0%, #07160f 100%);
-    }
-
-    /* Headings: slight letter misalignment for typewriter feel */
-    h1 {
-      text-shadow: 1px 0 0 rgba(16,191,238,0.25), -1px 0 0 rgba(32,242,107,0.15);
-      letter-spacing: -.06em;
-    }
-    h2 {
-      text-shadow: 0.5px 0 0 rgba(16,191,238,0.18);
-    }
-
-    /* Chromatic separation on section eyebrows */
-    .eyebrow {
-      color: var(--cyan);
-      text-shadow: 1px 0 0 rgba(32,242,107,0.4), -1px 0 0 rgba(16,191,238,0.3);
-      letter-spacing: .16em;
-    }
-
-    /* Links and card numbers: radioactive green */
-    a { color: var(--acid); }
-    .oracle-card .num, .beat::before { color: var(--acid); }
-
-    /* Active/hover borders: cyan glow */
-    .oracle-card:hover {
-      border-color: var(--cyan);
-      box-shadow: 0 0 12px rgba(16,191,238,0.2), 0 0 2px rgba(16,191,238,0.4);
-    }
-    .spread-card.bold {
-      border-color: var(--acid);
-      box-shadow: 0 0 10px rgba(32,242,107,0.15);
-    }
-
-    /* CTA button: acid green */
-    .cta {
-      border-color: var(--acid);
-      color: var(--acid);
-    }
-    .cta:hover {
-      background: rgba(32,242,107,0.08);
-      box-shadow: 0 0 14px rgba(32,242,107,0.2);
-    }
-
-    /* Video embed: cyan glow */
-    .oracle-video {
-      box-shadow: 0 0 40px rgba(16,191,238,0.12);
-    }
-
-    /* VHS scan lines: tinted toward green-black */
-    .vhs-overlay {
-      background:
-        linear-gradient(rgba(6,19,15,0) 50%, rgba(0,0,0,0.25) 50%),
-        linear-gradient(90deg, rgba(16,191,238,0.025), rgba(32,242,107,0.015), rgba(0,0,0,0.03));
-      background-size: 100% 3px, 4px 100%;
-      opacity: 0.7;
-    }
-
-    /* Daylight yellow — apply manually to breakthrough/human sections */
-    .daylight { color: var(--yellow); }
-    .daylight-border { border-color: var(--daylight); }
-
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.65 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
-    a { color: var(--acid); text-underline-offset: 4px; }
-    header, main, footer { width: min(1100px, calc(100% - 36px)); margin: auto; }
-    header { padding: 44px 0 22px; border-bottom: 1px solid var(--line); }
-    .eyebrow { color: var(--cyan); letter-spacing: .12em; text-transform: uppercase; font-size: .82rem; }
-    h1 { margin: .2em 0; font: clamp(2.6rem, 8vw, 6.8rem)/.92 Georgia, serif; letter-spacing: -.055em; max-width: 900px; }
-    h2 { font: clamp(1.65rem, 4vw, 2.6rem)/1.1 Georgia, serif; margin: 0 0 .6em; }
-    h3 { font: 1.3rem/1.2 Georgia, serif; margin: 2em 0 0.5em; color: var(--ink); display: flex; align-items: center; gap: 12px; }
-    .lede { max-width: 780px; color: var(--ink); font-size: 1.06rem; }
-    .notice { margin: 24px 0 0; padding: 16px 18px; border: 1px solid var(--cyan); background: var(--notice-bg); font-size: .9rem; line-height: 1.5; }
-    nav { display: flex; flex-wrap: wrap; gap: 10px 20px; padding: 18px 0; }
-    nav a { display: inline-flex; align-items: center; min-height: 44px; color: var(--muted); text-decoration: none; }
-    nav a:hover { color: var(--acid); }
-    section { padding: 58px 0; border-bottom: 1px solid var(--line); }
-    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
-    .card { padding: 22px; border: 1px solid var(--line); background: var(--panel); }
-    .card strong { display: block; color: var(--cyan); margin-bottom: 7px; }
-    .story-poster { display: block; width: 100%; height: auto; margin: 24px 0; border: 1px solid var(--line); box-shadow: 0 0 34px rgba(16,191,238,0.12); }
-    .story-question { max-width: 900px; margin: 24px 0; padding: 20px 22px; border-left: 3px solid var(--acid); background: var(--notice-bg); font: clamp(1.2rem, 2.5vw, 1.65rem)/1.45 Georgia, serif; }
-    .status-note { color: var(--muted); font-size: .9rem; }
-    .spine { counter-reset: act; display: grid; gap: 12px; }
-    .beat { counter-increment: act; display: grid; grid-template-columns: 48px 1fr; gap: 14px; padding: 16px 0; border-top: 1px solid var(--line); }
-    .beat::before { content: counter(act, decimal-leading-zero); color: var(--acid); font-weight: 700; }
-    .label { display: inline-block; border: 1px solid var(--line); padding: 3px 8px; margin: 4px 4px 4px 0; font-size: .78rem; color: var(--muted); }
-    .cta { display: inline-block; margin-top: 12px; padding: 11px 15px; border: 1px solid var(--acid); text-decoration: none; color: var(--acid); }
-    footer { padding: 30px 0 60px; color: var(--muted); font-size: .85rem; }
-      
-    /* === Oracle Styles === */
-    .oracle-section { position: relative; overflow: hidden; }
-    .vhs-overlay { pointer-events: none; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(rgba(13, 19, 23, 0) 50%, rgba(0, 0, 0, 0.2) 50%), linear-gradient(90deg, rgba(136, 153, 172, 0.03), rgba(83, 192, 173, 0.02), rgba(0, 0, 0, 0.03)); background-size: 100% 3px, 4px 100%; z-index: 0; opacity: 0.6; }
-    .oracle-content { position: relative; z-index: 2; }
-    .suit-divider { margin: 60px 0 20px; padding-bottom: 10px; border-bottom: 1px dashed var(--line); }
-    .suit-desc { color: var(--muted); font-size: 0.9rem; font-style: italic; margin: 0 0 24px; }
-    .oracle-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
-    .oracle-card { background: var(--panel); border: 1px solid var(--line); padding: 20px; position: relative; transition: border-color 0.3s ease; }
-    .oracle-card:hover { border-color: var(--acid); }
-    .oracle-card .num { color: var(--acid); font-size: 0.85rem; letter-spacing: 0.1em; }
-    .oracle-card .title { font: 1.4rem/1.2 Georgia, serif; color: var(--ink); margin: 6px 0; }
-    .oracle-card .track { color: var(--cyan); font-size: 0.85rem; font-style: italic; margin-bottom: 12px; }
-    .oracle-card .keywords { color: var(--muted); font-size: 0.8rem; line-height: 1.5; }
-    .oracle-video { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; margin: 30px 0; border: 1px solid var(--line); box-shadow: 0 0 30px rgba(83, 192, 173, 0.08); }
-    .oracle-video iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
-    .spread-layout { background: var(--bg); border: 1px solid var(--line); padding: 40px 20px; text-align: center; margin-top: 60px; }
-    .spread-grid { display: flex; flex-direction: column; align-items: center; gap: 16px; max-width: 600px; margin: 0 auto; }
-    .spread-row { display: flex; gap: 16px; justify-content: center; width: 100%; }
-    .spread-card { background: var(--panel); border: 1px solid var(--line); padding: 16px; flex: 1; min-width: 120px; font-size: 0.9rem; color: var(--muted); display: flex; flex-direction: column; gap: 6px; }
-    .spread-card span { display: block; color: var(--cyan); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.15em; }
-    .spread-card.bold { border-color: var(--acid); color: var(--ink); }
-
-    .trace-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
-    .trace-card { padding: 20px; border: 1px solid var(--line); background: linear-gradient(160deg, #0c211b 0%, #07160f 100%); }
-    .trace-card h3 { margin: 0 0 12px; }
-    .trace-card p { margin: 8px 0 0; }
-    .trace-card q { color: var(--ink); }
-    .trace-status { display: inline-block; padding: 3px 8px; border: 1px solid currentColor; font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; }
-    .trace-status.documented { color: var(--acid); }
-    .trace-status.interpretive { color: var(--yellow); }
-    .trace-status.fictionalized { color: var(--cyan); }
-    .trace-status.unresolved { color: var(--muted); }
-    .trace-note { margin-top: 18px; padding: 16px 18px; border-left: 3px solid var(--yellow); background: var(--notice-bg); }
-    .trace-table { width: 100%; border-collapse: collapse; margin-top: 22px; }
-    .trace-table th, .trace-table td { padding: 14px 12px; border-top: 1px solid var(--line); text-align: left; vertical-align: top; }
-    .trace-table th { color: var(--cyan); font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; }
-    .trace-table td:first-child { width: 20%; color: var(--ink); font-weight: 700; }
-    .trace-table td:nth-child(2) { width: 18%; }
-    .trace-table td:last-child { color: var(--muted); }
-    .trace-code { display: block; margin-top: 8px; padding: 10px 12px; color: var(--yellow); background: var(--bg); border: 1px solid var(--line); font-size: .85rem; overflow-wrap: anywhere; }
-    @media (max-width: 700px) { .grid, .trace-grid { grid-template-columns: 1fr; } header { padding-top: 28px; } section { padding: 42px 0; } .spread-row { flex-direction: column; } .trace-table { display: block; overflow-x: auto; } .trace-table th, .trace-table td { min-width: 180px; } }
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
-      body::before, .vhs-overlay { display: none; }
-    }
-      .oracle-card.unverified::after{content:"verify credit";position:absolute;top:8px;right:10px;font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);opacity:.8}
-  </style>
+  <link rel="stylesheet" href="story-lab.css">
 
 <link rel="canonical" href="https://ibloud.github.io/ibloud-ivxx-story-lab/">
 <meta name="description" content="An independent narrative-and-music research archive about platform memory, character, rights, and the present market.">
@@ -217,6 +46,7 @@
       <a href="#open-inquiry">Open inquiry</a>
       <a href="#source-trace">Source trace</a>
       <a href="#story">Story structure</a>
+      <a href="STORY-TREATMENT.html">Full treatment</a>
       <a href="#sound">Sound</a>
       <a href="#oracle">Deck 1</a>
       <a href="#deck2">Deck 2</a>
@@ -247,7 +77,7 @@
         <p>The rapper first experiences the hacker as a threat. She appears to know too much because the network has made scattered public facts feel intimate. The hacker confronts the opposite problem: access is not permission, correlation is not truth, and an archive can harm the people it claims to preserve.</p>
         <p class="story-question">Can two creators recover agency from a system that profits when audiences confuse public signals with private truth?</p>
         <p class="status-note"><strong>Interpretive + Fictionalized.</strong> The Ex, the non-violent digital bounty, the invented network accounts, and every break-up or relationship in this premise are fictionalized composites. They are not claims about any named artist, hacker, ex-partner, private event or real person, and are not represented as recovery of the missing Tumblr pitch.</p>
-        <a class="cta" href="STORY-TREATMENT.md">Read the full treatment and provenance</a>
+        <a class="cta" href="STORY-TREATMENT.html">Read the full treatment and provenance</a>
       </div>
     </section>
 
