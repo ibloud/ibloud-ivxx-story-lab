@@ -1,0 +1,77 @@
+# The Signal Between Us — original cue prompts
+
+**Development prompts only.** These turn the 2024 technical mashup studies into arrangement briefs for new instrumentals; they do not request a recreation of the recordings. The source studies document the creator's work with Rave.dj, Fadr and Audacity. Their named recordings stay reference-only. Story world and musical direction: Dominique Devereaux / IBLoud IVXX. Prompt drafting assistance: Dix (OpenAI). No artist participation or endorsement implied.
+
+## Make the first test
+
+In Suno Custom, switch on **Instrumental** and paste a block below into the style/description field. Duration and bar counts are edit targets, not guaranteed generator controls. Generate **Signal Without Sender** and **Endless, Mended** first. If the same tap motif does not carry across, record a new wood tap or programmed hit yourself and place that same sound in both cues in your editor. Do not upload a mashup, a separated stem, a commercial recording, a reference vocal, a private recording, or the tribute image. Use no artist name, voice imitation, identifiable melody, lyric, hook, or sample. For any vocal version, start with separately documented human-authored lyrics and properly authorized performers.
+
+**Proof of concept:** cut the first three-tap statement against the opening and the second against the return. Ask someone who has not read the treatment what they heard change. The aim is an interrupted signal returning with enough space for an answer, not a listener recognizing an artist. Keep the eight seconds and memorial card in *After the Light* unscored.
+
+## 1. Signal Without Sender
+
+**Arrangement reference:** 104–105 BPM · iCall · Signal
+
+The unanswered call. Leave a full bar empty after every return of the motif.
+
+```text
+Instrumental cinematic hip-hop, 104–105 BPM, dry off-center kick and brushed snare. Start with an original three-tap motif: two close woodblock taps, a gap, then a soft third tap. Keep it unpitched. Eight bars in, bring in a sparse muted bass and one glassy electric-piano chord. Leave a full bar unanswered after the motif returns. Narrow stereo at first; silence on the final downbeat. No phone recording, speech, or vocals.
+```
+
+## 2. Gerryland After Dark
+
+**Arrangement reference:** 88 BPM · GotStudio Addicktion / Knot Loafers · Noise
+
+Making becomes compulsion, then access begins to cost something. Keep the busy top and the heavy bottom in separate sections.
+
+```text
+Instrumental noir hip-hop, 88 BPM, lightly swung brush snare and short muted bass answers. Start with a dry rim and clipped keys. Every eight bars, pull the bass out for two bars, then let it return in a two-bar pocket with no new melody. Let a separate low, weighty section push against the same drum grid. End by cutting the bass, not by resolving the chord. Leave room for dialogue. No vocals or samples.
+```
+
+## 3. The Feed Decides
+
+**Arrangement reference:** 120 BPM · Oragami Must Be Nice / Nasty Game · Noise to Counter-signal
+
+The same fragment becomes bigger in circulation. Then one empty bar exposes the loop.
+
+```text
+Instrumental electro-rap tension cue, 120 BPM, four-on-the-floor kick with syncopated percussion and an original two-bar plucked-synth figure. Start narrow with just one dry layer. Repeat the figure at the same pitch while adding offset percussion and widening the outer doubles every four bars. Break the pattern with one full bar of silence, then resume on just kick and the dry pluck. No lead vocal, crowd clips, or familiar hooks.
+```
+
+## 4. Violet Witness
+
+**Arrangement reference:** 100 BPM opening to 120 BPM, with a 60 BPM half-time feel · Go Fatale / Violet Murderer · The Lab
+
+A persona makes an entrance, then chooses not to repeat the move the audience expects. If tempo changes drift, generate the two sections separately and cut them in the edit.
+
+```text
+Instrumental character theme, dark pop and hip-hop production. Open with roughly twelve quiet seconds of soft floor tom, muted keys and room tone. At 100 BPM, bring in a firm drum entrance; move to a 120 BPM grid felt in half-time with a heavier backbeat. An original short three-note motif appears once, then returns with its last note withheld. Finish dry and controlled, without a big riser or impact. No vocals or sampled sounds.
+```
+
+## 5. No Private Knowledge
+
+**Arrangement reference:** 95 BPM · Pain A Human Has 2 Go Through · The Lab
+
+The person underneath the spectacle. Bring the center forward by removing low end and widening nothing.
+
+```text
+Instrumental close-room cue, 95 BPM, felt piano played sparingly, soft stick-on-rim percussion, and a thin sustained string tone. Keep the low bass recessed and decays audible. Let the piano stop after the first phrase and leave two bars of room before the answer. Center the sound. No choir, no swelling strings, no uplift on command. Finish on a held breath of room tone; no vocals or speech.
+```
+
+## 6. Endless, Mended
+
+**Arrangement reference:** 104–105 BPM · return to iCall's structural idea / original 50 Ways decision · Return
+
+Same tap rhythm as the opener, changed behavior. Let the last tap land and ring. Preserve the silence and dedication in After the Light; use this elsewhere in the series.
+
+```text
+Instrumental understated closing cue, 104–105 BPM. Start with two close dry wood taps, a gap, and a third tap. After eight bars, use that rhythm again on soft wood against a quiet kick and an original warm electric-piano voicing. This time let the third tap ring and let the next bar pass without an interruption. End on an open chord and room tone, no victory swell, vocals, quotes, or samples.
+```
+
+## Listening and release
+
+- **For the audience:** after review and clearance, present a short A/B of the opener and return with text cue notes and no autoplay. The music should tell the story without the mashup recordings or private material. Keep the legacy studies identified as arrangement research, not synchronized soundtrack assets.
+- **For a private reviewer:** offer the same two original cues and the short treatment, with no obligation to reply or participate. A listening copy does not give permission to reuse, publish, remix, or redistribute; any use beyond review is separate and agreed in writing. Keep the human original *50 Ways to Leave Another* separate from its Suno alternate.
+- **Before publishing:** log prompt, model, date, account tier, eligible download, sources, human-authored material and edits using [AI Disclosure](AI-DISCLOSURE.md) and the [Clearance Ledger](CLEARANCE-LEDGER.md). Review outputs for unintended recognizable material. Suno distinguishes [free personal/noncommercial use](https://help.suno.com/en/articles/9601601) from [commercial use on eligible paid downloads](https://help.suno.com/en/articles/9601665); platform use rights and copyright are separate. Do not assume a free demo later becomes commercially usable, or that availability grants rights in third-party material.
+
+Back to the [Soundtrack Development Map](TRACKLIST.md).
