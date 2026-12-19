@@ -4,21 +4,22 @@
 **Genre:** Techno-noir music drama / transmedia mystery  
 **Development status:** Independent fictional treatment and research proof of concept  
 **Created by:** Dominique Devereaux / IBLoud IVXX Story Lab  
-**Current version:** September 11, 2026
+**Original one-sheet:** September 11, 2026  
+**Revised:** December 19, 2026
 
 > **Independent project.** No named artist, label, manager, promoter, venue, platform or attorney is represented as participating in or endorsing this project.
 
 ## Logline
 
-**Fictionalized premise:** An artist fights for the right not to be digitized. A hacker accepts a non-violent digital bounty from the fully fictional composite called “The Ex”: a paid task to expose or clone his online identity and fund her startup. The Ex, the network antagonist, and every account, break-up, and relationship in this premise are invented and do not describe any real person or event. The hacker later learns that access is not permission and reverses the task in “Terms” and “Return.”
-
-After her fictional partner takes her code and presents it to a fictional Artist as his own MVP, a Minneapolis systems-builder discovers that she and the Artist are unknowingly fighting for the same creative freedom. To recover control of their work from the people and platforms that profit by keeping them apart, the hacker and the artist must decide whether collaboration is possible without turning either of them into content.
+**Fictionalized premise:** When her partner steals her code and pitches it to a rapper as his own prototype, a Minneapolis systems-builder sets out to reclaim credit for her work. The rapper is fighting a parallel battle to keep control of his own identity. Can they help each other reclaim what’s theirs without turning each other into content?
 
 ## The story
 
 IBLoud IVXX does not break into private systems. She works inside what everyone can already see: deleted posts, headlines, recommendation loops, music fragments and the memories audiences carry between platforms.
 
 The documented 2024 Tumblr story becomes her point of entry. Her partner has taken her code to the Artist as his own MVP. She responds by sharing an analysis for the Artist's investor and presenting herself as a bridge between creative and technical systems. The fictionalized Artist still experiences the wider archive as a threat: another person arranging his public life into a narrative he did not authorize. Both recognize part of the danger, but not yet the same antagonist.
+
+A fictional offer from a composite character called “The Ex” sharpens that conflict: the Hacker can fund her startup by exposing or cloning the Artist’s online identity. She accepts the bounty, then reverses course in **Terms** and **Return**. The bounty and relationships are invented; they do not describe real people or events.
 
 Across five movements—**Signal, Noise, Feedback, Terms and Return**—they trace how the network rewards speculation, collapses context and makes recognition feel like relationship. IBLoud must surrender the fantasy that access creates entitlement. The rapper must decide whether protecting his agency requires silence, or whether a carefully bounded collaboration could create something neither of them could make alone.
 
