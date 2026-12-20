@@ -21,6 +21,22 @@ Show the Hacker’s uncertainty **before** her answer: she made the work, but th
 | **10♣ The Mirror** — Solo Deck | An anonymous Hacker stands at a dim inspection window holding a hand-scored prototype tile. Its edge catches the work light. In the glass, the same tile sits beneath a booking placard that names a role, not its maker. Use one shared scratch to show it’s the same object; a pause in her hand carries the doubt. | A celebrity reflection, text that has to be read to understand the scene, or a casino-win reveal. |
 | **5♥ The Declaration** — Features Deck | Across an empty table, the Hacker turns the same tile over so its maker’s mark faces up. A second hand reaches toward it but stops short at the edge of the light. The Hacker controls the handoff. | A romance scene, a confrontation with a recognizable person, or any use of the reference song as artwork or audio. |
 
+## Two decks, two companion books
+
+### Solo Deck: The Little Black Book
+
+A compact guide to reading the Solo Deck as story, not a prediction. It plays against the “little white book” often packed with tarot decks, but it does not ask the reader to believe in tarot. Give each entry the rank and suit, one thing to notice in the image, a short interpretation framed as a possibility, and one question. Prototype with **10♣ The Mirror**: the scratch tells you it is the same tile; the label has changed. Ask: *What changed about the work when someone else named its value?*
+
+### Features Deck: The Scrapbook
+
+A record of what people keep: dated mementos of important events, poetry, art, and photographs. Give each item a caption, a maker’s credit, and enough context to understand why it matters. Use the same tile as the bridge between books, not a second set of card definitions. Prototype with **5♥ The Declaration**: a graphite rubbing of the maker’s mark, a fictional timestamped playtest stub, an original short poem, and an original staged photo of the tile. It should feel assembled by people who showed up, not collected for a velvet-rope display. No private correspondence, personal photographs, or real participant stories without explicit permission and agreed credit.
+
+### One sample spread each, priced separately
+
+Art direction: **couture eye, tap-water budget**. Spend on composition, lettering, editing, and paying contributors. Start with a digital proof and an ordinary-paper mockup: one ink plus the paper, a single accent only if it helps, and no foil, custom dies, stock subscriptions, or print run. Provide upright reading text alongside handwriting or collage, captions or transcripts for meaningful artifacts, and alt text for images. Review the spreads at thumbnail size and at 200% zoom; crucial content must remain readable without the image or color.
+
+The two sample spreads are an **optional paid commission phase**, not part of the approved card scope. Quote each separately, agree on consent, fees, revision rounds, usage and credit before anyone supplies work, and give contributors a chance to review how their material appears. No participant, illustrator, publisher, or endorsement is presumed.
+
 ## Proposed paid scope and acceptance
 
 - **Round 1:** Two black-and-white thumbnails per card, four total, plus one shared value and color study. One consolidated feedback round; agree which two concepts advance before finishing.
