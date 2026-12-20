@@ -1,0 +1,4 @@
+User-agent: *
+Disallow:
+
+Sitemap: https://mreazy.loptrlab.com/sitemap.xml

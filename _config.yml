@@ -1,0 +1,45 @@
+# GitHub Pages generates reader metadata through the existing Jekyll SEO tag.
+url: "https://mreazy.loptrlab.com"
+baseurl: ""
+
+defaults:
+  - scope:
+      path: "SUNO-CUE-PROMPTS.md"
+    values:
+      description: "Explore six original cue prompts for The Signal Between Us, with arrangement notes, listening tests, and clearance boundaries."
+  - scope:
+      path: "HUMAN-CARD-ART-BRIEF.md"
+    values:
+      description: "Review the two-card illustration brief for The Signal Between Us, with art direction, credit, payment, and access requirements."
+  - scope:
+      path: "prototypes/folded-note"
+    values:
+      description: "Read the two-deck Ink prototype for The Folded Note, with instructions for opening it in Inky and checking the story branches."
+  - scope:
+      path: "AI-DISCLOSURE.md"
+    values:
+      description: "See how AI assists Story Lab development and how the project records human contributions, permission, and clearance for each cue."
+  - scope:
+      path: "EZMNY-DEGREES-OF-SEPARATION.md"
+    values:
+      description: "Explore public music credits and documented links around EZMNY, with clear limits on what does and does not establish a relationship."
+  - scope:
+      path: "GERRYLAND-AFTER-HOURS.md"
+    values:
+      description: "Read the fictional GerryLand after-hours side quest, with notes that separate the story from real venues and music references."
+  - scope:
+      path: "RIGHTS.md"
+    values:
+      description: "Read Story Lab’s framework for handling music, performer, artwork, and distribution rights during independent story development."
+  - scope:
+      path: "SOURCES.md"
+    values:
+      description: "Check the public sources behind The Signal Between Us and see where the record ends and fictional interpretation begins."
+  - scope:
+      path: "WATERFALL.md"
+    values:
+      description: "Review the illustrative production receipts waterfall for The Signal Between Us and what remains subject to agreements and review."
+  - scope:
+      path: "YOUTUBE-EFFECT-SOURCE-TRACE.md"
+    values:
+      description: "Follow the dated public research on how platform clips circulate and how later reactions can change what audiences see."
