@@ -78,6 +78,15 @@ Same tap rhythm as the opener, changed behavior. Let the last tap land and ring.
 Instrumental understated closing cue, 104–105 BPM. Start with two close dry wood taps, a gap, and a third tap. After eight bars, use that rhythm again on soft wood against a quiet kick and an original warm electric-piano voicing. This time let the third tap ring and let the next bar pass without an interruption. End on an open chord and room tone, no victory swell, vocals, quotes, or samples.
 ```
 
+## 20 December 2026 — Leaving GerryLand review run
+
+| Cue | Input | Verified v6-mini listening options | Status |
+|---|---|---|---|
+| Signal Without Sender | Exact instrumental text in section 1; no uploaded media or lyrics | 2:43 and 2:35 | Development review only |
+| Endless, Mended | Exact instrumental text in section 6; no uploaded media or lyrics | 2:50 and 2:19 | Development review only |
+
+One Suno Create request per prompt with the free-plan v6-mini options; no purchase, downloads, or public publishing. The prompts and human musical direction are documented here. No human edit or performance was added to these takes. Durations and account availability were observed; cue quality, the exact motif, chain of title and commercial eligibility are **not** certified by the generation record. Listening links travel separately for owner review; repo contains no audio or private links. See [Suno's free-plan guidance](https://help.suno.com/en/articles/9601601) and the [Clearance Ledger](CLEARANCE-LEDGER.md).
+
 ## Listening and release
 
 - **For the audience:** after review and clearance, present a short A/B of the opener and return with text cue notes and no autoplay. The music should tell the story without the mashup recordings or private material. Keep the legacy studies identified as arrangement research, not synchronized soundtrack assets.
