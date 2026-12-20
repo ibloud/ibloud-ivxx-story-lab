@@ -62,9 +62,9 @@
 
     .trace-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); gap: 18px; }
     .trace-card { padding: 1.1rem 0; border-block-start: 1px solid var(--line); }
-    #source-trace > p:not(.eyebrow) { max-inline-size: 72ch; }
-    .trace-card h3 { margin: .65rem 0 .75rem; }
-    .trace-card p { margin: 8px 0 0; }
+    .trace-card h3 { display: block; margin: .75rem 0 .75rem; }
+    .trace-card p { margin-block: 0 1em; }
+    .trace-card p:last-child { margin-block-end: 0; }
     .trace-card q { color: var(--ink); }
     .trace-status { display: inline-block; padding: 3px 8px; border: 1px solid currentColor; font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; }
     .trace-status.documented { color: var(--ink); }
@@ -87,7 +87,6 @@
       .oracle-card.unverified::after { content: "verify credit"; display: block; margin-block-start: .6rem; font-size: .8rem; color: var(--muted); }
   
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
-    main p { max-inline-size: 68ch; }
     .art-archive { margin-block: 2rem 0; }
     .art-archive summary { width: fit-content; max-inline-size: 100%; cursor: pointer; min-block-size: 44px; padding-block: .45rem; text-decoration: underline; text-underline-offset: .2em; }
     .art-archive figure { margin: 0; max-inline-size: 52rem; }
@@ -96,3 +95,24 @@
     .trace-table th, .trace-table td { min-inline-size: 10rem; }
     nav a, .cta { overflow-wrap: anywhere; }
     .cta { min-block-size: 44px; }
+
+/* Story Lab homepage: editorial display type, a shared reading edge. */
+body:has(#source-trace) header h1 {
+  max-inline-size: min(100%, 20ch);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2.4rem, 7vw, 6.2rem);
+  line-height: 1.02;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+body:has(#source-trace) header h1 em { color: var(--accent); font-weight: inherit; }
+body:has(#source-trace) main p,
+body:has(#source-trace) header .lede { max-inline-size: none; text-align: start; }
+body:has(#source-trace) main section > p { margin-block: 0 1em; }
+body:has(#source-trace) .notice p { margin: 0; overflow-wrap: anywhere; }
+body:has(#source-trace) .notice p + p { margin-block-start: 1em; }
+.story-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-block: 1rem; }
+.story-actions .cta { margin: 0; max-inline-size: 100%; }
+@media (max-width: 30em) {
+  .story-actions { flex-direction: column; align-items: flex-start; }
+}
