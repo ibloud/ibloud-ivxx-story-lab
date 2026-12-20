@@ -2,6 +2,16 @@
 
 **Development prompts only.** These turn the 2024 technical mashup studies into arrangement briefs for new instrumentals; they do not request a recreation of the recordings. The source studies document the creator's work with Rave.dj, Fadr and Audacity. Their named recordings stay reference-only. Story world and musical direction: Dominique Devereaux / IBLoud IVXX. Prompt drafting assistance: Dix (OpenAI). No artist participation or endorsement implied.
 
+## Leaving GerryLand — two-cue listening test
+
+*Leaving GerryLand* is the review name for the opening/return pair below, not a seventh track or a claim about any real relationship. Compare [Signal Without Sender](#1-signal-without-sender) and [Endless, Mended](#6-endless-mended) in that order. Do not combine the tracks before listening.
+
+- **A — Signal Without Sender:** two close taps, a pause, and a third tap, then an unanswered bar. Listen for whether the silence creates an unfinished thought.
+- **B — Endless, Mended:** the same rhythmic idea, but let the third tap decay. The change should read as leaving room for an answer, not as a victory cue.
+- When testing against picture, keep the indicated silence and memorial card in the separate *After the Light* companion completely unscored.
+- Ask a listener who hasn't read the treatment: **“What changed between the first and last signal?”** Judge the story beat, not whether it resembles a commercial recording. Note any lead vocal, recognizable borrowed material, or missing pause; revise or discard that take rather than treating a prompt as proof of the result.
+- Review links are provided separately, not embedded here. Do not commit audio masters, private correspondence, isolated stems, or an unlisted link unless separate sharing and use are authorized. The prompts are review materials, not a license or a public soundtrack release.
+
 ## Make the first test
 
 In Suno Custom, switch on **Instrumental** and paste a block below into the style/description field. Duration and bar counts are edit targets, not guaranteed generator controls. Generate **Signal Without Sender** and **Endless, Mended** first. If the same tap motif does not carry across, record a new wood tap or programmed hit yourself and place that same sound in both cues in your editor. Do not upload a mashup, a separated stem, a commercial recording, a reference vocal, a private recording, or the tribute image. Use no artist name, voice imitation, identifiable melody, lyric, hook, or sample. For any vocal version, start with separately documented human-authored lyrics and properly authorized performers.
