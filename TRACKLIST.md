@@ -23,7 +23,7 @@ The published tracks establish a dark, character-driven vocabulary. They do not 
 
 Use the [six original Suno cue prompts](SUNO-CUE-PROMPTS.md) as an arrangement starting point. The Audio.com descriptions identify third-party source material; those descriptions are not clearance.
 
-Create a six-cue original suite:
+For the **Leaving GerryLand** review, start with the [two-cue listening test](SUNO-CUE-PROMPTS.md#leaving-gerryland--two-cue-listening-test): Signal Without Sender first, Endless, Mended second. This is a comparison within the six-cue suite, not an additional track or a release.\n\nCreate a six-cue original suite:
 
 1. **Signal Without Sender** — sparse call tone, breath and broken percussion.
 2. **Gerryland After Dark** — noir movement through a public persona-space.
