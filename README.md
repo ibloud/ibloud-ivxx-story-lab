@@ -1,5 +1,11 @@
 # IBLoud IVXX Story Lab
 
+**She wants her name back. His story is not hers to take.**
+
+Dominique Devereaux’s 2024 Gerryland posts record the fictional Hacker, the Artist, and a prototype shown under the wrong name. *The Signal Between Us* builds on those fragments. The series asks what it takes to correct a credit without claiming somebody else’s life. The archive distinguishes dated sources, interpretation, invented scenes, and what we still cannot verify.
+
+[Read the story package](STORY-LAB-PACKAGE.md) · [Check the dates and sources](SOURCES.md) · [See how AI was used](AI-DISCLOSURE.md)
+
 ## Repository instructions and contribution entry
 
 Start with [AGENTS.md](AGENTS.md), explicitly read the
@@ -35,6 +41,8 @@ Their dramatic conflict is therefore not “Can she expose him?” It is: **Can 
 This is a fictionalized development premise—not a factual claim about any named artist, hacker, relationship or private event. See [STORY-TREATMENT.md](STORY-TREATMENT.md).
 
 ## Start here: pitch package
+
+[Start with the Story Lab package](STORY-LAB-PACKAGE.md) for the story, soundtrack, companion books, Ink prototype, and production review order in one place.
 
 For a first evaluation, read:
 
