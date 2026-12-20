@@ -24,6 +24,8 @@ The [site art direction in #13](https://github.com/ibloud/ibloud-ivxx-story-lab/
 
 [Optional side story: GerryLand After Hours](GERRYLAND-AFTER-HOURS.md). Choose a club door, compare the city’s discarded records, and decide what belongs in the public credit. Proposed, not part of the film or the existing Ink reading.
 
+[Research: the YouTube effect, 2016–2026](YOUTUBE-EFFECT-SOURCE-TRACE.md). Compare the source work, the reaction, and the framing before drawing a conclusion about the person.
+
 ## If a producer asks for more
 
 1. **First look:** With approval for the recipient, send the one-sheet and treatment. Ask for 15 minutes on one decision: is the companion proof worth making?
