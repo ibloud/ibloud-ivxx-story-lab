@@ -25,6 +25,10 @@ Their collision reveals the antagonist: not a secret cabal, but an attention sys
 
 Can the hacker preserve the signal without claiming the person—and can the rapper trust an archive that began without his participation?
 
+### The ghostwriter
+
+A fictional label hires the Hacker to ghostwrite for the Artist as insurance: if he doesn’t pan out, the records can keep coming. She realizes they hired her to preserve a product, not to help a person. The label, the arrangement, and the character are fictional.
+
 ## Five-part structure
 
 ### Part I — Signal
@@ -53,9 +57,9 @@ IBLoud rebuilds the project as an auditable story lab: every artifact receives a
 
 ### Part V — Return
 
-A present-day tour renews public attention. The pair use the moment to test a different model: official ticket channels remain official; the lab measures discovery without claiming causation; contributors are credited; no private story is sold as fact.
+In *The Folded Note*, she leaves him a way to find himself without asking him to repay the favor. In the *Leaving GerryLand* route, she turns in Mr. Eazy and walks away. Entering another artist’s world is a possible loop, not the resolution.
 
-**Resolution:** The lost pitch remains unresolved. The ethical method becomes the work.
+**Resolution:** She corrects her credit, lets him decide what to do with the note, and chooses a life of her own. We see her walk through the door and cut there. The lost original pitch remains unresolved in the research record.
 
 ## Character functions
 
