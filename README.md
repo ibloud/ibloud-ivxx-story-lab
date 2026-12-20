@@ -36,6 +36,8 @@ This is a fictionalized development premise—not a factual claim about any name
 
 ## Start here: pitch package
 
+[Start with the Story Lab package](STORY-LAB-PACKAGE.md) for the story, soundtrack, companion books, Ink prototype, and production review order in one place.
+
 For a first evaluation, read:
 
 1. [PORTFOLIO-CASE-STUDY.md](PORTFOLIO-CASE-STUDY.md) — hiring-focused account of the problem, role, decisions, deliverables and skills demonstrated
