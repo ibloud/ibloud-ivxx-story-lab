@@ -14,6 +14,12 @@
       visit: ["Check visiting details at the Oakland Museum of California", "https://museumca.org/visit/"],
       task: "Make a two-frame postcard: what you’d take on the road and what you’d come home for."
     },
+    vegas: {
+      name: "Las Vegas / After Hours",
+      home: ["Explore the Neon Boneyard’s public collection page", "https://neonmuseum.org/neon-boneyard/"],
+      visit: ["Check visitor information for the Neon Boneyard", "https://neonmuseum.org/neon-boneyard/"],
+      task: "Play the optional Vegas side quest below. Decide which record survives, or leave without solving the room."
+    },
     ny: {
       name: "New York / Long Island",
       home: ["Find the Wantagh stop in the historical tour list", "https://www.ticketmaster.com/GEazy-Logic-The-Endless-Summer-tickets/artist/1493963"],
@@ -24,6 +30,8 @@
   const chapters = {
     mixtape: ["Play The Endless Summer (2011)", "https://g-eazy.bandcamp.com/album/the-endless-summer"],
     original: ["Hear Tumblr Girls with Christoph Andersson (2014)", "https://music.apple.com/us/song/868738657"],
+    marquee: ["Play Blank Marquee by Yuna featuring G-Eazy (2019)", "https://www.youtube.com/watch?v=aUycYXCpH70"],
+    better: ["Play So Much Better by Tinashe featuring G-Eazy (2019)", "https://www.youtube.com/watch?v=YxFxfD25578"],
     sequel: ["Play Running Wild (Tumblr Girls 2) with Kossisko (2021)", "https://www.youtube.com/watch?v=f0uOJCotU8o"],
     remix: ["Hear the TWINSICK remix of Tumblr Girls (2026)", "https://music.apple.com/us/song/1883212793"],
     tour: ["Read the public Endless Summer Tour Part II announcement (2026)", "https://news.livenationentertainment.com/news/multi-platinum-artists-logic-g-eazy-announce-the-endless-summer-tour-part-ii-with-special-guest-juicy-j-on-select-dates"]
@@ -51,6 +59,7 @@
     get("result-task").textContent = route.task;
     get("result-note").textContent = note;
     routeText = ["ENDLESS SUMMER / LEAVING GERRYLAND", title, intro, "1. " + listen.join(" — "), "2. " + place.join(" — "), "3. " + route.task, note, "Independent Story Lab adventure; not an official tour guide."].join("\n\n");
+    get("result-quest").hidden = get("city").value !== "vegas";
     result.hidden = false;
     get("result-title").focus();
   });
