@@ -87,6 +87,16 @@ Instrumental understated closing cue, 104–105 BPM. Start with two close dry wo
 
 One Suno Create request per prompt with the free-plan v6-mini options; no purchase, downloads, or public publishing. The prompts and human musical direction are documented here. No human edit or performance was added to these takes. Durations and account availability were observed; cue quality, the exact motif, chain of title and commercial eligibility are **not** certified by the generation record. Listening links travel separately for owner review; repo contains no audio or private links. See [Suno's free-plan guidance](https://help.suno.com/en/articles/9601601) and the [Clearance Ledger](CLEARANCE-LEDGER.md).
 
+## Source-based remix test — 20 December 2026
+
+One Suno Cover request used the in-account v6-mini “Signal Without Sender” opener as the source, with blank lyrics and no new media upload. Suno returned two listening takes. No purchase, release, or trash action. The previous takes remain comparison references. Neither the actual BPM nor the shape of the motif, final mix, or release eligibility is certified. Review links were delivered separately; do not embed the takes in a public page or include them in the production-company package without separate clearance.
+
+```text
+Instrumental narrative hip-hop score, target 104–105 BPM. Preserve the source track’s pulse and recognizable two close wood taps, a gap, then one soft tap. Two clearly contrasted halves built on that exact same motif: begin close, dry and nearly mono with brushed snare, off-center kick and a single dark electric-piano voicing. At the midpoint leave one full bar empty. Bring the same motif and tempo back with warmer felt electric piano and a wider, natural room around the dry center. Keep the bass restrained and the groove human. End with the third tap ringing into room tone. No vocals, arcade sounds, trap-roll fills, trailer impacts, or borrowed recordings.
+```
+
+Private review test: can a listener identify the same three taps after the silent bar, and name what changed without being prompted? If neither take passes, record the same original three taps once and edit them into both cues. Do not score the eight-second hold or the dedication in *After the Light*.
+
 ## Listening and release
 
 - **For the audience:** after review and clearance, present a short A/B of the opener and return with text cue notes and no autoplay. The music should tell the story without the mashup recordings or private material. Keep the legacy studies identified as arrangement research, not synchronized soundtrack assets.
