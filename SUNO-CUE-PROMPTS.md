@@ -95,6 +95,8 @@ One Suno Cover request used the in-account v6-mini “Signal Without Sender” o
 Instrumental narrative hip-hop score, target 104–105 BPM. Preserve the source track’s pulse and recognizable two close wood taps, a gap, then one soft tap. Two clearly contrasted halves built on that exact same motif: begin close, dry and nearly mono with brushed snare, off-center kick and a single dark electric-piano voicing. At the midpoint leave one full bar empty. Bring the same motif and tempo back with warmer felt electric piano and a wider, natural room around the dry center. Keep the bass restrained and the groove human. End with the third tap ringing into room tone. No vocals, arcade sounds, trap-roll fills, trailer impacts, or borrowed recordings.
 ```
 
+Dominique selected Take A for review: the hip-hop pocket leaves room for the illustrator. [The Folded Note is its separate lyric companion](lyrics/ai-assisted-drafts/THE-FOLDED-NOTE-TAKE-A.md). Take A remains instrumental.
+
 Private review test: can a listener identify the same three taps after the silent bar, and name what changed without being prompted? If neither take passes, record the same original three taps once and edit them into both cues. Do not score the eight-second hold or the dedication in *After the Light*.
 
 ## Listening and release
