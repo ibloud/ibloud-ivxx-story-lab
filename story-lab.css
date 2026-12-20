@@ -168,3 +168,23 @@
 .teaser-transcript summary { min-height: 44px; display: list-item; cursor: pointer; padding-block: .55rem; text-decoration: underline; text-underline-offset: .2em; }
 .teaser-transcript[open] summary { margin-block-end: .85rem; }
 @media (max-width: 45em) { .teaser-grid { grid-template-columns: minmax(0,1fr); } .teaser-player { width: min(100%,22rem); } }
+
+/* Leaving GerryLand roadbook: same Story Lab colors and focus treatment. */
+.summer-cover { display: grid; grid-template-columns: minmax(0, 2fr) minmax(12rem, 1fr); gap: clamp(1rem, 4vw, 3rem); align-items: center; }
+.summer-cover h1 { max-inline-size: none; line-height: 1.03; font-size: clamp(2.55rem, 7vw, 5.6rem); }
+.summer-cover .hero-emphasis { display: block; }
+.summer-cover p { text-align: start; }
+.summer-stone { min-block-size: 13rem; display: grid; align-content: center; gap: 1rem; justify-items: center; padding: 1rem; border: 1px solid var(--line); border-inline-start: .45rem solid var(--accent); background: var(--panel); color: var(--muted); font: 1rem/1.3 system-ui, sans-serif; letter-spacing: .18em; }
+.summer-stone span:last-child { color: var(--accent); }
+.summer-form { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); align-items: end; }
+.summer [hidden] { display: none !important; }
+.summer-form label { display: grid; gap: .4rem; min-inline-size: 0; }
+.summer select, .summer button { color: var(--ink); background: var(--panel); border: 1px solid var(--line); min-block-size: 44px; padding: .55rem .8rem; border-radius: .25rem; font: inherit; }
+.summer select { inline-size: 100%; min-inline-size: 0; }
+.summer button { border-color: var(--accent); color: var(--accent); cursor: pointer; text-align: start; }
+.summer li { margin-block: .65rem; }
+.summer-result { padding: 1.2rem; background: var(--panel); border-inline-start: 3px solid var(--accent); margin-block: 1.4rem; }
+.summer-result h3, .summer-stops h3 { display: block; margin-block-start: .25rem; }
+.summer-cycle { padding-inline-start: 1.7em; }
+#playlist-player iframe { display: block; inline-size: 100%; block-size: 22rem; border: 1px solid var(--line); margin-block: 1rem; }
+@media (max-width: 46rem) { .summer-cover { grid-template-columns: minmax(0, 1fr); } .summer-stone { min-block-size: 7rem; } }
