@@ -14,6 +14,12 @@
 
 A reaction can explain an unfamiliar work and send a viewer back to its maker. It can also put a stronger claim in the title than the source supports. Repetition can make that interpretation feel like evidence. None of those possibilities requires the artist or reactor to be acting in bad faith. **A recommendation is a route to a claim, not proof the claim is true.**
 
+## What we correct
+
+- **Evidence is not a verdict.** The New Jersey Supreme Court in [*State v. Skinner*](https://law.justia.com/cases/new-jersey/supreme-court/2014/a-57-12.html) rejected inflammatory lyrics that lacked a sufficiently direct connection to the charged offense. It did not hold that all lyrics are inadmissible or that publication makes a performer liable.
+- **A statement of fact is not the same as a reading.** The U.S. Supreme Court in [*Milkovich v. Lorain Journal*](https://tile.loc.gov/storage-services/service/ll/usrep/usrep497/usrep497001/usrep497001.pdf) distinguishes statements that assert or imply verifiable facts from expression that cannot reasonably be read that way. This note draws no conclusion about a claim involving a named artist.
+- **Apply the correction where the audience saw the mistake.** Following the [SPJ ethics code](https://www.spj.org/spj-code-of-ethics/), link the full source, label commentary, seek a response before publishing a serious allegation, and correct the misleading headline, caption or clip rather than hiding the correction elsewhere. Keep moderation, amplification and removal distinct. A platform can limit the reach of misleading framing without treating the underlying song as the offense.
+
 ## One small Story Lab test
 
 Use one original, fictional performance with a clear author credit. Make two labeled edits: one that preserves the full context and links the source, and one that begins at the sharpest moment and omits the setup. Do not put the misleading edit into public circulation. In a consented review, ask what viewers think happened, whose work they saw, and how sure they are. Then reveal the full source and ask what they revise. Record benefits as well as errors; commentary may help some viewers notice something the original alone did not make obvious. This tests framing, not the real YouTube ranking system.
