@@ -1,0 +1,28 @@
+# GerryLand After Hours — The House Kept the Sign
+
+**FICTIONALIZED · optional build-your-own adventure treatment, not canon or a venue pitch.** Story world and creative direction: Dominique Devereaux / IBLoud IVXX. Drafting assistance: Dix (OpenAI). The Artist is fictional. Real venues and references are research only. No named performer, venue, or franchise is involved.
+
+The club kept the sign. It threw away the names on the back.
+
+A night between sets becomes a map: **the Bay → the room → the yard → the universe.** The Artist can write what he wants. The game does not write his set, verse, or ending for him. In a playable version, the visitor follows the stage crew's trail and decides what the surviving record should say. Real clubs inform the contrast between rooms, not the plot or the characters.
+
+## Pick a door
+
+| Door | What the player finds | What it proves |
+| --- | --- | --- |
+| **The Night Room** | A discarded marquee plate. Its front advertises a headliner; the reverse has a shop stamp and a date. | A shop worked on the sign. The stamp alone does not name the designer. |
+| **The Afterhours Pool** | A load-in carbon copy listing a crew, one name crossed out. The time matches the shop date; it also lists the lot where the old sign was sent. | The room kept a record of labor. It does not explain why the name was crossed out. |
+| **The Casino Salvage Yard** | **Zoran**, a working name for a discarded floor-display machine. Its damaged label printer can show both the front and reverse of the same sign. A maintenance card and an archived crew credit give the missing evidence. | Players can compare what survived to what was advertised. Zoran is a tool, not an oracle. It cannot tell you what someone meant. |
+
+## Three ways to leave
+
+- **Correct the public card.** If two records agree and the credit is authorized, add the maker's name without releasing the private part of the record.
+- **Hold the evidence.** Save a restricted archive entry or mark the account “unconfirmed.” An incomplete answer is an ending, not a fail state.
+- **Leave it alone.** Walk back to the room. Nobody has to buy, collect, or expose anything to finish.
+
+An optional **Features Deck / Scrapbook** page shows the fictional plate and a plain-text caption. The plate, carbon copy, and maintenance card can be read without images, audio, color, or a timer. The first Ink test is one door choice, two contrasting records, and one decision about credit. Leave The Folded Note's existing one-spread rule intact.
+
+## Real reference, fictional application
+
+- [The 2025 Helium Tour announcement](https://cdn-p.smehost.net/sites/8e1f40b762984a27a20f577d99b7ac97/wp-content/uploads/2025/02/G_Eazy_Helium-Tour.pdf#page=2) announced Wynn dates at XS Nightclub and Encore Beach Club at Night. This is dated residency evidence, not present booking or permission. [Insomniac's Zouk event entry](https://www.insomniac.com/events/g-eazy-2022-05-21-las-vegas-nv/) documents a separate 2022 appearance, not current residency status. Do not give real club directions, send players onto private property, or imply historical mob links to any real present-day venue.
+- Greg Sanders is a craft reference for the character who takes the old record seriously, not a role in the game. [Eric Szmanda discusses Greg's interest in Vegas mob history](https://pop-culturalist.com/exclusive-interview-eric-szmanda-talks-csi-vegas-his-characters-exciting-return-and-whats-ahead/amp/); the [official CSI episode listing](https://www.paramountplus.com/shows/video/CD5iHp3Gvq2mRpt0Pe3RheLyBZfxJYqE/) shows how a nightclub can put a present story beside one from decades earlier. The adventure uses original evidence, characters, room names and dialogue.
