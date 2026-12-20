@@ -189,29 +189,32 @@
 #playlist-player iframe { display: block; inline-size: 100%; block-size: 22rem; border: 1px solid var(--line); margin-block: 1rem; }
 @media (max-width: 46rem) { .summer-cover { grid-template-columns: minmax(0, 1fr); } .summer-stone { min-block-size: 7rem; } }
 
-/* Roadbook only: low-key violet and red light, as in the 50 Ways pitch. */
+/* Roadbook only: blue and green stage light over black, with a violet edge. */
 .summer-page {
-  --bg: #160f1d;
-  --panel: #231628;
-  --ink: #fff0e7;
-  --muted: #e5ccdd;
-  --accent: #ffc693;
-  --line: #9b708e;
-  background-image: radial-gradient(ellipse at 89% 5%, #6b29804d, transparent 39rem), radial-gradient(ellipse at 6% 23%, #952a4947, transparent 34rem);
+  --bg: #080c12;
+  --panel: #0d1921;
+  --ink: #fff3db;
+  --muted: #ded8c7;
+  --accent: #a7f5d3;
+  --line: #739e9f;
+  --uv: #c8a6fc;
+  background-image: radial-gradient(ellipse at 89% 6%, #167a9666, transparent 43rem), radial-gradient(ellipse at 11% 34%, #196b4552, transparent 38rem), radial-gradient(ellipse at 89% 52%, #5b348e46, transparent 38rem);
   background-repeat: no-repeat;
 }
-.summer-page .summer-cover { padding-inline: clamp(.85rem, 3.5vw, 2.9rem); background: linear-gradient(127deg, #301722 0%, #211428 55%, #372140 100%); border-inline: 1px solid var(--line); }
+.summer-page .summer-cover { padding-inline: clamp(.85rem, 3.5vw, 2.9rem); background: radial-gradient(ellipse at 91% 88%, #6844a257, transparent 53%), linear-gradient(128deg, #091f1a 0%, #091522 48%, #102d48 100%); border-inline: 1px solid var(--line); }
 .summer-page .summer-cover h1 { font-family: "Fraunces", Georgia, serif; letter-spacing: -.045em; }
+.summer-page :is(.hero-emphasis, .summer-stone span:last-child) { color: var(--uv); }
+.summer-page .summer-cover .eyebrow { color: var(--accent); }
 .summer-page .summer-cover .lede { margin-block: 1rem .4rem; font-size: clamp(1.15rem, 3vw, 1.4rem); }
 .summer-page .summer-hero-note { color: var(--muted); }
-.summer-page .summer-stone { background: linear-gradient(150deg, #190f20 0%, #321e3d 52%, #291521 100%); border: 1px solid #b87e9c; border-inline-start: .45rem solid #f5a479; min-block-size: clamp(10rem, 34vw, 22rem); }
+.summer-page .summer-stone { background: linear-gradient(151deg, #091218 0%, #143946 46%, #211731 100%); border: 1px solid var(--line); border-inline-start: .45rem solid var(--uv); min-block-size: clamp(10rem, 34vw, 22rem); }
 .summer-page .summer-stone-gap { inline-size: min(100%, 8rem); block-size: 1px; background: var(--line); }
 .summer-page .summer-cues > article { min-inline-size: 0; background: var(--panel); border: 1px solid var(--line); padding: 1rem 1.2rem; }
 .summer-page .summer-cues h3 { display: block; margin-block: .5rem .85rem; }
 .summer-page .summer-cues p { margin-block: .45rem .75rem; text-align: start; }
 @media (forced-colors: active) { .summer-page, .summer-page .summer-cover, .summer-page .summer-stone { background-image: none; } }
 
-.summer-page .summer-vegas { background: linear-gradient(145deg, #301722, #1a111e 68%); padding-inline: clamp(.85rem, 3.5vw, 2.9rem); }
+.summer-page .summer-vegas { background: radial-gradient(ellipse at 100% 100%, #6431a14d, transparent 58%), linear-gradient(145deg, #0d2d29, #0a1421 68%); padding-inline: clamp(.85rem, 3.5vw, 2.9rem); }
 .summer-vegas details { background: var(--panel); border: 1px solid var(--line); margin-block: .8rem; padding: 0 1rem .15rem; }
 .summer-vegas summary { min-block-size: 44px; padding-block: .65rem; cursor: pointer; color: var(--accent); }
 .summer-vegas [id] { scroll-margin-block-start: 1em; }
