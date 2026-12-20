@@ -9,9 +9,9 @@
 
 ### Logline
 
-**Fictionalized premise:** An artist fights for the right not to be digitized. A hacker accepts a paid, non-violent digital task from “The Ex,” a fully fictional composite, to expose or clone his online identity and fund her startup. The Ex, the bounty, the network antagonist, and every account, break-up, and relationship in this premise are invented; they do not describe any real person or event. She later learns that access is not permission and reverses the task in “Terms” and “Return.”
+**Fictionalized premise:** After a partner takes her prototype and pitches it as his own, a Minneapolis systems-builder fights to reclaim her credit without turning the Artist who was shown it into another piece of content.
 
-After her fictional partner takes her code and presents it to a fictional Artist as his own MVP, an independent hacker discovers that she and the Artist are unknowingly fighting for the same creative freedom. To reclaim their work from the people and platforms that profit by keeping them apart, they must build a trustworthy collaboration without turning each other into content.
+A later fictional bounty tests the same boundary: access is not permission. Its characters, accounts and conduct are invented, not claims about real people.
 
 ### The premise
 
