@@ -22,6 +22,14 @@ A night between sets becomes a map: **the Bay → the room → the yard → the 
 
 An optional **Features Deck / Scrapbook** page shows the fictional plate and a plain-text caption. The plate, carbon copy, and maintenance card can be read without images, audio, color, or a timer. The first Ink test is one door choice, two contrasting records, and one decision about credit. Leave The Folded Note's existing one-spread rule intact.
 
+## Access: the one-of-one and Catalina
+
+**Verified reference:** G-Eazy and the **OneOf** platform released [*The Geralds* in 2022](https://shorefire.com/releases/entry/g-eazy-partners-with-oneof-on-genesis-nft-collection). The launch advertised rare collectibles associated with experiences, including a Resorts World Las Vegas event perk. **OneOf is the name of the platform, not proof of a specific one-of-one token.** No specific token, current benefit, or Catalina entitlement has been verified.
+
+**Proposal for the story:** Zoran reads a unique in-story pass and offers one extra perspective on the old room. If the player has no pass, they can compare two public records to reach an equally complete version of the scene. The one-of-one makes a different encounter possible; it does not buy a truer ending. Test the pass as Ink state only. No minting, wallet connection, payment, data capture, ticket claim, real backstage access, or travel required.
+
+**Catalina is an open reference, not settled canon.** A [first-person interview](https://brobible.com/culture/article/g-eazy-is-35-lives-in-new-york-and-reinventing-himself-on-helium/) recalls the Catalina *Whatever, USA* event but wavers on location; it does not establish that this is the Catalina meant here. If the reference is the [Catalina Casino in Avalon](https://www.visitcatalinaisland.com/things-to-do/catalina-casino), its operator describes it as a theater and ballroom, not a gambling casino. That would give us a useful contrast to the fictional Vegas rooms: a place to gather, not a second gambling floor. Hold the name and whether it is a place, vehicle, or other object open for the owner. Prototype the door first without naming its destination.
+
 ## Real reference, fictional application
 
 - [The 2025 Helium Tour announcement](https://cdn-p.smehost.net/sites/8e1f40b762984a27a20f577d99b7ac97/wp-content/uploads/2025/02/G_Eazy_Helium-Tour.pdf#page=2) announced Wynn dates at XS Nightclub and Encore Beach Club at Night. This is dated residency evidence, not present booking or permission. [Insomniac's Zouk event entry](https://www.insomniac.com/events/g-eazy-2022-05-21-las-vegas-nv/) documents a separate 2022 appearance, not current residency status. Do not give real club directions, send players onto private property, or imply historical mob links to any real present-day venue.
