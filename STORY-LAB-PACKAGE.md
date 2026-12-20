@@ -22,6 +22,8 @@ The music credits a [documented creative reference in “Charles Brown”](https
 
 The [site art direction in #13](https://github.com/ibloud/ibloud-ivxx-story-lab/pull/13) proposes a quieter way to present the work: warm type, dark paper, no spectacle. It includes the spacing correction from #11. It is not a separate story or a dependency for reading this package.
 
+[Optional side story: GerryLand After Hours](GERRYLAND-AFTER-HOURS.md). Choose a club door, compare the city’s discarded records, and decide what belongs in the public credit. Proposed, not part of the film or the existing Ink reading.
+
 ## If a producer asks for more
 
 1. **First look:** With approval for the recipient, send the one-sheet and treatment. Ask for 15 minutes on one decision: is the companion proof worth making?
