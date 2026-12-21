@@ -13,3 +13,5 @@ The Ink source here compiles to the JSON in `jupiter-lenormand.html` with `inkjs
 3. **Reading Cabinet.** The [current reader](../../jupiter-lenormand.html#first-draw) asks a question after each card. Choices build a story before the system names are revealed. The four starting questions and eight choice paths per question give 32 tested paths. This is still a fixed-hand demo, not a shuffled deck.
 
 The archive preserves the earlier Ink story and end-of-draw behavior. It reuses the current project's shared stylesheet, MIT Ink runtime, Book art, and card back; the original illustrated private preview remains unmodified. The archived page is intentionally not a second featured reader, and its unverified Heart and Key photographs are not copied into the repository.
+
+**Archive check:** Chromium passed keyboard focus and Tab order, three distinct reveals, no Book + Key synthesis before the third card, all four endings, returning to the lens choices without a redraw, and reset. Checked reflow at 320, 390, 768, and 1,440 CSS pixels. Native iPad/Safari and VoiceOver still need tester acceptance.
