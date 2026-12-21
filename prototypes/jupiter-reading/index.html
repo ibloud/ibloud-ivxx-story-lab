@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>Jupiter Lenormand: A three-card reading</title>
-<link rel="stylesheet" href="../../story-lab.css?v=7">
+<link rel="stylesheet" href="../../story-lab.css?v=8">
 </head>
 <body class="reader-document jupiter-reading">
 <a class="skip-link" href="#main">Skip to the reading</a>
@@ -14,9 +14,9 @@
   <section aria-labelledby="title">
     <p class="eyebrow">Jupiter Lenormand / Little White Book</p>
     <h1 id="title">A three-card reading</h1>
-    <p class="lede">Pull one card for the situation, one for the obstacle, and one for advice. See what changes when you read the pictures or the playing-card insets.</p>
-    <p>This is one fixed example, not a random draw or a prediction. The two meanings use this guide’s interpretations. The story and morals are fictional. Nothing is saved.</p>
+    <p class="jupiter-instructions">A fixed sample, not a prediction. Pull three cards to read the pictures and the playing-card insets.</p>
     <div id="opening"></div>
+    <div id="reading-controls" class="summer" role="group" aria-label="Reading choices" hidden><div id="buttons"></div></div>
     <section id="table" class="jupiter-table" aria-label="Three-card table" hidden>
       <ol class="jupiter-spread">
         <li id="slot-situation" class="jupiter-slot"><h2>1. Situation</h2><div class="jupiter-card" data-face="down"></div></li>
@@ -25,11 +25,13 @@
       </ol>
     </section>
     <div id="reading-result"></div>
-    <div id="reading-controls" class="summer" role="group" aria-label="Reading choices" hidden><div id="buttons"></div></div>
     <p id="status" class="status-note" role="status"></p>
-    <details class="art-archive">
+  </section>
+</main>
+<footer>
+    <details class="jupiter-text-fallback">
       <summary>Read the sample without interaction</summary>
-      <h2>A box beneath the table</h2>
+      <h2>What can I share without giving away what needs protecting?</h2>
       <p>A caretaker finds notebooks in a community room. A friend asks to put the whole box online. She has the key, but not every story in the box is hers to share.</p>
       <dl>
         <dt>Situation: Book / Ten of Diamonds</dt>
@@ -45,9 +47,7 @@
       <h3>Both lenses</h3><p>She asks about one page, names the hour she can give, and leaves the rest for another conversation. <strong>Moral:</strong> Share with permission and within your means.</p>
       <h3>Neither lens</h3><p>She asks what her friend hoped readers would find. They decide to write a new introduction before touching the box. <strong>Moral:</strong> If the reading doesn't fit, ask a better question.</p>
     </details>
-  </section>
-</main>
-<footer><p>Deck and direction: Dominique Devereaux / I. B. Loud IVXX. Fictional sample developed with AI assistance. This demonstration does not include the card-face photographs.</p></footer>
+<p>Deck and direction: Dominique Devereaux / I. B. Loud IVXX. Fictional sample developed with AI assistance. This demonstration does not include the card-face photographs. Nothing is saved.</p></footer>
 <script>
 /* inkjs 2.4.0 browser runtime, https://www.npmjs.com/package/inkjs/v/2.4.0
 MIT License
@@ -135,6 +135,7 @@ SOFTWARE.
     if (prefix) {
       const strong = document.createElement('strong');
       strong.textContent = prefix;
+      if (prefix === 'Moral:') p.className = 'jupiter-moral';
       p.append(strong, value.slice(prefix.length));
     } else p.textContent = value;
     body.append(p);
@@ -159,7 +160,9 @@ SOFTWARE.
     const slotName = tags.get('slot'), cardId = tags.get('card');
     const slot = slotName && slotFor(slotName);
     const stepId = slot ? 'details-' + slotName : lensSnapshot ? 'reading-ending' : 'reading-opening';
-    const {block, heading} = section(slot ? 'h3' : 'h2', tags.get('heading') || 'The reading', stepId);
+    const openingQuestion = !slot && !lensSnapshot ? lines.shift() : null;
+    const {block, heading} = section(slot ? 'h3' : 'h2', openingQuestion || tags.get('heading') || 'The reading', stepId);
+    let controlAnchor = block;
     const pairQuestion = pairLine ? lines.pop() : null;
     lines.forEach(line => paragraph(block, line));
     if (slot) {
@@ -179,6 +182,7 @@ SOFTWARE.
         paragraph(paired.block, pairLine.replace(/^Book \+ Key:\s*/, ''));
         paragraph(paired.block, pairQuestion);
         result.append(paired.block);
+        controlAnchor = paired.block;
         pairedIds.forEach(id => {
           const badge = document.createElement('p');
           badge.className = 'jupiter-pair-label';
@@ -190,6 +194,7 @@ SOFTWARE.
       endingBlock = block;
       result.append(block);
     } else opening.append(block);
+    controlAnchor.append(controls);
     drawControls();
     if (moveFocus) heading.focus();
   }
@@ -199,6 +204,7 @@ SOFTWARE.
     if (reveals === 3 && choices.length === 4) lensSnapshot = story.state.ToJson();
     for (const choice of choices) control(choice.text, () => { story.ChooseChoiceIndex(choice.index); show(); });
     if (!choices.length && endingBlock) control('Return to the lens choices', () => {
+      document.getElementById('reading-pair').parentElement.append(controls);
       endingBlock.remove();
       endingBlock = null;
       story.state.LoadJson(lensSnapshot);
@@ -206,11 +212,12 @@ SOFTWARE.
       buttons.firstElementChild.focus();
       status.textContent = 'The same three cards are still on the table. Choose another lens.';
     });
-    control('Start over', () => reset(true));
+    if (endingBlock) control('Start over', () => reset(true));
     status.textContent = '';
   }
   function reset(focus) {
     story = new inkjs.Story(data);
+    table.before(controls);
     opening.replaceChildren();
     result.replaceChildren();
     reveals = 0;

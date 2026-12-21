@@ -237,3 +237,11 @@
   .jupiter-reading .jupiter-slot:not([data-active]) .jupiter-card { inline-size: 6rem; min-block-size: 3rem; }
   .jupiter-reading .jupiter-slot[data-active] .jupiter-card { inline-size: 100%; }
 }
+
+.jupiter-reading .jupiter-instructions { color: var(--muted); }
+.jupiter-reading #reading-opening h2 { margin-block: .85rem .4rem; }
+.jupiter-reading #reading-result .jupiter-step { border-block-start: 1px solid var(--line); padding-block-start: 1rem; margin-block-start: 1rem; }
+.jupiter-reading .jupiter-moral { border-inline-start: .25rem solid var(--accent); padding: .65rem .85rem; background: var(--panel); }
+.jupiter-reading .jupiter-text-fallback { margin-block-end: .9rem; }
+.jupiter-reading .jupiter-text-fallback summary { cursor: pointer; color: var(--muted); inline-size: fit-content; padding-block: .4rem; }
+.jupiter-reading .jupiter-text-fallback summary:focus-visible { outline: 2px solid var(--accent); outline-offset: .2rem; }
