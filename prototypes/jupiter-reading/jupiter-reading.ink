@@ -10,6 +10,9 @@ At closing time, a community-room caretaker finds a box of old notebooks. Some p
 * [Pull card 1: Situation] -> book
 
 === book ===
+# reveal: 1
+# slot: situation
+# card: book
 # heading: 1. Situation — Book / Ten of Diamonds
 Lenormand picture: What's hidden, and what should be handled with discretion.
 Cardology inset: Material success and resources, including what you have available to share.
@@ -17,6 +20,9 @@ The notebooks are valuable, but they don't all have the same audience. Inside th
 * [Pull card 2: Obstacle] -> heart
 
 === heart ===
+# reveal: 2
+# slot: obstacle
+# card: heart
 # heading: 2. Obstacle — Heart / Jack of Hearts
 Lenormand picture: Love and affection.
 Cardology inset: Devotion expressed through service, and the limits of sacrifice.
@@ -24,10 +30,15 @@ The request is loving. It would still leave her alone with the scanning, the per
 * [Pull card 3: Advice] -> key
 
 === key ===
+# reveal: 3
+# slot: advice
+# card: key
 # heading: 3. Advice — Key / Eight of Diamonds
 Lenormand picture: An opening, or access to what was closed.
 Cardology inset: Influence over resources and responsibility for managing them.
 The caretaker lifts the key from her pocket. She can open the cupboard, but opening it doesn't answer what to share or how much work to promise.
+# pair: book+key
+Book + Key: The Book asks what should stay private. The Key gives her access, but not permission to share someone else's story.
 Which reading feels useful for this question? This is a choice, not a test of who you are.
 * [Lenormand: follow the pictures] -> lens_picture
 * [Cardology: follow the insets] -> lens_inset

@@ -1,6 +1,6 @@
 # Jupiter Lenormand · A three-card reading
 
-Private review workflow; no homepage, sitemap, credits-page, stylesheet, or production changes. This is one authored spread, not a randomizer, commercial fortune-telling product, or universal definition of either tradition.
+Private review workflow; no homepage, sitemap, credits-page, site-wide styling, or production changes. This is one authored spread, not a randomizer, commercial fortune-telling product, or universal definition of either tradition.
 
 ## Source authority
 
@@ -8,7 +8,7 @@ Creative direction and Jupiter deck design: Dominique Devereaux / I. B. Loud IVX
 
 ## Try or verify
 
-- Open this draft's rendered `/prototypes/jupiter-reading/` route. The existing Story Lab stylesheet is the only stylesheet. Open “Read the sample without interaction” if JavaScript is unavailable.
+- Open this draft's rendered `/prototypes/jupiter-reading/` route. The existing Story Lab stylesheet is the only stylesheet, and added rules are scoped to this route. The public-code preview uses placeholders. A private owner-only HTML copy can define `window.JUPITER_ARTWORK` before the player script with keys `back`, `Book`, `Heart`, `Key`, each containing `src` and `alt`; do not commit those image files or image data. Open “Read the sample without interaction” if JavaScript is unavailable.
 - For editing, open `jupiter-reading.ink` in [Inky](https://www.inklestudios.com/ink/). The JSON in `index.html` is compiled with the same inkjs 2.4.0 package as the existing Folded Note prototype. The browser includes that package's MIT-licensed runtime and copyright notice. The runtime is bundled so the route makes no third-party requests to run the demo.
-- From this directory, `npm install --no-save inkjs@2.4.0` then `node verify.cjs`. It recompiles the Ink, checks the embedded JSON, traverses the same three reveals and all four endings, and restores the lens-choice checkpoint.
+- From this directory, `npm install --no-save inkjs@2.4.0` then `node verify.cjs`. It recompiles the Ink, checks the embedded JSON, checks explicit Ink `slot`, `card`, `reveal` and `pair` tags, traverses the same three reveals and all four endings, and restores the lens-choice checkpoint.
 - Browser keyboard and narrow viewport checks do not establish native VoiceOver acceptance. The deterministic fixture deliberately excludes full-deck shuffle, online generation, account, payments, and production release.
