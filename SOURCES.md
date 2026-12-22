@@ -75,3 +75,7 @@ Do not add a post-level claim until the creator supplies the URL and date. Do no
 ## Source policy
 
 Prefer primary public posts, official ticket listings, copyright records and platform terms. Preserve the public URL, date visible on the page, what it states and its truth-status label. Corrections should amend the repository rather than overwrite the historical record without explanation.
+
+## Signal trail prototype — December 22, 2026
+
+The original four GerryLand posts above were re-read directly. The watch-party post displays April 30; the investor-analysis reblog displays May 2. The Collision explicitly gives the audience a choice; the Ink catch-up adapts that fictional premise. Official release references: [2015 original](https://www.youtube.com/watch?v=3WxQgvuT6ZI), [2021 sequel](https://www.youtube.com/watch?v=f0uOJCotU8o), [2026 remix, label-provided credits](https://www.youtube.com/watch?v=nK1Sbf0m-W4). These are voluntary publisher-hosted references, not licensed soundtrack assets. No public vote tally, live event, artist cooperation or PDS integration is claimed.
