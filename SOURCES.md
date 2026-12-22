@@ -90,3 +90,5 @@ Pilot process references: [EVEN STUDIO invite-only and marketplace](https://stud
 
 - [Complex, Will Lavin, September 24, 2026](https://www.complex.com/music/a/will-lavin/g-eazy-ezmny-records-empire-partnership-ty-dolla-sign) corroborates the new EZMNY/EMPIRE partnership; it does not establish G-Eazy ownership of a second label.
 - The pitch PDF is original project material and an Ink reward; the public file is not a secure access gate. No individual player identity, visit, pitch receipt or acceptance is recorded.
+
+- **DOCUMENTED — professional representation, checked December 22, 2026:** [G-Eazy official contact](https://g-eazy.com/pages/contact) identifies Bad Habit management; the [Bad Habit artist page](https://ourbadhabit.com/artist/g-eazy/) identifies management and agent business routes. Recheck the original pages before relying on names or addresses. Official business sources only, no private details, no invitation for fan contact, no affiliation or clearance.
