@@ -4,19 +4,18 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   {% seo %}
-  <link rel="stylesheet" href="{{ '/story-lab.css' | relative_url }}?v=7">
+  <link rel="stylesheet" href="{{ '/story-lab.css' | relative_url }}?v=8">
 </head>
-<body class="reader-document">
+<body class="reader-document{% if page.story_theme == 'signal' %} signal-document{% endif %}">
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="lab-header">
-    <a class="lab-wordmark" href="{{ '/' | relative_url }}">IBLoud IVXX Story Lab</a>
-    <nav aria-label="Primary">
-      <a href="{{ '/STORY-TREATMENT.html' | relative_url }}">Story Treatment</a>
-      <a href="{{ '/SOURCES.html' | relative_url }}">Sources</a>
-      <a href="{{ '/RIGHTS.html' | relative_url }}">Rights</a>
-    </nav>
-  </header>
+  <a class="lab-wordmark" href="{{ '/' | relative_url }}">IBLoud IVXX Story Lab</a>
+  <nav class="lab-primary-nav" aria-label="Primary"><a href="{{ '/' | relative_url }}#story">Story</a><a href="{{ '/' | relative_url }}#make-your-project">For filmmakers</a><a href="{{ '/' | relative_url }}#sound">Music</a><a href="{{ '/' | relative_url }}#decks">Decks</a><a href="{{ '/' | relative_url }}#source-trace">Research</a></nav>
+</header>
   <main id="main">{{ content }}</main>
-  <footer>IBLoud IVXX Story Lab · Independent development record</footer>
+  <footer>
+    <nav aria-label="Project records" class="lab-records"><a href="{{ '/STORY-TREATMENT.html' | relative_url }}">Story treatment</a><a href="{{ '/SOURCES.html' | relative_url }}">Sources and verification</a><a href="{{ '/RIGHTS.html' | relative_url }}">Rights and clearance</a></nav>
+    <p>IBLoud IVXX Story Lab · Independent development record</p>
+  </footer>
 </body>
 </html>

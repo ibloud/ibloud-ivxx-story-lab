@@ -1,4 +1,4 @@
-# The Signal Between Us — original cue prompts
+# The <span class="signal-word">Signal</span> Between Us <span class="signal-subtitle">— original cue prompts</span>
 
 **Development prompts only.** These turn the 2024 technical mashup studies into arrangement briefs for new instrumentals; they do not request a recreation of the recordings. The source studies document the creator's work with Rave.dj, Fadr and Audacity. Their named recordings stay reference-only. Story world and musical direction: Dominique Devereaux / IBLoud IVXX. Prompt drafting assistance: Dix (OpenAI). No artist participation or endorsement implied.
 

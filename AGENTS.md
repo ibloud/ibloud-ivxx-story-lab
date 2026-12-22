@@ -35,3 +35,16 @@ source and observed live behavior separately. Automated checks do not establish 
 iPad/Safari/VoiceOver acceptance. MCP tools do not automatically discover or enforce this file.
 
 No nested AGENTS.md was found in the inspected revision; add one only for materially different directory requirements.
+
+## Story Lab presentation continuity
+
+Keep exactly one site-level `Primary` menu (Story, For filmmakers, Music, Decks,
+Research in that order) on every authored HTML page and `_layouts/default.html`.
+Keep page-specific anchors and project records separate and clearly labeled;
+retain existing local destinations. Use `story-lab.css` only, including a
+consistent cache revision. Run `python scripts/check-site-continuity.py` after
+any navigation, page or stylesheet change. Then inspect representative rendered
+pages including small/mobile and desktop widths; a static-source pass is not a
+browser or native-device acceptance test. Keep the existing ink/jade/deep-blue/
+violet palette and the original three-pulse signal motif; don't replace artwork
+or expand page scope merely to make things look alike.
