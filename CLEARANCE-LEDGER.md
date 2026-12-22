@@ -17,6 +17,8 @@
 | Leaving GerryLand — Signal Without Sender | Original instrumental instruction; generated output | Suno v6-mini development master only | No human performance added | Generated 2026-12-20; free plan; no download | DEVELOPMENT ONLY | Rights and listening review required before any synchronization or distribution |
 | Leaving GerryLand — Endless, Mended | Original instrumental instruction; generated output | Suno v6-mini development master only | No human performance added | Generated 2026-12-20; free plan; no download | DEVELOPMENT ONLY | Rights and listening review required before any synchronization or distribution |
 
+| Leaving GerryLand — Endless, Mended (intergenerational audition) | Original instrumental prompt; generated output | One 2:53 development take | No human performance added | Suno v6 via Pollo, 2026-12-22; eight credits; plan and commercial use unverified | DEVELOPMENT ONLY | Owner listened; verify motif, source/rights and output terms before commercial synchronization or distribution |
+
 ## Private evidence fields
 
 Do not publish contracts or personal contact information. Maintain a private record containing agreement date, parties, rights granted, territory, term, media, exclusivity, compensation, recoupment, approval, credit, termination and document location.

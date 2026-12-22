@@ -12,6 +12,10 @@
 - Ask a listener who hasn't read the treatment: **“What changed between the first and last signal?”** Judge the story beat, not whether it resembles a commercial recording. Note any lead vocal, recognizable borrowed material, or missing pause; revise or discard that take rather than treating a prompt as proof of the result.
 - Review links are provided separately, not embedded here. Do not commit audio masters, private correspondence, isolated stems, or an unlisted link unless separate sharing and use are authorized. The prompts are review materials, not a license or a public soundtrack release.
 
+## Intergenerational sound direction — owner review, 22 December 2026
+
+See the [Leaving GerryLand musical design](TRACKLIST.md#musical-lineage). Older and younger generations share a musical vocabulary of original rhythm, keys, horns, room and response, not an obligation to reproduce another artist's music. Club C.C. is a fictional memory of communal groove. The older protagonist uses the digital tools to find her own voice and pass choices to her daughter. The existing six prompts and A/B listening test below are unchanged; any revised arrangement must be reviewed against the same original three-tap motif and the unscored memorial. No further generation or commercial release is authorized.
+
 ## Make the first test
 
 In Suno Custom, switch on **Instrumental** and paste a block below into the style/description field. Duration and bar counts are edit targets, not guaranteed generator controls. Generate **Signal Without Sender** and **Endless, Mended** first. If the same tap motif does not carry across, record a new wood tap or programmed hit yourself and place that same sound in both cues in your editor. Do not upload a mashup, a separated stem, a commercial recording, a reference vocal, a private recording, or the tribute image. Use no artist name, voice imitation, identifiable melody, lyric, hook, or sample. For any vocal version, start with separately documented human-authored lyrics and properly authorized performers.
@@ -98,6 +102,24 @@ Instrumental narrative hip-hop score, target 104–105 BPM. Preserve the source 
 Dominique selected Take A for review: the hip-hop pocket leaves room for the illustrator. [The Folded Note is its separate lyric companion](lyrics/ai-assisted-drafts/THE-FOLDED-NOTE-TAKE-A.md). Take A remains instrumental.
 
 Private review test: can a listener identify the same three taps after the silent bar, and name what changed without being prompted? If neither take passes, record the same original three taps once and edit them into both cues. Do not score the eight-second hold or the dedication in *After the Light*.
+
+## 22 December 2026 — intergenerational return audition
+
+**Let the Signal Fade.** The *Endless, Mended* variation is the sonic companion to this route toward the existing *The Exit Is Still Open* ending. She hears what was beautiful, lets the signal linger and decay, and continues on her own terms.
+
+One owner-approved Suno v6 instrumental generation via Pollo (8 credits). One output returned, 2:53; the owner responded positively and requested a personal tribute video. It is a development take, not a seventh cue or a commercial master. No reference media or lyrics were uploaded, and no named artist was used in the actual prompt. The track's exact tempo, motif, recognizable material and use rights still require review. No recording, private preview link, or personal family data is published here.
+
+Exact audition description:
+```text
+Endless, Mended — a closing cue for Leaving GerryLand. Begin with two close dry wooden taps, a perceptible gap, and a third tap. 104–105 BPM, human pocket, no quantized perfection. Begin with a spare electric piano and short bass answer; build into a warm original jazz-funk pocket with nimble keyboard voicings, a restrained syncopated electric bass, lightly swung live-feeling drums, and brief conversational muted brass replies. The brass never overpowers the keys; each phrase leaves a space for the next. Pull the band back for one full bar of silence, then return to the exact three taps and let the third ring naturally. End on an open chord and room tone, not a grand finale. An older woman remembers the warmth of a family gathering and leaves it open for her daughter's own choices. Instrumental only; no vocals, samples, recognizable melodies, familiar hooks, imitation, or cinematic trailer swells.
+```
+
+Style:
+```text
+Warm jazz-funk and soul with a restrained hip-hop pocket; electric piano, muted bass, live-feeling drums, conversational brass; 104–105 BPM, analog room warmth and modern clarity.
+```
+
+Instrumental mode enabled. The original six prompts and A/B test remain available above. [Clearance Ledger](CLEARANCE-LEDGER.md) records the hold; no extra credits or commercial release are authorized.
 
 ## Listening and release
 
