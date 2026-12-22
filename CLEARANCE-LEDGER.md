@@ -23,3 +23,14 @@
 
 Do not publish contracts or personal contact information. Maintain a private record containing agreement date, parties, rights granted, territory, term, media, exclusivity, compensation, recoupment, approval, credit, termination and document location.
 
+
+## Editorial photographs — 22 December 2026
+
+Two third-party photographs on The Long Game have independently documented copyright licences, separate from the narrative, music and code licenses:
+
+- assets/g-eazy-windsor-crisco1492-2024.jpg: Crisco 1492, [source photograph](https://commons.wikimedia.org/wiki/File:G-Eazy_performing_at_Caesars_Windsor,_2024-08-23_11.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Wikimedia 1280px thumbnail, unmodified.
+- assets/g-eazy-gage-skidmore-2023.jpg: Gage Skidmore, [source photograph](https://commons.wikimedia.org/wiki/File:G-Eazy_by_Gage_Skidmore.jpg), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). Wikimedia 960px thumbnail, unmodified.
+
+Use them in the independent factual editorial only, with visible photographer and licence attribution. No implication of artist approval, merchandise, endorsement, commercial likeness rights or film clearance. Any adaptation, removal of credit or repurposing requires separate review. Original illustrations are captioned separately.
+
+- The two-page original pitch PDF uses existing original AI-assisted Story Lab room art. No artist photos or music are reproduced in the pitch. The public PDF is a narrative reward only; download does not establish receipt, agreement, endorsement or any license.

@@ -95,3 +95,9 @@ See [COLLABORATION.md](COLLABORATION.md) for boundaries and the response path.
 ## Rights status
 
 This one-sheet pitches an original, fictionalized development concept. It does not grant rights to any third-party name, likeness, music, footage, mark, post or private story. No commercial production, named-person portrayal or implied endorsement is authorized by this document. All participation, ownership, compensation, approvals and permitted uses must be established in signed agreements.
+
+## Catalogue pilot: economic and human value
+
+Use what is already available before spending. Illustration only, not a forecast or EVEN fee quote: 100 starts, five optional $10 purchases, $50 gross; assumed $2 per order in fees/fulfillment leaves $40. Subtract $20 cash setup for $20 cash surplus; value two hours of labor at $25/hour and the fully costed result is a $30 loss. At $8 per sale, nine sales cover $70. Replace assumptions with actual receipts, rights splits, refunds and labor. The technical pilot requires no new spend.
+
+Measure time reclaimed, creative choice, peace and freedom to walk away alongside financial sustainability. Money supports a life; it does not measure its value. See [the waterfall](WATERFALL.md) and [the editorial and playable proof](THE-LONG-GAME.html).
