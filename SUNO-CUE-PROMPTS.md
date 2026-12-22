@@ -12,6 +12,10 @@
 - Ask a listener who hasn't read the treatment: **“What changed between the first and last signal?”** Judge the story beat, not whether it resembles a commercial recording. Note any lead vocal, recognizable borrowed material, or missing pause; revise or discard that take rather than treating a prompt as proof of the result.
 - Review links are provided separately, not embedded here. Do not commit audio masters, private correspondence, isolated stems, or an unlisted link unless separate sharing and use are authorized. The prompts are review materials, not a license or a public soundtrack release.
 
+## Intergenerational sound direction — owner review, 22 December 2026
+
+See the [Leaving GerryLand musical design](TRACKLIST.md#musical-lineage). Older and younger generations share a musical vocabulary of original rhythm, keys, horns, room and response, not an obligation to reproduce another artist's music. Club C.C. is a fictional memory of communal groove. The older protagonist uses the digital tools to find her own voice and pass choices to her daughter. The existing six prompts and A/B listening test below are unchanged; any revised arrangement must be reviewed against the same original three-tap motif and the unscored memorial. No new Suno generation or commercial release is authorized.
+
 ## Make the first test
 
 In Suno Custom, switch on **Instrumental** and paste a block below into the style/description field. Duration and bar counts are edit targets, not guaranteed generator controls. Generate **Signal Without Sender** and **Endless, Mended** first. If the same tap motif does not carry across, record a new wood tap or programmed hit yourself and place that same sound in both cues in your editor. Do not upload a mashup, a separated stem, a commercial recording, a reference vocal, a private recording, or the tribute image. Use no artist name, voice imitation, identifiable melody, lyric, hook, or sample. For any vocal version, start with separately documented human-authored lyrics and properly authorized performers.

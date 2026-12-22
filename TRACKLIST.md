@@ -36,6 +36,22 @@ Create a six-cue original suite:
 
 Human-written lyrics should establish the story before generative arrangement. No prompt should request imitation of G-Eazy, Megan Thee Stallion, Logic, or another living artist.
 
+<a id="musical-lineage"></a>
+
+## Leaving GerryLand — intergenerational musical design (22 December 2026)
+
+**Attributed creator direction; fictionalized character layer:** The older protagonist uses digital music tools to revisit the music she remembers from her father and grandfather, but to develop her own voice. The grandfather dies with unresolved shame and cannot pass on everything he wanted her to have. She is not searching the feed for an artist to complete her. She is making an inheritance her daughter can use: self-recognition, creative skill, her name on her work, and the freedom to leave. Club C.C. represents the communal sound of Maze, not a real venue or literal afterlife claim. The father remembers Quincy Jones and Chick Corea; father and grandfather share Thelonious Monk and the Horny Horns. The Unwritten Sister represents the unrealized work of an earlier woman artist. Keep space for discovery rather than fabricating her missing music. This direction belongs to the story, not a claim about any real person's private life.
+
+The [50 Ways production brief](https://50ways.loptrlab.com/docs/creative-brief.html) is the controlling five-song EP reference. Here, the inherited musical vocabulary serves the existing six instrumental cues. These historical recordings are listening references only:
+
+- **Father — Quincy Jones:** [The Dude (1981)](https://shop.decca.com/products/the-dude) and [Wee B. Dooinit — Acappella Party](https://www.milesdavis.com/track/wee-b-dooinit-acappella-party/) from Back on the Block (1989). Distinct instrumental and vocal roles, pocket, arrangement and mutual response; credit contributors. **Signal Without Sender / Endless, Mended:** one original three-tap phrase, changed arrangement between generations.
+- **Shared language — [Chick Corea](https://chickcorea.com/about-chick/) and [Thelonious Monk](https://www.theloniousmonkmusic.com/bio/):** electric-key timbre, harmonic surprise, improvised phrasing, purposeful gaps. **No Private Knowledge / Violet Witness:** reintroduce an original harmonic or rhythmic idea without forcing a resolved chord.
+- **Shared funk — [Fred Wesley & the Horny Horns featuring Maceo Parker, A Blow for Me, a Toot to You (1977)](https://georgeclinton.com/audio/fred-wesley-the-horny-horns-a-blow-for-me-a-toot-to-you/):** brass against the rhythm section, accents and short answers rather than nonstop layers. **Gerryland After Dark:** optional original horn-like sounds or newly performed brass, leaving space for the groove.
+- **Club C.C. — [Maze featuring Frankie Beverly, Live in New Orleans (1981)](https://music.apple.com/us/album/live-in-new-orleans/1440849026):** warmth, sustained groove, communal call-and-response. Carry that human warmth toward **Endless, Mended** without copying a tune or recording.
+- **The digital bridge — [Laze Elliott's December 22 listening homework](https://playitforward.loptrlab.com/field-notes/from-the-floppy-disk-to-the-feed/#homework):** distinct studio sound, sustained lyric versus punchline, breakbeats and the difference between creative invention and monetization. **The Feed Decides:** contrast repetitive digital circulation with an original break or silence; the daughter can choose her own path.
+
+**Design test:** retain the existing A/B opener/return test and the unscored memorial in *After the Light*. Invite the listener to hear a family memory become their own creative possibility rather than a facsimile of a famous record. Keep the human original title track, separate Suno experiments, actual session inputs and generated versions identified. A human arranger may propose new performances, instrumentation and mix choices; do not automatically replace approved takes or spend credits. No sample, melody, lyric, performance, voice imitation, rights grant, collaboration or commercial release is inferred from a reference.
+
 ## Production references: credits versus listening notes
 
 | Recording | What the released credits say |

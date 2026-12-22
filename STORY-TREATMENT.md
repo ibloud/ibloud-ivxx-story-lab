@@ -61,6 +61,10 @@ In *The Folded Note*, she leaves him a way to find himself without asking him to
 
 **Resolution:** She corrects her credit, lets him decide what to do with the note, and chooses a life of her own. We see her walk through the door and cut there. The lost original pitch remains unresolved in the research record.
 
+## Musical inheritance — 22 December 2026
+
+**Fictionalized creator direction:** The older protagonist revisits the sounds her father and grandfather shared, using digital production to discover her own voice, not to repeat their lives or an artist's identity. Her grandfather dies with unresolved shame and cannot pass on everything he wanted her to have. She wants her daughter to inherit the confidence and creative ownership that remained unspoken. Club C.C. is the imagined communal room, its musical feeling informed by Maze featuring Frankie Beverly. See the [soundtrack development map](TRACKLIST.md#musical-lineage) for the dated Quincy Jones, Chick Corea, Thelonious Monk, Horny Horns and Maze listening references. The Unwritten Sister holds space for an earlier woman's unrealized artistry; the story honors what is missing without inventing a recovered recording. This is the intergenerational lens for the existing journey; the five-part plot, final exit and original music/rights boundaries remain unchanged.
+
 ## Character functions
 
 | Character | Wants | Fears | Ethical movement |
