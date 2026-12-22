@@ -5,6 +5,7 @@
   const narrative = document.getElementById('clue-narrative');
   const choices = document.getElementById('clue-choices');
   const reveals = document.getElementById('clue-reveals');
+  const reward = document.getElementById('clue-reward');
   if (!root || !data || !window.inkjs) return;
   const cards = {
     original: ['2015 · Tumblr Girls — G-Eazy featuring Christoph Andersson', '3WxQgvuT6ZI'],
@@ -47,6 +48,25 @@
     article.append(document.createElement('br'), button);
     reveals.append(article);
   }
+  function unlockPitch() {
+    if (seen.size !== Object.keys(cards).length || !reward.hidden) return;
+    const heading = document.createElement('h3');
+    heading.textContent = 'You found the invitation.';
+    const description = document.createElement('p');
+    description.textContent = 'Now you have the production pitch. Share it if you wish, or simply take your next step.';
+    const download = document.createElement('a');
+    download.className = 'cta lab-primary';
+    download.href = 'assets/editorial/the-signal-between-us-pitch-and-pilot.pdf';
+    download.download = 'the-signal-between-us-pitch-and-pilot.pdf';
+    download.textContent = 'Download the pitch & pilot brief (PDF, 2 pages)';
+    const alternative = document.createElement('a');
+    alternative.href = 'PITCH-ONE-SHEET.html';
+    alternative.textContent = 'Read the accessible HTML story pitch';
+    const paragraph = document.createElement('p');
+    paragraph.append(alternative);
+    reward.append(heading, description, download, paragraph);
+    reward.hidden = false;
+  }
   function advance() {
     narrative.replaceChildren();
     choices.replaceChildren();
@@ -59,6 +79,7 @@
       }
       for (const tag of story.currentTags || []) {
         if (tag.startsWith('reveal:')) reveal(tag.slice(7));
+        if (tag === 'reward:pitch') unlockPitch();
       }
     }
     for (const choice of story.currentChoices) {
@@ -73,6 +94,8 @@
     story = new inkjs.Story(JSON.parse(data.textContent));
     seen.clear();
     reveals.replaceChildren();
+    reward.replaceChildren();
+    reward.hidden = true;
     advance();
     narrative.focus();
   }
