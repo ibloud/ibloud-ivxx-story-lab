@@ -64,7 +64,12 @@
     alternative.textContent = 'Read the accessible HTML story pitch';
     const paragraph = document.createElement('p');
     paragraph.append(alternative);
-    reward.append(heading, description, download, paragraph);
+    const invitation = document.createElement('p');
+    const inquiry = document.createElement('a');
+    inquiry.href = 'COLLABORATION.html';
+    inquiry.textContent = 'Suggest a 15-minute conversation or leave feedback';
+    invitation.append('See a fit? ', inquiry, '. The response is entirely optional.');
+    reward.append(heading, description, download, paragraph, invitation);
     reward.hidden = false;
   }
   function advance() {
