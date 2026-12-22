@@ -1,6 +1,26 @@
-# The Signal Between Us — original cue prompts
+# The <span class="signal-word">Signal</span> Between Us <span class="signal-subtitle">— original cue prompts</span>
 
 **Development prompts only.** These turn the 2024 technical mashup studies into arrangement briefs for new instrumentals; they do not request a recreation of the recordings. The source studies document the creator's work with Rave.dj, Fadr and Audacity. Their named recordings stay reference-only. Story world and musical direction: Dominique Devereaux / IBLoud IVXX. Prompt drafting assistance: Dix (OpenAI). No artist participation or endorsement implied.
+
+## Hear one development result
+
+<section class="cue-listening-example" aria-labelledby="cue-listening-title">
+  <figure>
+    <img src="assets/endless-mended-tribute.webp" alt="A vinyl record on a wooden turntable in an amber-lit room, with a keyboard and record sleeves beyond it." width="608" height="760">
+    <figcaption>Tribute artwork · AI-assisted illustration, approved by Dominique Devereaux.</figcaption>
+  </figure>
+  <div>
+    <h3 id="cue-listening-title">Endless, Mended · Let the Signal Fade</h3>
+    <p><strong>One listening example · 2:53 · Development audition</strong></p>
+    <p>Human-directed AI instrumental, generated with Suno v6 via Pollo on 22 December 2026 for eight credits. Listen for the space between rhythmic statements, the warm keys and the answering brass. Compare what you hear with the <a href="#audition-record">exact audition prompt</a> below; the prompt is an intent, not proof that every instruction was met.</p>
+    <audio controls preload="none" aria-label="Endless, Mended, two minutes fifty-three seconds, development audition">
+      <source src="https://videocdn.pollo.ai/web-cdn/pollo/production/cmxysz3l107q99w2wx114q59c/audio/1797949985444-1a2c77c0-e9d4-43ba-8422-49bb2a758ddc.mp3" type="audio/mpeg">
+      This browser does not support the audio player.
+    </audio>
+    <p><a href="https://videocdn.pollo.ai/web-cdn/pollo/production/cmxysz3l107q99w2wx114q59c/audio/1797949985444-1a2c77c0-e9d4-43ba-8422-49bb2a758ddc.mp3">Open the listening example directly (Pollo audio)</a> if the player is unavailable.</p>
+    <p>Shared with the owner's authorization for noncommercial educational listening only. No permission to reuse, release, remix or synchronize is granted here. The account tier and commercial output rights are not verified. See <a href="https://pollo.ai/terms-and-conditions">Pollo's terms</a> and the <a href="CLEARANCE-LEDGER.html">Clearance Ledger</a>. The remaining generated takes stay private.</p>
+  </div>
+</section>
 
 ## Leaving GerryLand — two-cue listening test
 
@@ -10,7 +30,12 @@
 - **B — Endless, Mended:** the same rhythmic idea, but let the third tap decay. The change should read as leaving room for an answer, not as a victory cue.
 - When testing against picture, keep the indicated silence and memorial card in the separate *After the Light* companion completely unscored.
 - Ask a listener who hasn't read the treatment: **“What changed between the first and last signal?”** Judge the story beat, not whether it resembles a commercial recording. Note any lead vocal, recognizable borrowed material, or missing pause; revise or discard that take rather than treating a prompt as proof of the result.
-- Review links are provided separately, not embedded here. Do not commit audio masters, private correspondence, isolated stems, or an unlisted link unless separate sharing and use are authorized. The prompts are review materials, not a license or a public soundtrack release.
+- Only the owner-approved listening example above is shared publicly; all other review links are provided separately. Do not commit audio masters, private correspondence, isolated stems, or an unlisted link unless separate sharing and use are authorized. The prompts are review materials, not a license or a public soundtrack release.
+
+<figure class="cue-illustration">
+  <img src="assets/the-signal-between-us-concept-poster.jpg" alt="The Signal Between Us concept poster, showing two figures separated by a digital cityscape and a bright waveform." width="1600" height="800" loading="lazy">
+  <figcaption>The Signal Between Us · Fictional Story Lab development concept. The waveform is a visual metaphor, not a recording.</figcaption>
+</figure>
 
 ## Intergenerational sound direction — owner review, 22 December 2026
 
@@ -62,6 +87,11 @@ A persona makes an entrance, then chooses not to repeat the move the audience ex
 Instrumental character theme, dark pop and hip-hop production. Open with roughly twelve quiet seconds of soft floor tom, muted keys and room tone. At 100 BPM, bring in a firm drum entrance; move to a 120 BPM grid felt in half-time with a heavier backbeat. An original short three-note motif appears once, then returns with its last note withheld. Finish dry and controlled, without a big riser or impact. No vocals or sampled sounds.
 ```
 
+<figure class="cue-illustration">
+  <img src="assets/after-the-light-edit-room.webp" alt="A microphone resting on a wooden table between empty chairs in a quiet, softly lit editing room." width="1200" height="800" loading="lazy">
+  <figcaption>After the Light · Existing edit-room concept art. Silence and room tone are part of the storytelling.</figcaption>
+</figure>
+
 ## 5. No Private Knowledge
 
 **Arrangement reference:** 95 BPM · Pain A Human Has 2 Go Through · The Lab
@@ -103,11 +133,13 @@ Dominique selected Take A for review: the hip-hop pocket leaves room for the ill
 
 Private review test: can a listener identify the same three taps after the silent bar, and name what changed without being prompted? If neither take passes, record the same original three taps once and edit them into both cues. Do not score the eight-second hold or the dedication in *After the Light*.
 
+<a id="audition-record"></a>
+
 ## 22 December 2026 — intergenerational return audition
 
 **Let the Signal Fade.** The *Endless, Mended* variation is the sonic companion to this route toward the existing *The Exit Is Still Open* ending. She hears what was beautiful, lets the signal linger and decay, and continues on her own terms.
 
-One owner-approved Suno v6 instrumental generation via Pollo (8 credits). One output returned, 2:53; the owner responded positively and requested a personal tribute video. It is a development take, not a seventh cue or a commercial master. No reference media or lyrics were uploaded, and no named artist was used in the actual prompt. The track's exact tempo, motif, recognizable material and use rights still require review. No recording, private preview link, or personal family data is published here.
+One owner-approved Suno v6 instrumental generation via Pollo (8 credits). One output returned, 2:53; the owner responded positively and requested a personal tribute video. It is a development take, not a seventh cue or a commercial master. No reference media or lyrics were uploaded, and no named artist was used in the actual prompt. The track's exact tempo, motif, recognizable material and use rights still require review. One owner-authorized noncommercial educational listening example is linked above; no audio master, other private preview link, or personal family data is included.
 
 Exact audition description:
 ```text
@@ -123,7 +155,7 @@ Instrumental mode enabled. The original six prompts and A/B test remain availabl
 
 ## Listening and release
 
-- **For the audience:** after review and clearance, present a short A/B of the opener and return with text cue notes and no autoplay. The music should tell the story without the mashup recordings or private material. Keep the legacy studies identified as arrangement research, not synchronized soundtrack assets.
+- **For the audience:** the single educational example above demonstrates the development process. A short public A/B of the opener and return remains a future option, subject to review and clearance. The music should tell the story without the mashup recordings or private material. Keep the legacy studies identified as arrangement research, not synchronized soundtrack assets.
 - **For a private reviewer:** offer the same two original cues and the short treatment, with no obligation to reply or participate. A listening copy does not give permission to reuse, publish, remix, or redistribute; any use beyond review is separate and agreed in writing. Keep the human original *50 Ways to Leave Another* separate from its Suno alternate.
 - **Before publishing:** log prompt, model, date, account tier, eligible download, sources, human-authored material and edits using [AI Disclosure](AI-DISCLOSURE.md) and the [Clearance Ledger](CLEARANCE-LEDGER.md). Review outputs for unintended recognizable material. Suno distinguishes [free personal/noncommercial use](https://help.suno.com/en/articles/9601601) from [commercial use on eligible paid downloads](https://help.suno.com/en/articles/9601665); platform use rights and copyright are separate. Do not assume a free demo later becomes commercially usable, or that availability grants rights in third-party material.
 

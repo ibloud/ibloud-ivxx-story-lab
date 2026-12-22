@@ -6,6 +6,8 @@ defaults:
   - scope:
       path: "SUNO-CUE-PROMPTS.md"
     values:
+      story_theme: "signal"
+      title: "The Signal Between Us — original cue prompts"
       description: "Explore six original cue prompts for The Signal Between Us, with arrangement notes, listening tests, and clearance boundaries."
   - scope:
       path: "HUMAN-CARD-ART-BRIEF.md"

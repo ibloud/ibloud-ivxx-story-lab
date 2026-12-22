@@ -21,7 +21,7 @@
     header, main, footer { width: min(70rem, calc(100% - 2.25rem)); margin-inline: auto; }
     header { padding: clamp(2rem, 8vw, 6rem) 0 1.35rem; border-block-start: 4px solid var(--accent); border-block-end: 1px solid var(--line); }
     .eyebrow { color: var(--accent); letter-spacing: .12em; text-transform: uppercase; font-size: .82rem; }
-    h1 { margin: .2em 0; font: clamp(2.6rem, 8vw, 6.8rem)/.92 Georgia, serif; letter-spacing: -.037em; max-inline-size: 16ch; overflow-wrap: anywhere; }
+    h1 { margin: .2em 0; font: 580 clamp(2.6rem, 6.4vw, 5.9rem)/1.04 "Fraunces", Georgia, serif; letter-spacing: -.037em; max-inline-size: 16ch; overflow-wrap: anywhere; }
     h2 { font: clamp(1.65rem, 4vw, 2.6rem)/1.1 Georgia, serif; margin: 0 0 .6em; }
     h3 { font: 1.3rem/1.2 Georgia, serif; margin: 2em 0 0.5em; color: var(--ink); display: flex; align-items: center; gap: 12px; }
     .lede { max-inline-size: 58ch; color: var(--ink); font-size: 1.06rem; }
@@ -99,10 +99,21 @@
     nav a, .cta { overflow-wrap: anywhere; }
     .cta { min-block-size: 44px; }
 
-/* Reader-first layout shared by the Story Lab home and Press. */
+/* Shared primary navigation. Keep page-specific links separate from the site menu. */
 .skip-link { position: absolute; inset-inline-start: 1rem; inset-block-start: 1rem; padding: .7rem 1rem; background: var(--bg); transform: translateY(-180%); }
 .skip-link:focus { transform: none; z-index: 5; }
-.lab-header { border-block-start: 0; border-block-end: 1px solid var(--line); padding: .6rem 0; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .15rem 1.25rem; }
+.lab-header { border-block-start: 0; border-block-end: 1px solid var(--line); padding: .6rem 0; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .25rem 1.25rem; }
+.lab-header > .lab-wordmark { min-block-size: 44px; display: inline-flex; align-items: center; }
+.lab-primary-nav { min-inline-size: 0; }
+.lab-header .lab-primary-nav a { padding-inline: .35rem; }
+@media (max-width: 52rem) { .lab-header { align-items: start; } .lab-header .lab-primary-nav { flex-basis: 100%; justify-content: flex-start; column-gap: .65rem; } }
+@media (max-width: 32rem) { .lab-header .lab-primary-nav { display: grid; grid-template-columns: repeat(3, max-content); justify-content: start; gap: .15rem .65rem; } .lab-header .lab-primary-nav a { padding-inline: .15rem; font-size: 1rem; white-space: nowrap; } }
+.lab-local-links { margin: .65rem 0 1.2rem; border-block-end: 1px solid var(--line); color: var(--muted); }
+.lab-local-links summary { min-block-size: 44px; padding-block: .55rem; cursor: pointer; text-decoration: underline; text-underline-offset: .2em; }
+.lab-local-links nav { padding-block: .25rem .75rem; }
+.lab-local-links nav a { color: var(--accent); text-decoration: underline; }
+.lab-page-heading { padding-block: clamp(1.75rem, 5vw, 3.2rem) .8rem; }
+.lab-page-heading .lede { max-inline-size: none; }
 .lab-wordmark { color: var(--ink); font: 1.15rem Georgia, serif; font-weight: 700; text-decoration: none; padding-block: .55rem; }
 .lab-header nav { padding: 0; column-gap: 1.1rem; row-gap: 0; }
 .lab-header nav a { text-decoration: underline; text-decoration-thickness: .08em; }
@@ -142,8 +153,14 @@
 .lab-main section > p, .story-treatment main p, .black-book main p, .reader-document main p { margin-block: 0 1.05rem; text-align: start; }
 .story-treatment main p + p, .black-book main p + p, .reader-document main p + p { margin-block-start: 1.05rem; }
 .story-treatment main, .black-book main, .reader-document main { overflow-wrap: anywhere; }
-.story-treatment h1, .black-book h1, .reader-document h1 { max-inline-size: none; line-height: 1.08; }
-.reader-document header { padding-block: 1rem; }
+.story-treatment h1, .black-book h1, .reader-document h1 { max-inline-size: none; line-height: 1.08; text-wrap: balance; }
+/* The Signal: three pulses separated by silence, using the existing jade/blue/violet palette. */
+.signal-document main > h1, .signal-heading { font-family: "Fraunces", Georgia, serif; font-size: clamp(2.65rem, 6.1vw, 5.65rem); line-height: 1.02; letter-spacing: -.035em; font-weight: 580; text-wrap: balance; }
+.signal-word { color: var(--uv); }
+.signal-subtitle { display: block; margin-block-start: .24em; font-size: .49em; letter-spacing: -.015em; font-weight: 500; color: var(--muted); }
+.signal-document main > h1::after, .signal-heading::after { content: ""; display: block; margin-block: .38em .18em; inline-size: min(100%, 23rem); block-size: 1.15rem; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 368 22'%3E%3Cpath d='M1 11h33l7-9 7 18 7-9h23l7-9 7 18 7-9h87m25 0h33l7-9 7 18 7-9h102' fill='none' stroke='%23a7f5d3' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M211 11h33l7-9 7 18 7-9h102' fill='none' stroke='%23c8a6fc' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") left center / contain no-repeat; }
+@media (forced-colors: active) { .signal-document main > h1::after, .signal-heading::after { background: none; border-block-end: 2px solid CanvasText; } }
+.reader-document header:not(.lab-header) { padding-block: 1rem; }
 .reader-document main { padding-block: 2.25rem; }
 .reader-document main > h2 { margin-block: 2rem .75rem; }
 .reader-document main img { max-width: 100%; height: auto; }
@@ -289,3 +306,29 @@
 .jupiter-reading .jupiter-step { border: 0; }
 .jupiter-reading .jupiter-slot > h3 { display: block; }
 .jupiter-reading .jupiter-card span { text-align: center; }
+
+/* Cue development page: one approved listening example and existing concept art. */
+.reader-document .cue-listening-example {
+  display: grid;
+  grid-template-columns: minmax(0, 16rem) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(1rem, 3vw, 2rem);
+  padding: clamp(.75rem, 2vw, 1.4rem);
+  margin-block: .75rem 2rem;
+  border: 1px solid var(--line);
+  border-radius: .65rem;
+  background: var(--panel);
+}
+.reader-document .cue-listening-example figure,
+.reader-document .cue-illustration { margin: 0; min-inline-size: 0; }
+.reader-document .cue-listening-example img,
+.reader-document .cue-illustration img { display: block; inline-size: 100%; block-size: auto; border-radius: .3rem; }
+.reader-document .cue-listening-example h3 { margin: 0 0 .65rem; }
+.reader-document .cue-listening-example audio { display: block; inline-size: 100%; min-inline-size: 0; margin-block: 1rem; }
+.reader-document .cue-listening-example audio:focus-visible { outline: 2px solid var(--accent); outline-offset: .2rem; }
+.reader-document .cue-illustration { max-inline-size: 38rem; margin-block: 1.5rem 2rem; }
+.reader-document :is(.cue-listening-example, .cue-illustration) figcaption { margin-block-start: .5rem; color: var(--muted); line-height: 1.5; }
+@media (max-width: 45rem) {
+  .reader-document .cue-listening-example { grid-template-columns: minmax(0, 1fr); }
+  .reader-document .cue-listening-example figure { max-inline-size: 16rem; }
+}
