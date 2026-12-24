@@ -477,3 +477,14 @@
 }
 .gerry-pitch .lab-local-links>summary {color:var(--ink);text-decoration:underline;text-underline-offset:.25em;}
 .gerry-pitch .lab-header .lab-wordmark {color:var(--ink);}
+
+/* A single actual mission surface, not a second embedded simulation. */
+.gerry-player .player-clue {margin-block:1rem;padding:.8rem;border:1px solid var(--gerry-gold);border-radius:.5rem;background:var(--gerry-surface);}
+.gerry-player .player-clue[hidden],.gerry-player #demo-finish[hidden] {display:none;}
+.gerry-player #demo-title:focus {outline:3px solid var(--gerry-gold);outline-offset:3px;}
+.gerry-player #demo-answers button {min-block-size:3rem;text-align:start;}
+
+.gerry-player #route-title:focus {outline:3px solid var(--gerry-gold);outline-offset:3px;}
+.gerry-player #manual-game summary {cursor:pointer;min-block-size:3rem;padding:.6rem 0;text-decoration:underline;}
+.gerry-player #manual-game details {border-block-start:1px solid var(--line);padding:.5rem 0;}
+.gerry-player #manual-game details details {padding-inline-start:1rem;}

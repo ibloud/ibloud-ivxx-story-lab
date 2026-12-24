@@ -41,3 +41,9 @@ Chris Radtke: feedback on phone play, media economics and distribution. Ota Fejf
 
 ## 2026-12-24 hospitality theme revision
 Owner approved a quieter black, ivory and brass sign and player theme after reviewing the documented Gerryland Hotel clothing collaboration: https://bedwintokyo.com/en/blogs/journal/when-youre-here-youre-home-gerryland-hotel and original Oakland pop-up example: https://g-eazy.com/blogs/news/geralds-pop-up-recap . No artist logo, artwork or music is copied; the sign is live HTML text and local CSS. Previous concept board remains a historical design study. The site keeps a single stylesheet, and the player behavior and checkpoints are unchanged.
+
+## v3 canonical adventure
+GERRYLAND-PLAY.html is the sole player. The pitch retains the overview and route link, budget tools and event history, not a duplicate simulation. The Lost Guest Pass requires three clue choices, wrong-answer feedback, replay-safe stamps, an ending and an optional on-device save. No real people, messages or tracking are used. Existing checkpoint schema is preserved so previously earned stamps can be loaded; start a new mystery to play all three puzzles.
+Merch provenance: official 2022 BEDWIN and DAYZ archives, 2016 Oakland recap, contemporary 2017/2022 fashion press; 2022 prices historical. Current official drop availability not verified; reseller leads are dated and not authenticated.
+
+- Direct stop selection auto-starts the solo simulation, with an explicit readiness message and focus handoff to the route and clues. Native HTML details provide the same puzzles and manual ending if scripts do not load. User-reported physical iPad controls failed in v2 despite cloud Chromium testing; v3 needs actual iPad acceptance.

@@ -11,26 +11,29 @@
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="lab-header"><a class="lab-wordmark" href="./">IBLoud IVXX Story Lab</a><nav class="lab-primary-nav" aria-label="Primary"><a href="./#story">Story</a><a href="./#make-your-project">For filmmakers</a><a href="./#sound">Music</a><a href="./#decks">Decks</a><a href="./#source-trace">Research</a></nav></header>
 <main class="lab-main" id="main">
-<div class="player-top"><div><p class="eyebrow">GERRYLAND AFTER HOURS · LAS VEGAS</p><p class="player-hotel-label">ADVENTURE CHECK-IN</p><h1>PIXIE <em>City Companion</em></h1><p>Explore the city. Follow the signal. Meet on your terms.</p></div><a class="secondary" href="GERRYLAND-PITCH.html">Event pitch</a></div>
+<div class="player-top"><div><p class="eyebrow">GERRYLAND AFTER HOURS · LAS VEGAS</p><p class="player-hotel-label">ADVENTURE CHECK-IN</p><h1>PIXIE <em>City Companion</em></h1><p>Explore the city. Solve the clues. Recover your lost guest pass.</p></div><a class="secondary" href="GERRYLAND-PITCH.html">Event pitch</a></div>
 <nav class="player-jump" aria-label="Companion sections"><a href="#mission">Mission</a><a href="#route">City route</a><a href="#contacts">Contacts</a><a href="#options">Your pass</a></nav>
-<p class="player-note"><strong>Playable alpha · simulated city.</strong> No login, location permission, background alerts or live participants. Play from anywhere, including at home.</p>
+<p id="player-readiness" class="status" role="status">Interactive player loading.</p><p><a href="#manual-game">Controls not responding? Open the browser-independent clues.</a></p><p class="player-note"><strong>Playable alpha · simulated city.</strong> No login, location permission, background alerts or live participants. Play from anywhere, including at home.</p>
 <noscript><p>JavaScript is required for the fictional mission. The route and event pitch are still available to read.</p></noscript>
 <div class="player-grid">
 <section class="panel" id="mission">
-<p class="eyebrow">FIELD ASSIGNMENT 01</p><h2>Incoming signal</h2>
+<p class="eyebrow">FIELD ASSIGNMENT 01</p><h2>The Lost Guest Pass</h2><p id="mission-objective">Recover three stamps to unlock your pass. Visit the three clue stops in any order, or start at the arrival gate to orient yourself.</p>
 <div class="phone-demo player-hud">
 <div class="demo-chip" id="demo-state">OFFLINE · JOIN WHEN READY</div>
-<h3 id="demo-title">Welcome, traveler.</h3>
+<h3 id="demo-title" tabindex="-1">Welcome, traveler.</h3>
 <p id="demo-alert" role="status" aria-live="polite" aria-atomic="true">Start the simulation. All characters and team activity are synthetic.</p>
-<dl class="demo-readouts"><div><dt>Current stop</dt><dd id="demo-zone">Not joined</dd></div><div><dt>Opt-in ally signal</dt><dd id="demo-allies">Inactive</dd></div><div><dt>Clues collected</dt><dd id="demo-tokens">0</dd></div><div><dt>Story challenge</dt><dd id="demo-bounty">Inactive</dd></div></dl>
-<div class="choices"><button id="demo-join" type="button">Enter the adventure</button><button id="demo-collect" type="button" disabled>Complete clue</button></div>
-<button id="demo-challenge" type="button" class="secondary" disabled>Simulate story challenge</button>
+<dl class="demo-readouts"><div><dt>Current stop</dt><dd id="demo-zone">Not joined</dd></div><div><dt>Opt-in ally signal</dt><dd id="demo-allies">Inactive</dd></div><div><dt>Stamps collected (of 3)</dt><dd id="demo-tokens">0</dd></div><div><dt>Story challenge</dt><dd id="demo-bounty">Inactive</dd></div></dl>
+<div class="choices"><button id="demo-join" type="button">Start the mystery</button></div>
+<div class="player-clue" id="demo-clue" hidden><h3>What do you choose?</h3><p id="demo-riddle"></p><div class="demo-stops" id="demo-answers" role="group" aria-label="Choose a clue answer"></div></div>
+<p id="demo-finish" class="status" hidden><strong>Guest pass restored.</strong> You have all three stamps. Your next chapter is yours to choose. Save the pass, revisit a stop or leave the adventure.</p>
+<a class="secondary" id="choose-next-stop" href="#route">Choose your next stop</a>
+<button id="demo-challenge" type="button" class="secondary" disabled>Toggle fictional challenge</button>
 <button id="demo-resume" type="button" class="secondary" disabled>Resume game</button>
 <button id="demo-exit" type="button" class="secondary" disabled>Leave session</button></div>
 <p>Any challenge targets a fictional artifact, never a real person. Use the sanctuary or leave whenever you want.</p>
 </section>
 <section class="panel" id="route">
-<p class="eyebrow">CITY GRID · MANUAL CHECK-IN</p><h2>Choose your next stop</h2><p>Each stop is a sample quest location, not a booking or a live location.</p>
+<p class="eyebrow">CITY GRID · MANUAL CHECK-IN</p><h2 id="route-title" tabindex="-1">Choose your next stop</h2><p>Tap a stop to begin or continue. No separate sign-in or start button is required. Each location reveals a different puzzle; the route is fictional, not a booking or live check-in.</p>
 <div class="demo-stops player-route">
 <button data-zone="gate" type="button" disabled><b>01 · Arrival gate</b><span>Orientation and transit</span></button>
 <button data-zone="market" type="button" disabled><b>02 · Fremont East</b><span>A clue at a local business</span></button>
@@ -60,7 +63,12 @@
 <p class="muted">Restoring always resets optional ally sharing. Leaving clears the live session, not a saved pass. Use Forget saved pass to remove the browser copy. Downloaded files remain yours. All status updates are available as text and do not depend on color, sound or vibration.</p>
 </section>
 </div>
+<details id="manual-game" class="panel"><summary><strong>Controls not responding? Play the same mystery with browser-native clues.</strong></summary><p>Open one stop, read its clue, then open your chosen answer. Count three correct answers to restore your fictional pass. This route needs no scripts or account and uses the same puzzles; it does not save progress.</p>
+<details><summary>01 · Fremont East</summary><p>The shopkeeper's note: choose the object that opens a guest room, not a symbol of power.</p><details><summary>A red crown</summary><p>Not quite. A crown is a symbol of authority.</p></details><details><summary>A gold key</summary><p>Correct. Key stamp earned.</p></details><details><summary>A purple triangle</summary><p>Not quite. Look for the object that opens a lock.</p></details></details>
+<details><summary>02 · Neon history stop</summary><p>Take the first letter of these words: Night. Echo. Open. North.</p><details><summary>NORTH</summary><p>Not quite. Take one letter per word.</p></details><details><summary>OPEN</summary><p>Not quite. The first letter is N.</p></details><details><summary>NEON</summary><p>Correct. Neon stamp earned.</p></details></details>
+<details><summary>03 · Listening room</summary><p>The host says to accept only the invitation you expected from a person you already agreed to contact.</p><details><summary>A confirmed private invitation</summary><p>Correct. Invitation stamp earned.</p></details><details><summary>A public rumor</summary><p>Not quite. That is not an invitation.</p></details><details><summary>An unknown sender’s offer</summary><p>Not quite. That is not your trusted contact.</p></details></details>
+<details><summary>All three stamps collected? Reveal the ending.</summary><p><strong>Guest pass restored.</strong> The next chapter is yours to choose.</p></details></details>
 <p class="muted">Original Loptr Lab fiction and interaction design. No artist, venue, network or sponsor endorsement; no real-world game has been activated. <a href="assets/gerryland/dev-handoff.txt">Read the developer handoff</a>.</p>
 </main><footer><p><a href="GERRYLAND-PITCH.html">GerryLand pitch</a> · <a href="ENDLESS-SUMMER.html">Roadbook</a> · <a href="mailto:questions@loptrlab.com">Contact Loptr Lab</a></p><p>We Build In Public · Original creative direction Dominique Devereaux · AI-assisted prototype.</p></footer>
-<script src="gerryland-city-demo.js"></script>
+<script src="gerryland-city-demo.js?v=3"></script>
 </body></html>

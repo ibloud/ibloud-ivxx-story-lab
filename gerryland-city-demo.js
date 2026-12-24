@@ -1,24 +1,28 @@
 /* Synthetic game reducer; no network, location, identity or permission accesses. */
 (function(root){
 const zones={
- gate:{label:'Arrival gate',title:'Welcome to the grid.',message:'Your optional assignment begins here. Choose a cultural stop or take the accessible manual route.',allies:0,quest:false},
- market:{label:'Fremont East',title:'Quest nearby.',message:'A fictional venue signal offers a local-business clue. Complete it at your own pace.',allies:1,quest:true},
- museum:{label:'Neon history stop',title:'A piece of the past.',message:'Discover the story behind a historic sign. You can complete this clue remotely.',allies:1,quest:true},
- lounge:{label:'Listening room',title:'Opt-in allies nearby.',message:'Three synthetic teammates have checked into this venue. No identity or position is exposed.',allies:3,quest:true},
+ gate:{label:'Arrival gate',title:'The missing guest pass',message:'PIXIE found an empty key sleeve at check-in. Three venues hold the stamps that restore your pass. Choose any of the three stops.',allies:0,quest:false},
+ market:{label:'Fremont East',title:'01 · The misplaced key',message:'A shopkeeper has three objects on the counter. Her note says: take the one that opens a guest room, not the one that grants power.',allies:1,quest:true,riddle:'Which object opens your room?',choices:['A red crown','A gold key','A purple triangle'],answer:1,hint:'Look for the object used to open a lock.',stamp:'Key stamp'},
+ museum:{label:'Neon history stop',title:'02 · The broken sign',message:'The museum keeper hands you a fictional note: Night. Echo. Open. North. Read the first letter of each word.',allies:1,quest:true,riddle:'What word restores the sign?',choices:['NORTH','OPEN','NEON'],answer:2,hint:'N, E, O, N: take one letter from the start of each word.',stamp:'Neon stamp'},
+ lounge:{label:'Listening room',title:'03 · The missing invitation',message:'Three messages arrive. The host tells you to accept only the invitation you expected from a person you already agreed to contact.',allies:3,quest:true,riddle:'Which message belongs in your pass?',choices:['A confirmed private invitation','A public rumor','An unknown sender’s offer'],answer:0,hint:'Choose the invitation from your trusted, consenting contact.',stamp:'Invitation stamp'},
  sanctuary:{label:'Staffed sanctuary',title:'Gameplay paused.',message:'Challenge alerts are disabled. Rest or choose to leave. This is only a simulated pause, not a physical safety guarantee.',allies:0,quest:false}
 };
-function initial(){return {active:false,zone:null,collected:[],bounty:false,paused:false,social:false,notice:'Start the simulation.'}}
+function initial(){return {active:false,zone:null,collected:[],bounty:false,paused:false,social:false,notice:'Start the mystery to receive your assignment.'}}
 function reduce(s,event,arg){
  if(event==='join')return s.active?s:{...initial(),active:true,zone:'gate',notice:zones.gate.message};
  if(event==='exit')return {...initial(),notice:'Session ended. Presence and challenge cleared. No information was transmitted.'};
- if(!s.active)return s;
+ if(!s.active){if(event==='zone'&&Object.prototype.hasOwnProperty.call(zones,arg)&&arg!=='sanctuary')return reduce(reduce(s,'join'),'zone',arg);return s;}
  if(event==='social'&&!s.paused)return {...s,social:!s.social,notice:s.social?'Optional ally signal disabled.':'Optional synthetic ally signal enabled. No information is transmitted.'};
- if(event==='zone'&&Object.hasOwn(zones,arg)){
+ if(event==='zone'&&Object.prototype.hasOwnProperty.call(zones,arg)){
    if(s.paused&&arg!=='sanctuary')return {...s,notice:'Session paused. Resume first or leave.'};
    return {...s,zone:arg,bounty:arg==='sanctuary'?false:s.bounty,paused:arg==='sanctuary',social:arg==='sanctuary'?false:s.social,notice:zones[arg].message};
  }
- if(event==='collect'&&!s.paused&&zones[s.zone].quest&&!s.collected.includes(s.zone)){
-   return {...s,collected:[...s.collected,s.zone],notice:'Clue completed. One fictional token earned; no purchase or prize of value.'};
+ if(event==='answer'&&!s.paused&&zones[s.zone].quest&&!s.collected.includes(s.zone)){
+   const z=zones[s.zone];
+   if(!Number.isInteger(arg)||arg<0||arg>=z.choices.length)return s;
+   if(arg!==z.answer)return {...s,notice:'Not quite. '+z.hint};
+   const completed=[...s.collected,s.zone];
+   return {...s,collected:completed,notice:completed.length===3?'Guest pass restored! All three stamps collected. Save your pass or choose a new route.':z.stamp+' earned. Choose another stop, or take a break.'};
  }
  if(event==='challenge'&&!s.paused&&s.zone!=='sanctuary'){
    return {...s,bounty:!s.bounty,notice:s.bounty?'The fictional challenge has been resolved.':'Story bounty active: an NPC is looking for the story artifact. This is narrative state only; no person is being tracked.'};
@@ -27,18 +31,18 @@ function reduce(s,event,arg){
  return s;
 }
 function restore(obj){
- if(!obj||obj.schema!=='loptrlab.synthetic-checkpoint.v1'||obj.story!=='gerryland-after-hours'||obj.version!==1||!Object.hasOwn(zones,obj.zone)||!Array.isArray(obj.completed)||obj.completed.length>3||typeof obj.challenge!=='boolean'||typeof obj.paused!=='boolean')throw Error('Invalid checkpoint');
+ if(!obj||obj.schema!=='loptrlab.synthetic-checkpoint.v1'||obj.story!=='gerryland-after-hours'||obj.version!==1||!Object.prototype.hasOwnProperty.call(zones,obj.zone)||!Array.isArray(obj.completed)||obj.completed.length>3||typeof obj.challenge!=='boolean'||typeof obj.paused!=='boolean')throw Error('Invalid checkpoint');
  const completed=obj.completed;
- if(new Set(completed).size!==completed.length||completed.some(k=>!Object.hasOwn(zones,k)||!zones[k].quest)||obj.paused!==(obj.zone==='sanctuary')||(obj.paused&&obj.challenge))throw Error('Invalid checkpoint');
+ if(new Set(completed).size!==completed.length||completed.some(k=>!Object.prototype.hasOwnProperty.call(zones,k)||!zones[k].quest)||obj.paused!==(obj.zone==='sanctuary')||(obj.paused&&obj.challenge))throw Error('Invalid checkpoint');
  return {...initial(),active:true,zone:obj.zone,collected:[...completed],bounty:obj.challenge,paused:obj.paused,notice:'Fictional checkpoint restored. Optional ally signal remains off.'};
 }
 function checkpoint(s){return {schema:'loptrlab.synthetic-checkpoint.v1',story:'gerryland-after-hours',version:1,zone:s.zone,completed:[...s.collected],challenge:s.bounty,paused:s.paused};}
 if(typeof module!=='undefined')module.exports={initial,reduce,checkpoint,restore,zones};
-if(!root||!root.document)return;
+if(!root||!root.document||!root.document.getElementById('demo-answers'))return;
 const $=id=>root.document.getElementById(id);let state=initial();
 const stops=[...root.document.querySelectorAll('[data-zone]')];const player=!!$('demo-social');
 function render(){
- const z=zones[state.zone];$('demo-state').textContent=!state.active?'OFFLINE · JOIN WHEN READY':state.paused?'SANCTUARY · PAUSED':'ONLINE · SIMULATED';
+ const z=zones[state.zone];$('demo-state').textContent=!state.active?'OFFLINE · JOIN WHEN READY':state.paused?'SANCTUARY · PAUSED':state.collected.length===3?'PASS RESTORED':'ONLINE · SIMULATED';
  $('demo-title').textContent=z?z.title:'Welcome, traveler.';
  $('demo-alert').textContent=state.notice;
  $('demo-zone').textContent=z?z.label:'Not joined';
@@ -46,7 +50,14 @@ function render(){
  $('demo-tokens').textContent=state.collected.length;
  $('demo-bounty').textContent=state.paused?'Paused':state.bounty?'Fictional bounty active':'Inactive';
  $('demo-join').disabled=state.active;$('demo-exit').disabled=!state.active;$('demo-save').disabled=!state.active;
- $('demo-collect').disabled=!state.active||state.paused||!z.quest||state.collected.includes(state.zone);
+ const clue=!!(state.active&&!state.paused&&z&&z.quest&&!state.collected.includes(state.zone));
+ $('demo-clue').hidden=!clue;$('demo-finish').hidden=!(state.active&&state.collected.length===3&&!state.paused);
+ const answers=$('demo-answers');answers.replaceChildren();
+ if(clue){
+   $('demo-riddle').textContent=z.riddle;
+   z.choices.forEach((choice,index)=>{const b=root.document.createElement('button');b.type='button';b.textContent=choice;b.onclick=()=>{dispatch('answer',index);$('demo-title').focus();};answers.appendChild(b);});
+ }
+
  $('demo-challenge').disabled=!state.active||state.paused;$('demo-resume').disabled=!state.active||!state.paused;
  if(player){
    $('demo-social').disabled=!state.active||state.paused;
@@ -55,12 +66,13 @@ function render(){
    $('demo-social').textContent=state.social?'Disable simulated ally signal':'Enable simulated ally signal';
    $('social-status').textContent=state.social?'On · synthetic count only; no information is shared.':'Off · no player presence is shared.';
  }
- stops.forEach(b=>{b.disabled=!state.active||(state.paused&&b.dataset.zone!=='sanctuary');b.setAttribute('aria-pressed',String(state.zone===b.dataset.zone));});
+ stops.forEach(b=>{b.disabled=(!state.active&&b.dataset.zone==='sanctuary')||(state.paused&&b.dataset.zone!=='sanctuary');b.setAttribute('aria-pressed',String(state.zone===b.dataset.zone));const text=b.querySelector('span');if(!b.dataset.original)b.dataset.original=text.textContent;text.textContent=b.dataset.original+(state.collected.includes(b.dataset.zone)?' · Stamp earned':'');});
 }
 function dispatch(e,arg){state=reduce(state,e,arg);render();}
-$('demo-join').onclick=()=>dispatch('join');$('demo-exit').onclick=()=>dispatch('exit');
-$('demo-collect').onclick=()=>dispatch('collect');$('demo-challenge').onclick=()=>dispatch('challenge');$('demo-resume').onclick=()=>dispatch('resume');
-stops.forEach(b=>b.onclick=()=>dispatch('zone',b.dataset.zone));
+$('demo-join').onclick=()=>{dispatch('join');$('route-title').focus();};
+$('choose-next-stop').onclick=e=>{e.preventDefault();$('route-title').focus();};$('demo-exit').onclick=()=>dispatch('exit');
+$('demo-challenge').onclick=()=>dispatch('challenge');$('demo-resume').onclick=()=>dispatch('resume');
+stops.forEach(b=>b.onclick=()=>{dispatch('zone',b.dataset.zone);$('demo-title').focus();});
 if(player){
  $('demo-social').onclick=()=>dispatch('social');
  $('choose-checkpoint').onclick=()=>$('demo-restore').click();
@@ -88,4 +100,5 @@ if(player){
 }
 $('demo-save').onclick=()=>{if(!state.active)return;const blob=new Blob([JSON.stringify(checkpoint(state),null,2)],{type:'application/json'});const u=URL.createObjectURL(blob);const a=document.createElement('a'); a.href=u;a.download='gerryland-checkpoint.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);};
 render();
+$('player-readiness').textContent='Interactive player ready. Tap any city stop to begin.';
 })(typeof window==='undefined'?null:window);
