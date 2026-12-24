@@ -421,3 +421,59 @@
 .gerry-player .player-jump {grid-template-columns:repeat(auto-fit,minmax(min(100%,7rem),1fr));}
 .gerry-player .player-grid .panel {padding:clamp(.65rem,3vw,1.5rem);}
 .gerry-player button:disabled {opacity:1;background:#253737;color:#c5cfc8;border-color:var(--line);}
+
+/* GerryLand hospitality direction, owner-approved 2026-12-24.
+   Original typography; not a reproduction of third-party marks.
+   Only the two GerryLand surfaces use this palette; Story Lab remains intact. */
+.gerry-pitch {
+  --bg:#151412; --panel:#211f1c; --line:#8c806d; --ink:#fbf1db;
+  --muted:#ded2bd; --accent:#f1d9a9; --uv:#e1c395; --notice-bg:#24211c;
+  background-color:var(--bg);
+  background-image:radial-gradient(ellipse at 84% 6rem,#57452b42,transparent 36rem);
+}
+.gerry-pitch .lab-main {--gerry-gold:#ebcc94;--gerry-surface:#302b24;--gerry-quiet:#1a1815;}
+.gerry-pitch .lab-header .lab-primary-nav {display:flex;flex-wrap:wrap;gap:.15rem .5rem;}
+.gerry-pitch .lab-header .lab-primary-nav a,.gerry-pitch .lab-wordmark {white-space:normal;min-inline-size:0;max-inline-size:100%;overflow-wrap:anywhere;}
+.gerry-pitch .hotel-sign-wrap {max-inline-size:100%;align-self:center;}
+.gerry-pitch .hotel-sign {
+  display:flex;flex-direction:column;align-items:center;
+  justify-content:center;text-align:center;gap:.7rem;
+  border:1px solid var(--gerry-gold);border-radius:48% 48% .7rem .7rem / 18% 18% .7rem .7rem;
+  background:#141210;color:var(--ink);
+  padding:clamp(1.4rem,5vw,4rem) clamp(.8rem,3vw,1.9rem);
+  box-shadow:inset 0 0 0 .4rem #141210,inset 0 0 0 .48rem var(--line),0 1rem 3rem #0003;
+}
+.gerry-pitch .hotel-sign p{margin:0;max-inline-size:100%;overflow-wrap:anywhere;}
+.gerry-pitch .hotel-sign-kicker,.gerry-pitch .hotel-sign-foot {color:var(--muted);font-size:1rem;font-weight:700;letter-spacing:.065em;line-height:1.5;}
+.gerry-pitch .hotel-sign-title {font-family:Georgia,serif;font-size:clamp(2.8rem,7.4vw,5.6rem);font-weight:600;line-height:.98;letter-spacing:-.035em;color:var(--ink);}
+.gerry-pitch .hotel-sign-rule {inline-size:min(8rem,65%);block-size:2px;background:var(--gerry-gold);}
+.gerry-pitch .hotel-sign-sub,.gerry-player .player-hotel-label {font-size:1.1rem;line-height:1.4;font-weight:750;letter-spacing:.07em;color:var(--gerry-gold);}
+.gerry-player .player-top {border-block-end:1px solid var(--line);padding-block:1rem 1.4rem;}
+.gerry-pitch :is(button,.button,.secondary){background:var(--gerry-gold);color:#211b13;}
+.gerry-pitch :is(.secondary,.demo-stops button){background:var(--gerry-surface);color:var(--ink);border-color:var(--line);}
+.gerry-pitch .demo-stops button[aria-pressed=true]{background:#514230;color:var(--ink);border:2px solid var(--gerry-gold);}
+.gerry-pitch button:disabled {opacity:1;background:#34302a;color:#c9c0b0;border-color:var(--line);}
+.gerry-pitch .demo-readouts {grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr));}
+.gerry-pitch .demo-readouts>div {min-inline-size:0;overflow-wrap:anywhere;}
+.gerry-pitch :is(.demo-readouts dt,button,a,label,summary){overflow-wrap:anywhere;}
+.gerry-pitch .choices button {min-inline-size:0;max-inline-size:100%;}
+.gerry-pitch .panel{padding:clamp(.65rem,3vw,1.5rem);}
+@media(max-width:55rem){.gerry-pitch .hotel-sign {max-inline-size:29rem;margin-inline:auto;}}
+@media(max-width:34rem){.gerry-pitch .hotel-sign{padding:1.1rem .7rem;}.gerry-pitch .hotel-sign-title{font-size:clamp(2.25rem,9vw,3.4rem);}}
+@media(prefers-reduced-motion:reduce){.gerry-pitch *, .gerry-pitch *::before,.gerry-pitch *::after {scroll-behavior:auto!important;}}
+
+/* Concierge navigation treatment; retain the same links and order. */
+.gerry-pitch .lab-header .lab-primary-nav a {
+  border:1px solid var(--line);border-radius:.2rem;color:var(--ink);
+  background:var(--panel);padding:.4rem .65rem;
+  min-block-size:3rem;text-decoration:underline;text-underline-offset:.2em;
+}
+.gerry-pitch .lab-header .lab-primary-nav a:hover,
+.gerry-pitch .lab-header .lab-primary-nav a:focus-visible {
+  color:#211b13;background:#ebcc94;border-color:#ebcc94;
+}
+.gerry-pitch .lab-header .lab-primary-nav a:focus-visible {
+  outline:3px solid #f1d9a9;outline-offset:3px;
+}
+.gerry-pitch .lab-local-links>summary {color:var(--ink);text-decoration:underline;text-underline-offset:.25em;}
+.gerry-pitch .lab-header .lab-wordmark {color:var(--ink);}
