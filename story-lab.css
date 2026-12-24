@@ -332,3 +332,41 @@
   .reader-document .cue-listening-example { grid-template-columns: minmax(0, 1fr); }
   .reader-document .cue-listening-example figure { max-inline-size: 16rem; }
 }
+
+/* GerryLand railway: named routes and native disclosure stations, one shared theme. */
+.gerry-rail { font-size: 1.25rem; line-height: 1.7; overflow-wrap: anywhere; }
+.gerry-rail h2 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.18; letter-spacing: normal; }
+.gerry-rail h3 { display: block; margin-block: 0 .6rem; font-size: 1.55rem; line-height: 1.28; }
+.gerry-rail .status-note, .gerry-rail .eyebrow { font-size: 1rem; line-height: 1.55; }
+.gerry-rail-key { display: flex; flex-wrap: wrap; gap: .55rem 1rem; margin-block: 1rem; }
+.gerry-rail-key span { border: 1px solid var(--line); border-radius: 2rem; padding: .35rem .75rem; }
+.gerry-rail-key b { color: var(--accent); margin-inline-end: .35rem; }
+.gerry-rail-interchange { padding: clamp(.8rem, 2vw, 1.5rem); margin-block: 1.5rem; border: 2px solid var(--uv); border-radius: 1rem; background: var(--panel); }
+.gerry-rail-decks { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: .65rem; }
+.gerry-rail-decks a { display: block; min-block-size: 3rem; min-inline-size: 0; padding: .7rem; border: 1px solid var(--line); border-radius: .5rem; background: var(--bg); }
+.gerry-rail-decks a span { display: block; color: var(--ink); text-decoration: none; margin-block-start: .25rem; }
+.gerry-rail-lines { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: clamp(1rem, 3vw, 1.8rem); align-items: start; }
+.gerry-rail-line { min-inline-size: 0; background: var(--panel); padding: clamp(.7rem, 2vw, 1.15rem); border: 1px solid var(--line); border-block-start: 4px solid var(--rail-color); border-radius: .7rem; }
+.gerry-rail-solo { --rail-color: var(--accent); }
+.gerry-rail-shadow { --rail-color: var(--uv); }
+.gerry-rail-destination { --rail-color: #9cdbfc; }
+.gerry-rail-line > p { color: var(--muted); margin-block: 0 1rem; }
+.gerry-stops { list-style: none; margin: 0; padding: 0 0 0 1.15rem; border-inline-start: .22rem solid var(--rail-color); }
+.gerry-stops li { position: relative; min-inline-size: 0; margin-block: 0 .8rem; }
+.gerry-stops li::before { content: ""; position: absolute; inset-inline-start: -1.55rem; inset-block-start: 1rem; inline-size: .85rem; block-size: .85rem; background: var(--panel); border: .2rem solid var(--rail-color); border-radius: 50%; }
+.gerry-stops details { border: 1px solid var(--line); border-radius: .55rem; background: var(--bg); min-inline-size: 0; }
+.gerry-stops summary { list-style: none; cursor: pointer; min-block-size: 3rem; padding: .65rem; }
+.gerry-stops summary::-webkit-details-marker { display: none; }
+.gerry-stops summary span, .gerry-stops summary strong { display: block; min-inline-size: 0; }
+.gerry-stops summary span { color: var(--rail-color); font-size: 1rem; line-height: 1.5; }
+.gerry-stops summary strong { color: var(--ink); line-height: 1.3; margin-block-start: .2rem; }
+.gerry-stops summary strong::after { content: " +"; color: var(--rail-color); }
+.gerry-stops details[open] summary strong::after { content: " −"; }
+.gerry-stops details[open] summary { border-block-end: 1px solid var(--line); }
+.gerry-station-body { padding: .7rem; }
+.gerry-station-body p { margin: 0 0 .9rem; }
+.gerry-station-body p:last-child { margin-block-end: 0; }
+.gerry-rail :is(a, summary):focus-visible { outline: 3px solid var(--accent); outline-offset: .15rem; }
+.gerry-rail-footer { margin-block-start: 1.2rem !important; color: var(--muted); }
+@media (max-width: 32rem) { .gerry-rail-line { padding: .65rem; } .gerry-stops { padding-inline-start: .8rem; } .gerry-stops li::before { inset-inline-start: -1.2rem; } }
+@media (forced-colors: active) { .gerry-rail-line, .gerry-stops, .gerry-stops li::before { border-color: CanvasText; } }
