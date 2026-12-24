@@ -386,3 +386,38 @@
 .gerry-pitch .crew-contact figure{margin:0;min-inline-size:0;}
 .gerry-pitch .crew-contact img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:.65rem;}
 @media(max-width:55rem){.gerry-pitch .crew-contact{grid-template-columns:1fr;}}
+
+/* GerryLand player: same theme and mission engine, accessible app-specific roles. */
+.gerry-player .lab-main {max-inline-size:64rem;}
+.gerry-player .player-top {display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.6rem;padding-block:1rem;}
+.gerry-player .player-top h1 {font-size:clamp(2.35rem,5.5vw,3.5rem);margin-block:.3rem;}
+.gerry-player .player-top h1 em {display:block;}
+.gerry-player .player-top p {margin-block:.35rem;}
+.gerry-player .player-jump {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.5rem;padding-block:.5rem;}
+.gerry-player .player-jump a {border:1px solid var(--line);background:var(--gerry-surface);min-block-size:3rem;justify-content:center;text-align:center;padding:.45rem;border-radius:.6rem;color:var(--ink);overflow-wrap:anywhere;font-size:1.125rem;text-decoration:underline;}
+.gerry-player .player-note {border-inline-start:.25rem solid var(--gerry-gold);background:var(--gerry-quiet);padding:.8rem;}
+.gerry-player .player-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;align-items:start;}
+.gerry-player .player-grid .panel {margin:0;min-inline-size:0;}
+.gerry-player .player-hud .demo-chip {margin-block-start:0;}
+.gerry-player .player-route {border-inline-start:3px solid var(--gerry-gold);padding-inline-start:.8rem;}
+.gerry-player .player-route button {position:relative;}
+.gerry-player .player-route button[aria-pressed=true] {border-width:2px;}
+.gerry-player .player-contact {margin-block:1rem;padding:1rem;border:1px solid var(--line);background:var(--gerry-quiet);border-radius:.75rem;}
+.gerry-player .player-file-label {display:block;font-weight:700;margin-block-start:1rem;}
+.gerry-player input[type=file] {display:block;max-inline-size:100%;width:100%;font:inherit;padding:.5rem 0;}
+.gerry-player input[type=file]::file-selector-button {font:inherit;background:var(--gerry-surface);color:var(--ink);border:1px solid var(--line);border-radius:.4rem;min-block-size:3rem;max-inline-size:100%;white-space:normal;overflow-wrap:anywhere;}
+@media(max-width:55rem){.gerry-player .player-grid{grid-template-columns:minmax(0,1fr);}}
+@media(max-width:36rem){.gerry-player .player-jump{grid-template-columns:repeat(2,minmax(0,1fr));}.gerry-player .phone-demo{padding:.8rem;}}
+@media(prefers-reduced-motion:reduce){.gerry-player *, .gerry-player *::before,.gerry-player *::after {scroll-behavior:auto!important;}}
+
+/* Content-driven wrap also applies at enlarged system text settings. */
+.gerry-player .lab-header .lab-primary-nav {display:flex;flex-wrap:wrap;gap:.15rem .5rem;}
+.gerry-player .lab-header .lab-primary-nav a,.gerry-player .lab-wordmark {white-space:normal;min-inline-size:0;max-inline-size:100%;overflow-wrap:anywhere;}
+.gerry-player .demo-readouts {grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr));}
+.gerry-player .demo-readouts>div {min-inline-size:0;overflow-wrap:anywhere;}
+.gerry-player :is(.demo-readouts dt,button,a,label) {overflow-wrap:anywhere;}
+.gerry-player #demo-restore[hidden] {display:none;}
+.gerry-player .choices button {min-inline-size:0;max-inline-size:100%;}
+.gerry-player .player-jump {grid-template-columns:repeat(auto-fit,minmax(min(100%,7rem),1fr));}
+.gerry-player .player-grid .panel {padding:clamp(.65rem,3vw,1.5rem);}
+.gerry-player button:disabled {opacity:1;background:#253737;color:#c5cfc8;border-color:var(--line);}

@@ -1,4 +1,4 @@
-# GerryLand After Hours — ATmosphere developer handoff (v1, December 24 2026)
+# GerryLand After Hours — ATmosphere developer handoff (v2, December 24 2026)
 Status: functional synthetic single-browser demonstration, not a live player network, city geofence or commercial release. Built by Loptr Lab with AI assistance. Historical inspiration: Dustcloud (2013–14), not copied software/marks/hardware. Founder-defined mechanics: clue nearby, fictional bounty/hunted state, ally presence, sanctuary, exit.
 
 ## Demonstrated
@@ -26,3 +26,15 @@ E. Review human sign-off, incident handling, data retention, red-team abuse safe
  
 ## Review requests
 Chris Radtke: feedback on phone play, media economics and distribution. Ota Fejfar/Howard Hunt: historical game-model lessons (no implied involvement); creative team: brand application. Venue and airline outreach requires separate approval. All funding and partner participation remain proposals.
+
+## Phone-first player shell (v2)
+- GERRYLAND-PLAY.html reuses the existing city reducer, with text-first route selection, explicit optional synthetic ally signal, sanctuary/exit, explicit browser-only save/restore/forget plus optional file export and validated restore. No new accounts or backend. Restore and sanctuary reset the ally signal.
+- The real Germ website link is a manual handoff, not an in-app DM. Do not render a per-player Germ button until a consented test identity has an authenticated com.germnetwork.declaration record, applicable messageMe visibility and follow-policy checks, and a validated messageMeUrl. Respect recipient revocation, blocks and unknown policies; never construct links for synthetic allies or use location/quest data in a DM. See https://www.germnetwork.com/blog/atproto-devs-button and https://mark-germ.leaflet.pub/3mem22lhe222t.
+- Smoke Signal can be explored for optional venue RSVP and Roomy for separately moderated public community discussion. Neither is required to play. No data flows or credentials are implemented with outside services.
+- Pilot gate: confirm two synthetic/authorized test DIDs, explicit mutual contact and block/revoke scenarios, encrypted handoff on physical devices, same manual quest path without Germ, participant data boundaries, paid native VoiceOver review.
+
+- Browser pass persistence stores only the fictional checkpoint after a player presses Save on this device. Restore and Forget saved pass are explicit; no file picker is required for a same-device iPad playthrough. Private browsing or storage eviction may remove this copy.
+
+## v2 verification
+- Dependency-free continuity script: 11 authored HTML surfaces pass. Reducer tests: join, one clue per stop, opt-in, challenge, sanctuary, resume, safe checkpoint export/restore and invalid-input rejection, exit.
+- Chromium browser: completed mission cycle at desktop and 320px frame / 200% root text; checked 320, 390, 768, 1280px frames at 100% and 200%, zero horizontal overflow. Explicit Save on this device → reload → Resume saved pass → Forget → no saved pass verified. File export confirmed; file import browser picker was not verified (permission gate), reducer validation passed. Physical iPad/Safari/VoiceOver remain unverified. No real messaging, location, or external event participation was tested.

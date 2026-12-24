@@ -1,0 +1,18 @@
+'use strict';
+const assert=require('node:assert/strict');
+const {initial,reduce,checkpoint,restore}=require('../gerryland-city-demo.js');
+let s=initial();assert(!s.active&&!s.social);
+assert.deepEqual(reduce(s,'social'),s);
+s=reduce(s,'join');assert(s.active&&!s.social);
+s=reduce(s,'zone','market');s=reduce(s,'collect');assert.equal(s.collected.length,1);
+assert.deepEqual(reduce(s,'collect'),s);
+s=reduce(s,'social');assert(s.social);
+s=reduce(s,'challenge');assert(s.bounty);
+const saved=checkpoint(s);assert(!Object.hasOwn(saved,'social'));
+assert.deepEqual(restore(saved).collected,['market']);assert(!restore(saved).social);
+for(const val of [null,{}, {...saved,zone:'__proto__'}, {...saved,completed:['market','market']},{...saved,completed:['gate']},{...saved,paused:true},{...saved,zone:'sanctuary',paused:true,challenge:true}])assert.throws(()=>restore(val));
+s=reduce(s,'zone','sanctuary');assert(s.paused&&!s.social&&!s.bounty);
+assert.deepEqual(reduce(s,'social'),s);assert.deepEqual(reduce(s,'collect'),s);
+s=reduce(s,'resume');assert(s.active&&!s.paused&&s.zone==='gate'&&s.collected.length===1);
+s=reduce(s,'exit');assert(!s.active&&!s.social&&!s.bounty&&s.collected.length===0);
+console.log('PASS: join, consent, clues, challenge, sanctuary, resume, safe export/import, invalid import, exit');

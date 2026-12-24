@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Try PIXIE's accessible phone-first GerryLand city adventure. A simulated Las Vegas route with optional private messaging handoff.">
+<title>PIXIE City Companion | GerryLand After Hours</title>
+<link rel="canonical" href="https://mreazy.loptrlab.com/GERRYLAND-PLAY.html">
+<link rel="stylesheet" href="story-lab.css?v=10">
+</head>
+<body class="gerry-pitch gerry-player">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="lab-header"><a class="lab-wordmark" href="./">IBLoud IVXX Story Lab</a><nav class="lab-primary-nav" aria-label="Primary"><a href="./#story">Story</a><a href="./#make-your-project">For filmmakers</a><a href="./#sound">Music</a><a href="./#decks">Decks</a><a href="./#source-trace">Research</a></nav></header>
+<main class="lab-main" id="main">
+<div class="player-top"><div><p class="eyebrow">GERRYLAND AFTER HOURS · LAS VEGAS</p><h1>PIXIE <em>City Companion</em></h1><p>Explore the city. Follow the signal. Meet on your terms.</p></div><a class="secondary" href="GERRYLAND-PITCH.html">Event pitch</a></div>
+<nav class="player-jump" aria-label="Companion sections"><a href="#mission">Mission</a><a href="#route">City route</a><a href="#contacts">Contacts</a><a href="#options">Your pass</a></nav>
+<p class="player-note"><strong>Playable alpha · simulated city.</strong> No login, location permission, background alerts or live participants. Play from anywhere, including at home.</p>
+<noscript><p>JavaScript is required for the fictional mission. The route and event pitch are still available to read.</p></noscript>
+<div class="player-grid">
+<section class="panel" id="mission">
+<p class="eyebrow">FIELD ASSIGNMENT 01</p><h2>Incoming signal</h2>
+<div class="phone-demo player-hud">
+<div class="demo-chip" id="demo-state">OFFLINE · JOIN WHEN READY</div>
+<h3 id="demo-title">Welcome, traveler.</h3>
+<p id="demo-alert" role="status" aria-live="polite" aria-atomic="true">Start the simulation. All characters and team activity are synthetic.</p>
+<dl class="demo-readouts"><div><dt>Current stop</dt><dd id="demo-zone">Not joined</dd></div><div><dt>Opt-in ally signal</dt><dd id="demo-allies">Inactive</dd></div><div><dt>Clues collected</dt><dd id="demo-tokens">0</dd></div><div><dt>Story challenge</dt><dd id="demo-bounty">Inactive</dd></div></dl>
+<div class="choices"><button id="demo-join" type="button">Enter the adventure</button><button id="demo-collect" type="button" disabled>Complete clue</button></div>
+<button id="demo-challenge" type="button" class="secondary" disabled>Simulate story challenge</button>
+<button id="demo-resume" type="button" class="secondary" disabled>Resume game</button>
+<button id="demo-exit" type="button" class="secondary" disabled>Leave session</button></div>
+<p>Any challenge targets a fictional artifact, never a real person. Use the sanctuary or leave whenever you want.</p>
+</section>
+<section class="panel" id="route">
+<p class="eyebrow">CITY GRID · MANUAL CHECK-IN</p><h2>Choose your next stop</h2><p>Each stop is a sample quest location, not a booking or a live location.</p>
+<div class="demo-stops player-route">
+<button data-zone="gate" type="button" disabled><b>01 · Arrival gate</b><span>Orientation and transit</span></button>
+<button data-zone="market" type="button" disabled><b>02 · Fremont East</b><span>A clue at a local business</span></button>
+<button data-zone="museum" type="button" disabled><b>03 · Neon history stop</b><span>Discover a cultural clue</span></button>
+<button data-zone="lounge" type="button" disabled><b>04 · Listening room</b><span>Music-led quest and optional ally signal</span></button>
+<button data-zone="sanctuary" type="button" disabled><b>05 · Staffed sanctuary</b><span>Pause alarms, recharge, rest</span></button>
+</div>
+<p class="muted">Venue check-in is manual in this alpha. A future pilot may use time-limited host QR codes with equal manual access. Never use the app's fictional status as a physical safety guarantee.</p>
+</section>
+<section class="panel" id="contacts">
+<p class="eyebrow">OPTIONAL SOCIAL LAYER</p><h2>Your people, your choice.</h2>
+<p>Solo play is complete on its own. Enable a simulated ally signal to see what a voluntary team check-in could look like. It is not proximity tracking.</p>
+<button type="button" id="demo-social" aria-pressed="false" class="secondary" disabled>Enable simulated ally signal</button>
+<p class="status" id="social-status" role="status">Off · no player presence is shared.</p>
+<div class="player-contact" id="germ-handoff">
+<h3>Private chat with Germ</h3><p>Already connected to a friend? Continue in Germ using a card, link or existing conversation that they agreed to share. PIXIE never sees your messages.</p>
+<a class="button" href="https://www.germnetwork.com/" target="_blank" rel="noopener noreferrer">Open Germ website (external)</a>
+<p class="muted">This is a real external service link, not a working in-game messaging integration. The simulated allies have no profiles or messaging addresses. <a href="https://www.germnetwork.com/blog/atproto-devs-button">Germ's developer integration</a> supports consent-aware profile buttons; a live partner test still needs authorization and two test accounts.</p>
+</div>
+<p><a href="https://smokesignal.events/">Find community events on Smoke Signal</a> · <a href="https://a.roomy.space/">Explore Roomy community spaces</a>. Both are optional external tools; no event is booked or group joined here.</p>
+</section>
+<section class="panel" id="options">
+<p class="eyebrow">PLAYER-OWNED CHECKPOINT</p><h2>Your pass</h2><p>Keep your fictional route and earned clues in this browser, or export a file if you choose. No login, real names, contact cards or location history.</p><div class="choices"><button id="demo-local-save" type="button" disabled>Save on this device</button><button id="demo-local-restore" type="button" class="secondary">Resume saved pass</button></div><button id="demo-local-clear" type="button" class="secondary">Forget saved pass</button><p id="local-status" role="status" class="status">Nothing is stored until you choose Save on this device.</p><details><summary>Optional file export and restore</summary>
+<button id="demo-save" type="button" disabled>Save fictional checkpoint</button>
+<button type="button" class="secondary" id="choose-checkpoint">Restore saved checkpoint</button><input type="file" id="demo-restore" accept=".json,application/json" hidden aria-label="Choose a saved GerryLand checkpoint">
+<p id="restore-status" role="status" class="status">No file selected.</p></details>
+<p class="muted">Restoring always resets optional ally sharing. Leaving clears the live session, not a saved pass. Use Forget saved pass to remove the browser copy. Downloaded files remain yours. All status updates are available as text and do not depend on color, sound or vibration.</p>
+</section>
+</div>
+<p class="muted">Original Loptr Lab fiction and interaction design. No artist, venue, network or sponsor endorsement; no real-world game has been activated. <a href="assets/gerryland/dev-handoff.txt">Read the developer handoff</a>.</p>
+</main><footer><p><a href="GERRYLAND-PITCH.html">GerryLand pitch</a> · <a href="ENDLESS-SUMMER.html">Roadbook</a> · <a href="mailto:questions@loptrlab.com">Contact Loptr Lab</a></p><p>We Build In Public · Original creative direction Dominique Devereaux · AI-assisted prototype.</p></footer>
+<script src="gerryland-city-demo.js"></script>
+</body></html>
