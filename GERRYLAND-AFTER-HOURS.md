@@ -38,3 +38,8 @@ Prototype the pass as Ink state only. No wallet, minting, resale, payment, data 
 - Greg Sanders is a craft reference for the character who takes the old record seriously, not a role in the game. [Eric Szmanda discusses Greg's interest in Vegas mob history](https://pop-culturalist.com/exclusive-interview-eric-szmanda-talks-csi-vegas-his-characters-exciting-return-and-whats-ahead/amp/); the [official CSI episode listing](https://www.paramountplus.com/shows/video/CD5iHp3Gvq2mRpt0Pe3RheLyBZfxJYqE/) shows how a nightclub can put a present story beside one from decades earlier. The adventure uses original evidence, characters, room names and dialogue.
 
 Read the [dated EZMNY comparison](EZMNY-DEGREES-OF-SEPARATION.md) for the release and live-room precedents. It documents fit, not affiliation.
+
+
+### December 24, 2026 — public pilot demonstration
+
+[View the public GerryLand pitch and interactive PIXIE prototype](https://mreazy.loptrlab.com/GERRYLAND-PITCH.html). The browser demo uses synthetic zones, story clues, fictional challenge flags, aggregate simulated ally counts, sanctuary pause, exit and local checkpoint export. It is not a live location network. The [developer handoff](assets/gerryland/dev-handoff.txt) specifies proposed ATmosphere/Veiled Dominion boundaries. City, carrier and artist roles are prospective; no real-person tracking, music or venue booking.

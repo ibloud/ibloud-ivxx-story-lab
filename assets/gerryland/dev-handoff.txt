@@ -1,0 +1,28 @@
+# GerryLand After Hours — ATmosphere developer handoff (v1, December 24 2026)
+Status: functional synthetic single-browser demonstration, not a live player network, city geofence or commercial release. Built by Loptr Lab with AI assistance. Historical inspiration: Dustcloud (2013–14), not copied software/marks/hardware. Founder-defined mechanics: clue nearby, fictional bounty/hunted state, ally presence, sanctuary, exit.
+
+## Demonstrated
+- Join without login; discrete synthetic venue stops, discover/complete clue once, team counts, toggle a fictional NPC challenge, sanctuary pauses and clears challenge, resume retains earned clues, leave clears session. Export self-owned JSON; no transmit or public write. Existing travel calculator and story routes remain unchanged.
+- Reactivity: text status, disabled state, aria-pressed, focus-visible, 48px+ targets, scalable type; no camera, flash, audio or required motion.
+- Public build-in-public release can use synthetic-only state and anonymized acceptance results; personal records and other historical photographs are never public by default.
+
+## Proposed modules / responsibility
+1. Veiled Dominion rule adapter: versioned signed event catalog and quest graph; deterministic event reducer; fictional flags and non-monetary tokens. Story Atlas links story scene, route and provenance. No location inside public story record.
+2. PIXIE UI: accessible guest session; explicit user action to join or leave; optional chosen alert settings; manual equivalent for every route. No coordinates, tracking of people, or alert implying physical safety.
+3. ATmosphere: optional verified DID via standard AT Protocol OAuth after consent; read-only RPG Actor and lore.farm if configured; no custom account required. Do not store session state, real identity-location associations, or private geofence data on publicly readable PDS collections. Optional explicit, previewed fictional checkpoint share only; do not write a custom lexicon before schema/version and provider review. Reference: https://atproto.com/guides/overview and https://github.com/ibloud/atmosphere-field-guide.
+4. Event network service (not built): host approved zone IDs, short-lived random session IDs, aggregate opt-in team counts by zone with minimum group threshold; staff check-in/QR code with authenticated venue issuer, fallback manual code; server access control, replay rejection, TTL expiry, immediate revocation and no retained location history. No peer location display or real-human bounty. Guest mode keeps feature parity. Sandbox only before field operations.
+5. Venues: signed consent; no play while road crossing, driving, or moving unsafely; no public AR combat; quiet staffed check-in, accessibility route, age ratings, emergency assistance and opt-out. Accepting a challenge is optional and only affects fictional narrative.
+6. Training/production: test case evidence for accessible interaction, local support, IP/rights, and event crew compensation. Reviewers use synthetic participants and no public name/ranking.
+
+## Data contract proposal
+Local checkpoint shown in export: schema, story, version, fictional zone, completed quest IDs, challenge flag, paused flag. A real checkpoint importer must validate schema/versions; test resume/rollback. Access token, DID, physical coordinates, directions to non-public venues, device identifiers, routes outside consented zones and personal logs must not be published. Session service only accepts allowed zone IDs and signed time-bounded host tokens. Do not treat number of allies as a safety guarantee.
+ 
+## Demo-to-pilot gates
+A. Verify all local reducer paths, duplicate clue protection, exit clear, sanctuary suppression, status and keyboard/200% text/320px. 
+B. Two synthetic devices and disposable DIDs only; expired tokens, revoke, logout, blocked sender, counter threshold, offline/manual access, no public records.
+C. Confirm 3–5 opt-in venue permissions and written support; test round trip, readable signs, no extra purchase, family/no-alcohol alternative, insurance and accessibility. Compensated native VoiceOver tester and representative physical-device acceptance before deployment.
+D. Test 10–20 invited adults with staff and predetermined route. Measure opt-in aggregate completion, local spend, fee accuracy, traveler satisfaction and repeat intent. No expansion on projected numbers alone.
+E. Review human sign-off, incident handling, data retention, red-team abuse safeguards and rights; only then release approved public assets. Maintain one stylesheet, no duplicate styling, publish versioned test outcomes and open issues.
+ 
+## Review requests
+Chris Radtke: feedback on phone play, media economics and distribution. Ota Fejfar/Howard Hunt: historical game-model lessons (no implied involvement); creative team: brand application. Venue and airline outreach requires separate approval. All funding and partner participation remain proposals.
