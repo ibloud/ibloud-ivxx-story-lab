@@ -36,3 +36,72 @@ for(const key of ['market','museum','lounge']){
 }
 function zonesForMarkup(key){return {market:'Correct. Key stamp earned.',museum:'Correct. Neon stamp earned.',lounge:'Correct. Invitation stamp earned.'}[key];}
 console.log('PASS: exactly one route, five stops, nine static native answer controls, one ending; pitch links to canonical player');
+
+// Pure mode reducer and direct-link routing tests.
+const {companionModeForHash}=require('../gerryland-city-demo.js');
+for(const hash of ['', '#guest-mode'])assert.equal(companionModeForHash(hash),'guest');
+for(const hash of ['#original-game','#route','#mission','#contacts','#options','#city-cases'])assert.equal(companionModeForHash(hash),'game');
+for(const hash of ['#companion-help','#birthday-bash','#tryp-savings-title','#unknown'])assert.equal(companionModeForHash(hash),null);
+let held=reduce(reduce(reduce(reduce(initial(),'zone','market'),'answer',1),'social'),'challenge');
+held=reduce(held,'guest_mode');
+assert(held.active&&held.zone==='market'&&!held.bounty&&!held.social&&held.collected.length===1);
+const quiet=reduce(held,'zone','sanctuary');assert(reduce(quiet,'guest_mode').paused);
+assert.deepEqual(restore(checkpoint(held)).collected,['market']);
+assert.equal(70*35-(500+1200+450+70*3),90);
+assert.equal(90-2450*.05,-32.5);
+
+// Dependency-free DOM interaction harness, exercising the actual browser-mode controller;
+// this is a source/logic test, not a rendering or native device acceptance test.
+const vm=require('node:vm');
+const source=fs.readFileSync(path.join(__dirname,'../gerryland-city-demo.js'),'utf8');
+function harness(initialHash=''){
+ const events={}; const storage=new Map();let win;
+ function element(id=''){
+   const callbacks={};const classes=new Set();
+   return {id,hidden:false,open:false,disabled:false,textContent:'',focused:false,dataset:{},attrs:{},classList:{
+     toggle(key,force){if(force)classes.add(key);else classes.delete(key);},contains(key){return classes.has(key);}
+   },addEventListener(name,cb){callbacks[name]=cb;},setAttribute(k,v){this.attrs[k]=v;},
+     focus(){this.focused=true;},scrollIntoView(){this.scrolled=true;},click(){if(this.disabled)return;const e={button:0,preventDefault(){}};if(callbacks.click)callbacks.click(e);if(this.onclick)this.onclick(e);}};
+ }
+ const allIds=[...playerHtml.matchAll(/\bid="([^"]+)"/g)].map(x=>x[1]);
+ assert.equal(new Set(allIds).size,allIds.length,'no duplicate HTML ID');
+ const els=Object.fromEntries(allIds.map(id=>[id,element(id)]));
+ const modes=[els['mode-guest-control'],els['mode-game-control']];
+ modes[0].dataset.companionMode='guest';modes[1].dataset.companionMode='game';
+ const stops=['gate','market','museum','lounge','sanctuary'].map(key=>{
+   const stop=element(key),summary=element(),stamp=element();
+   stop.dataset.zone=key;const answers=[0,1,2].map(n=>{
+     const answer=element(),s=element();answer.dataset.answer=String(n);
+     answer.querySelector=()=>s;answer.summary=s;return answer;
+   });
+   stop.querySelector=selector=>selector==='summary'?summary:stamp;
+   stop.querySelectorAll=()=>['market','museum','lounge'].includes(key)?answers:[];
+   stop.summary=summary;stop.answers=answers;return stop;
+ });
+ const doc={getElementById:id=>els[id],querySelectorAll:sel=>sel==='[data-zone]'?stops:sel==='[data-companion-mode]'?modes:[],createElement:()=>element()};
+ let hash=initialHash;const location={get hash(){return hash;},set hash(v){hash=v;if(events.hashchange)events.hashchange();}};
+ win={document:doc,location,addEventListener:(name,cb)=>{events[name]=cb;},localStorage:{setItem:(k,v)=>storage.set(k,v),getItem:k=>storage.get(k),removeItem:k=>storage.delete(k)}};
+ vm.runInNewContext(source,{window:win});
+ return {els,stops,win,storage};
+}
+const h=harness(), e=h.els, game=e['original-game'], guest=e['guest-mode'];
+assert(!guest.hidden&&game.hidden);assert.equal(e['mode-guest-control'].attrs['aria-current'],'true');assert(!e['companion-help'].hidden);
+e['mode-game-control'].click();assert(guest.hidden&&!game.hidden&&e['original-title'].focused);assert.equal(e['mode-game-control'].attrs['aria-current'],'true');
+h.stops[1].summary.click();h.stops[1].answers[1].summary.click();
+assert.equal(e['demo-tokens'].textContent,1);
+e['demo-challenge'].click();e['demo-social'].click();assert.match(e['demo-bounty'].textContent,/Fictional bounty active/);assert.equal(e['demo-social'].attrs['aria-pressed'],'true');
+e['mode-guest-control'].click();assert(!guest.hidden&&game.hidden&&e['guest-mode-title'].focused);assert.equal(e['demo-tokens'].textContent,1);assert.equal(e['demo-bounty'].textContent,'Inactive');assert.equal(e['demo-social'].attrs['aria-pressed'],'false');assert(e['demo-challenge'].disabled);assert.equal(h.storage.size,0);
+h.stops[2].summary.click();h.stops[2].answers[2].summary.click();assert.equal(e['demo-tokens'].textContent,1,'hidden game cannot earn new stamps');
+e['mode-game-control'].click();assert(guest.hidden&&!game.hidden);assert.equal(e['demo-tokens'].textContent,1);assert.equal(e['demo-bounty'].textContent,'Inactive');
+h.stops[2].summary.click();h.stops[2].answers[2].summary.click();h.stops[3].summary.click();h.stops[3].answers[0].summary.click();assert.equal(e['demo-tokens'].textContent,3);
+e['demo-local-save'].click();assert.equal(h.storage.size,1);
+e['mode-guest-control'].click();e['mode-game-control'].click();assert.equal(e['demo-tokens'].textContent,3,'complete pass remains earned');
+e['demo-exit'].click();assert.equal(e['demo-tokens'].textContent,0);
+e['demo-local-restore'].click();assert.equal(e['demo-tokens'].textContent,3);assert.equal(e['demo-social'].attrs['aria-pressed'],'false');
+const directRoute=harness('#route');assert(directRoute.els['guest-mode'].hidden&&!directRoute.els['original-game'].hidden);
+const helpOnly=harness('#companion-help');assert(!helpOnly.els['guest-mode'].hidden&&helpOnly.els['original-game'].hidden);
+h.win.location.hash='#guest-mode';assert(!guest.hidden&&game.hidden);
+h.win.location.hash='#mission';assert(guest.hidden&&!game.hidden);
+h.win.location.hash='#companion-help';assert(guest.hidden&&!game.hidden&&!e['companion-help'].hidden);
+assert.match(playerHtml,/<noscript><p>The mode switch is unavailable without JavaScript/);
+console.log('PASS: Guest default; explicit Game opt-in; retained progress; cleared signals; focus/ARIA state; return; old deep links; help outside both panes; explicit checkpoint save/restore');

@@ -10,6 +10,7 @@ const zones={
 function initial(){return {active:false,zone:null,collected:[],bounty:false,paused:false,social:false,notice:'Open a city stop to begin.'}}
 function reduce(s,event,arg){
  if(event==='join')return s.active?s:{...initial(),active:true,zone:'gate',notice:zones.gate.message};
+ if(event==='guest_mode')return {...s,bounty:false,social:false,notice:'Guest Mode. Fictional challenge and ally signal are off. Earned stamps remain in this tab.'};
  if(event==='exit')return {...initial(),notice:'Session ended. Presence and challenge cleared. No information was transmitted.'};
  if(!s.active){if(event==='zone'&&Object.prototype.hasOwnProperty.call(zones,arg)&&arg!=='sanctuary')return reduce(reduce(s,'join'),'zone',arg);return s;}
  if(event==='social'&&!s.paused)return {...s,social:!s.social,notice:s.social?'Optional ally signal disabled.':'Optional synthetic ally signal enabled. No information is transmitted.'};
@@ -37,12 +38,61 @@ function restore(obj){
  return {...initial(),active:true,zone:obj.zone,collected:[...completed],bounty:obj.challenge,paused:obj.paused,notice:'Fictional checkpoint restored. Optional ally signal remains off.'};
 }
 function checkpoint(s){return {schema:'loptrlab.synthetic-checkpoint.v1',story:'gerryland-after-hours',version:1,zone:s.zone,completed:[...s.collected],challenge:s.bounty,paused:s.paused};}
-if(typeof module!=='undefined')module.exports={initial,reduce,checkpoint,restore,zones};
+function companionModeForHash(hash){
+ if(hash==='#guest-mode'||hash==='')return 'guest';
+ if(/^#(?:original-game|route|route-title|mission|contacts|germ-handoff|options|city-cases|demo-finish)$/.test(hash))return 'game';
+ return null;
+}
+if(typeof module!=='undefined')module.exports={initial,reduce,checkpoint,restore,zones,companionModeForHash};
 if(!root||!root.document||!root.document.getElementById('manual-game'))return;
 const $=id=>root.document.getElementById(id);let state=initial();
 const stops=[...root.document.querySelectorAll('[data-zone]')];const player=!!$('demo-social');
+const guestPane=$('guest-mode'), gamePane=$('original-game'), modeStatus=$('companion-mode-status');
+const modeLinks=[...root.document.querySelectorAll('[data-companion-mode]')];
+const switchEnabled=!!(guestPane&&gamePane&&modeStatus&&$('mode-guest-control')&&$('mode-game-control'));
+let mode=switchEnabled?'guest':'game';
+function setMode(next,{focus=false}={}){
+ if(!switchEnabled||!['guest','game'].includes(next))return;
+ if(next==='guest'&&mode!=='guest')state=reduce(state,'guest_mode');
+ mode=next;
+ guestPane.hidden=mode!=='guest';
+ gamePane.hidden=mode!=='game';
+ const guestButton=$('mode-guest-control'),gameButton=$('mode-game-control');
+ guestButton.classList.toggle('button',mode==='guest');
+ guestButton.classList.toggle('secondary',mode!=='guest');
+ gameButton.classList.toggle('button',mode==='game');
+ gameButton.classList.toggle('secondary',mode!=='game');
+ guestButton.setAttribute('aria-current',mode==='guest'?'true':'false');
+ gameButton.setAttribute('aria-current',mode==='game'?'true':'false');
+ modeStatus.textContent=mode==='guest'?'Guest Mode. Fictional game signals are off. '+state.collected.length+' of 3 earned stamps retained in this tab. Help is available in both modes.':'Game Mode. The fictional adventure is available. Return to Guest Mode without losing stamps. Help remains available.';
+ render();
+ if(focus){
+   const heading=$(mode==='guest'?'guest-mode-title':'original-title');
+   if(heading)heading.focus();
+ }
+}
+if(switchEnabled){
+ modeLinks.forEach(link=>link.addEventListener('click',event=>{
+   if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey||event.button>0)return;
+   const next=link.dataset.companionMode;
+   if(next!=='guest'&&next!=='game')return;
+   event.preventDefault();
+   setMode(next,{focus:true});
+   const hash=next==='guest'?'#guest-mode':'#original-game';
+   if(root.location.hash!==hash)root.location.hash=hash;
+ }));
+ root.addEventListener('hashchange',()=>{
+   const next=companionModeForHash(root.location.hash);
+   if(next&&next!==mode){
+     setMode(next);
+     const target=$(root.location.hash.slice(1));
+     if(target&&target.scrollIntoView)target.scrollIntoView({block:'start'});
+   }
+ });
+}
+
 function render(){
- const z=zones[state.zone];$('demo-state').textContent=!state.active?'OFFLINE · JOIN WHEN READY':state.paused?'SANCTUARY · PAUSED':state.collected.length===3?'PASS RESTORED':'ONLINE · SIMULATED';
+ const z=zones[state.zone];$('demo-state').textContent=switchEnabled&&mode==='guest'?'GUEST MODE · GAME HELD':!state.active?'OFFLINE · JOIN WHEN READY':state.paused?'SANCTUARY · PAUSED':state.collected.length===3?'PASS RESTORED':'ONLINE · SIMULATED';
  $('demo-title').textContent=z?z.title:'Welcome, traveler.';
  $('demo-alert').textContent=state.notice;
  $('demo-zone').textContent=z?z.label:'Not joined';
@@ -55,16 +105,16 @@ function render(){
  stops.forEach(stop=>{const label=stop.querySelector('.stamp-label');if(label)label.textContent=state.collected.includes(stop.dataset.zone)?' · Stamp earned':'';});
  $('demo-finish').hidden=state.collected.length!==3;
  if(state.collected.length===3)$('demo-finish').open=true;
- $('demo-challenge').disabled=!state.active||state.paused;$('demo-resume').disabled=!state.active||!state.paused;
+ $('demo-challenge').disabled=(switchEnabled&&mode==='guest')||!state.active||state.paused;$('demo-resume').disabled=(switchEnabled&&mode==='guest')||!state.active||!state.paused;
  if(player){
-   $('demo-social').disabled=!state.active||state.paused;
+   $('demo-social').disabled=(switchEnabled&&mode==='guest')||!state.active||state.paused;
    $('demo-local-save').disabled=!state.active;
    $('demo-social').setAttribute('aria-pressed',String(state.social));
    $('demo-social').textContent=state.social?'Disable simulated ally signal':'Enable simulated ally signal';
    $('social-status').textContent=state.social?'On · synthetic count only; no information is shared.':'Off · no player presence is shared.';
  }
 }
-function dispatch(e,arg){state=reduce(state,e,arg);render();}
+function dispatch(e,arg){if(switchEnabled&&mode!=='game')return;state=reduce(state,e,arg);render();}
 function selectZone(key){
  if(state.paused&&key!=='sanctuary')dispatch('resume');
  dispatch('zone',key);
@@ -97,6 +147,7 @@ if(player){
    catch(_){$('local-status').textContent='Browser storage is unavailable. You can keep playing or export a file.';}
  };
  $('demo-local-restore').onclick=()=>{
+   if(switchEnabled&&mode!=='game')return;
    try{const raw=root.localStorage.getItem(storageKey);if(!raw){$('local-status').textContent='No saved pass in this browser.';return;}
      state=restore(JSON.parse(raw));render();$('local-status').textContent='Saved pass restored. Ally signal is off.';}
    catch(_){$('local-status').textContent='Could not restore the saved pass. Your current session is unchanged.';}
@@ -107,12 +158,12 @@ if(player){
  };
  $('demo-restore').onchange=async e=>{
    const file=e.target.files&&e.target.files[0];if(!file)return;
-   try{if(file.size>16384)throw Error('Too large');const candidate=restore(JSON.parse(await file.text()));state=candidate;render();$('restore-status').textContent='Checkpoint restored. Ally signal is off.';}
+   try{if(file.size>16384)throw Error('Too large');const candidate=restore(JSON.parse(await file.text()));state=switchEnabled&&mode==='guest'?reduce(candidate,'guest_mode'):candidate;render();$('restore-status').textContent='Checkpoint restored. Ally signal is off.';}
    catch(_){$('restore-status').textContent='Could not restore this checkpoint. Your current session is unchanged.';}
    finally{e.target.value='';}
  };
 }
 $('demo-save').onclick=()=>{if(!state.active)return;const blob=new Blob([JSON.stringify(checkpoint(state),null,2)],{type:'application/json'});const u=URL.createObjectURL(blob);const a=document.createElement('a'); a.href=u;a.download='gerryland-checkpoint.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);};
-render();
+if(switchEnabled)setMode(companionModeForHash(root.location.hash)||'guest');else render();
 $('player-readiness').textContent='Ready. Open a city stop, then tap an answer. Feedback appears beneath it.';
 })(typeof window==='undefined'?null:window);
