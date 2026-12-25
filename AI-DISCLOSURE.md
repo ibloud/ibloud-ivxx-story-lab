@@ -38,3 +38,7 @@ status: DEVELOPMENT_ONLY
 6. Revise substantively and record the human decisions that determine the final expression.
 7. Complete the clearance ledger before public or commercial release.
 
+
+## Phuck Godfellow — GerryLand sponsor briefing (25 December 2026)
+
+The original alternative wardrobe illustration is an AI-assisted development candidate, created at Dominique’s request for the sponsor briefing. It uses the approved [Phuck Championship 2027 concept](https://github.com/Loptr-Lab/veiled-dominion-engine/blob/main/mayhem/assets/phuck-championship-2027.webp) as its character reference, preserving the gold face, white eyes, green cap and headset while changing the wardrobe to a vintage charcoal suit and expressive sports-agent gesture. No movie still, actor likeness, third-party logo or copyrighted music is used. The web JPEG is a compression of the generated illustration, not a replacement for the original character kit or banner. No new commercial rights grant is asserted. The E11EVEN and BizBash photographs are linked externally as documentary evidence, not copied; reuse requires separate licensing review.
