@@ -634,3 +634,21 @@ body {
 @media(max-width:52rem){.story-lab-home .lab-hero,.story-lab-home .music-feature,.gerry-player .player-hero,.gerry-player .player-grid,.gerry-pitch .brand-reference{grid-template-columns:minmax(0,1fr);}.story-lab-home .lab-hero h1 {max-inline-size:none;}.story-lab-home .music-feature figure{max-inline-size:24rem;}.gerry-player .player-hero figure{max-inline-size:min(100%,17rem);}.gerry-player .player-jump{gap:.3rem;}}
 @media(max-width:35rem){.gerry-player .player-hero {padding:1rem;}.gerry-player .player-hero h1 {font-size:2.5rem;}.gerry-player .player-lede {font-size:1.25rem;}.story-lab-home .lab-discovery-card img {aspect-ratio:auto;}}
 @media(prefers-reduced-motion:reduce){.lab-main *{scroll-behavior:auto!important;}}
+
+/* Oracle deck introductions: the existing landscape reference sits alongside
+   the reading introduction, then follows it at narrow or enlarged widths. */
+.lab-main .deck-heading {
+  display:grid;
+  grid-template-columns:minmax(0, 1.3fr) minmax(0, 1fr);
+  gap:clamp(1.25rem,4vw,2.75rem);
+  align-items:start;
+}
+.deck-heading > * { min-inline-size:0; }
+.deck-heading .deck-intro h1 { max-inline-size:none; }
+.deck-heading .deck-reference { max-inline-size:34rem; inline-size:100%; justify-self:end; }
+body:not(.gerry-pitch) .deck-heading .deck-reference h2 { font-size:clamp(1.45rem, 2.5vw, 1.75rem); line-height:1.3; }
+.deck-heading .deck-reference .oracle-video { margin-block:.75rem 0; }
+@media (max-width:52em) {
+  .lab-main .deck-heading { grid-template-columns:minmax(0,1fr); }
+  .deck-heading .deck-reference { justify-self:start; }
+}
