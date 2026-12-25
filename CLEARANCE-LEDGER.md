@@ -34,3 +34,13 @@ Two third-party photographs on The Long Game have independently documented copyr
 Use them in the independent factual editorial only, with visible photographer and licence attribution. No implication of artist approval, merchandise, endorsement, commercial likeness rights or film clearance. Any adaptation, removal of credit or repurposing requires separate review. Original illustrations are captioned separately.
 
 - The two-page original pitch PDF uses existing original AI-assisted Story Lab room art. No artist photos or music are reproduced in the pitch. The public PDF is a narrative reward only; download does not establish receipt, agreement, endorsement or any license.
+
+## GerryLand city case editorial photographs — 25 December 2026
+
+The following Wikimedia Commons photographs are used exclusively as independent location-history references in the case-file page. The 960px Wikimedia previews are retained without further alteration; each photo remains under its own listed license:
+
+- `assets/gerryland/case-neon-boneyard.jpg`: Gilda, [Neon Museum (12626450914)](https://commons.wikimedia.org/wiki/File:Neon_Museum_(12626450914).jpg), [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/).
+- `assets/gerryland/case-apollo-harlem.jpg`: Phileven, [Apollo Theater Harlem, NYC](https://commons.wikimedia.org/wiki/File:Apollo_Theater_Harlem,_NYC.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+- `assets/gerryland/case-lyric-theater.jpg`: Phillip Pessar, [Lyric Theater Overtown 1913](https://commons.wikimedia.org/wiki/File:Lyric_Theater_Overtown_1913_(8338277959).jpg), [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/).
+
+Credit and license links remain visible alongside each image. The fictional cases are not based on actual incidents at these locations. No venue association or music/video synchronization, distribution or clearance is implied.
