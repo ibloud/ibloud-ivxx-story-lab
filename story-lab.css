@@ -490,6 +490,27 @@ body:not(.gerry-pitch) .oracle-card .num {font-size:1rem;}
 .lab-discovery-card .lab-secondary {display:inline-flex;align-items:center;min-block-size:3rem;max-inline-size:100%;overflow-wrap:anywhere;}
 .deck-library>summary {cursor:pointer;min-block-size:3rem;padding:.8rem 1rem;border:1px solid var(--line);background:var(--panel);border-radius:.5rem;color:var(--ink);font-weight:650;overflow-wrap:anywhere;}
 .deck-library>summary:focus-visible {outline:3px solid var(--accent);outline-offset:3px;}
+/* Compare the three deck introductions side by side; let expanded research use full width. */
+.lab-main .deck-row {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:clamp(.75rem,2vw,1.25rem);padding-block:clamp(2.2rem,5vw,4.25rem);border-block-end:1px solid var(--line);}
+.lab-main .deck-row>section {min-inline-size:0;padding:clamp(.8rem,1.6vw,1.2rem);border:1px solid var(--line);border-radius:.8rem;background:var(--panel);display:flex;flex-direction:column;overflow:visible;}
+.lab-main .deck-row .oracle-content {display:flex;flex-direction:column;flex:1;min-inline-size:0;}
+body:not(.gerry-pitch) .deck-row h2 {font-size:2rem;line-height:1.17;}
+.deck-row .lab-actions {margin-block:auto 0;flex-direction:column;align-items:stretch;}
+.deck-row .lab-actions>a {width:100%;justify-content:center;}
+.deck-row .deck-library {margin-block:auto 0;}
+.deck-row .deck-library>summary {font-size:1.25rem;padding-inline:.65rem;}
+.deck-row :is(.lab-actions>a,.deck-library>summary) {line-height:1.4;overflow-wrap:normal;}
+.lab-main .deck-row>section:has(.deck-library[open]) {grid-column:1/-1;}
+@media(max-width:49rem){.lab-main .deck-row{grid-template-columns:minmax(0,1fr);}}
+/* Keep the evidence status label whole; small screens scroll the table, not the page. */
+#source-trace .trace-table-scroll {max-inline-size:100%;overflow-x:auto;}
+#source-trace .trace-table {display:table;table-layout:auto;width:100%;min-inline-size:38rem;max-inline-size:none;}
+#source-trace .trace-table :is(th,td) {min-inline-size:0;padding-inline:clamp(.3rem,.85vw,.7rem);}
+#source-trace .trace-table td:first-child {width:20%;}
+#source-trace .trace-table td:nth-child(2) {width:16%;}
+#source-trace .trace-table :is(th,td):last-child {width:1%;white-space:nowrap;}
+#source-trace .trace-table .trace-status {max-inline-size:none;white-space:nowrap;overflow-wrap:normal;word-break:normal;letter-spacing:.04em;}
+
 /* Native disclosure targets provide the same visible choices with or without scripts. */
 .gerry-player #manual-game summary {min-block-size:3rem;line-height:1.45;overflow-wrap:anywhere;border-radius:.4rem;}
 .gerry-player #manual-game summary:focus-visible {outline:3px solid var(--accent);outline-offset:3px;}
