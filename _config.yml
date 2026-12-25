@@ -53,3 +53,11 @@ defaults:
       path: "YOUTUBE-EFFECT-SOURCE-TRACE.md"
     values:
       description: "Follow the dated public research on how platform clips circulate and how later reactions can change what audiences see."
+  - scope:
+      path: "TRACKLIST.md"
+    values:
+      description: "Explore the soundtrack development map, musical lineage and clearance boundaries for The Signal Between Us."
+  - scope:
+      path: "COLLABORATION.md"
+    values:
+      description: "Review Story Lab’s public collaboration request and the scope, credit and rights questions to discuss before contributing."

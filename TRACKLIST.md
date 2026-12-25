@@ -38,6 +38,8 @@ Human-written lyrics should establish the story before generative arrangement. N
 
 <a id="musical-lineage"></a>
 
+<a id="musical-lineage"></a>
+
 ## Leaving GerryLand — intergenerational musical design (22 December 2026)
 
 **Attributed creator direction; fictionalized character layer:** The older protagonist uses digital music tools to revisit the music she remembers from her father and grandfather, but to develop her own voice. The grandfather dies with unresolved shame and cannot pass on everything he wanted her to have. She is not searching the feed for an artist to complete her. She is making an inheritance her daughter can use: self-recognition, creative skill, her name on her work, and the freedom to leave. Club C.C. represents the communal sound of Maze, not a real venue or literal afterlife claim. The father remembers Quincy Jones and Chick Corea; father and grandfather share Thelonious Monk and the Horny Horns. The Unwritten Sister represents the unrealized work of an earlier woman artist. Keep space for discovery rather than fabricating her missing music. This direction belongs to the story, not a claim about any real person's private life.

@@ -45,3 +45,89 @@ for path in sorted(ROOT.rglob('*.html')):
             target=(path.parent/prefix).resolve() if prefix else path.parent.resolve()
             assert target == ROOT, (path,href)
     print('PASS', path.relative_to(ROOT))
+
+# Static route/index metadata checks for both authored HTML and Jekyll readers.
+# This checks source contracts, not remote HTTP responses or Jekyll rendering.
+from urllib.parse import unquote
+import re
+import xml.etree.ElementTree as ET
+
+ORIGIN = 'https://mreazy.loptrlab.com'
+META = ('description','og:title','og:description','og:url','og:image','twitter:card',
+        'twitter:title','twitter:description','twitter:image')
+
+class Route(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.refs, self.ids, self.meta = [], set(), {}
+        self.canonical = None
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        if a.get('id'): self.ids.add(a['id'])
+        if tag == 'meta': self.meta[a.get('name', a.get('property'))] = a.get('content')
+        if tag == 'link' and a.get('rel') == 'canonical': self.canonical = a.get('href')
+        for k in ('href','src','poster'):
+            if a.get(k): self.refs.append(a[k])
+
+def route_file(path):
+    if path.is_dir():
+        index = path / 'index.html'
+        return index if index.is_file() else path / 'README.md'
+    if path.suffix == '.html' and not path.is_file():
+        return path.with_suffix('.md')
+    return path
+
+def markdown_ids(path):
+    raw = path.read_text(encoding='utf-8')
+    ids = set(re.findall(r'\bid=["\']([^"\']+)["\']',raw))
+    for heading in re.findall(r'^#{1,6}\s+(.+)$',raw,re.M):
+        ids.add(re.sub(r'[^\w-]','',re.sub(r'\s+','-',heading.lower())))
+    return ids
+
+route_pages = {}
+for path in sorted(ROOT.rglob('*.html')):
+    if any(part.startswith('.') or part.startswith('_') for part in path.relative_to(ROOT).parts): continue
+    page=Route();page.feed(path.read_text(encoding='utf-8'));route_pages[path.resolve()]=page
+
+index_urls=set()
+for path,page in route_pages.items():
+    if 'noindex' in (page.meta.get('robots') or '').lower(): continue
+    expected=ORIGIN + ('/' if path==ROOT/'index.html' else '/'+path.relative_to(ROOT).as_posix())
+    assert page.canonical==expected and page.meta.get('og:url')==expected, (path,'canonical or OG URL')
+    assert all(page.meta.get(name) for name in META), (path,'missing metadata')
+    index_urls.add(expected)
+    for name in ('og:image','twitter:image'):
+        image=urlsplit(page.meta[name])
+        assert image.scheme=='https' and image.netloc==urlsplit(ORIGIN).netloc, (path,name)
+        assert (ROOT/unquote(image.path.lstrip('/'))).is_file(), (path,name,'missing asset')
+
+for path,page in route_pages.items():
+    for ref in page.refs:
+        u=urlsplit(ref)
+        if u.scheme and (u.scheme!='https' or u.netloc!=urlsplit(ORIGIN).netloc): continue
+        if u.netloc and u.netloc!=urlsplit(ORIGIN).netloc: continue
+        if not u.path: target=path
+        elif u.path.startswith('/'): target=ROOT/unquote(u.path.lstrip('/'))
+        else: target=path.parent/unquote(u.path)
+        target=route_file(target.resolve())
+        assert target.is_file(), (path,'broken local route or asset',ref)
+        if u.fragment and target in route_pages:
+            assert unquote(u.fragment) in route_pages[target].ids,(path,'missing fragment',ref)
+        elif u.fragment and target.suffix=='.md':
+            assert unquote(u.fragment) in markdown_ids(target),(path,'missing Markdown fragment',ref)
+
+sitemap=ET.parse(ROOT/'sitemap.xml')
+locs=[e.text for e in sitemap.findall('.//{http://www.sitemaps.org/schemas/sitemap/0.9}loc')]
+assert len(locs)==len(set(locs)), 'duplicate sitemap URLs'
+assert index_urls <= set(locs), ('missing indexable authored routes',index_urls-set(locs))
+for url in locs:
+    u=urlsplit(url)
+    assert u.scheme=='https' and u.netloc==urlsplit(ORIGIN).netloc and not u.fragment and not u.query,url
+    target=route_file((ROOT/unquote(u.path.lstrip('/'))).resolve())
+    assert target.is_file(), ('sitemap target missing',url)
+    if target in route_pages:
+        assert 'noindex' not in (route_pages[target].meta.get('robots') or '').lower(), ('noindex in sitemap',url)
+assert 'Sitemap: '+ORIGIN+'/sitemap.xml' in (ROOT/'robots.txt').read_text()
+home_refs=set(route_pages[ROOT/'index.html'].refs)
+assert {'GERRYLAND-PLAY.html#guest-mode','GERRYLAND-PLAY.html#original-game','GERRYLAND-CASES.html#dispatch','GERRYLAND-NYE.html#birthday-bash','GERRYLAND-PHUCK-PITCH.html','GERRYLAND-PITCH.html','jupiter-lenormand.html','g-eazy-solo-oracle.html','gemini-shadow-oracle.html'} <= home_refs
+print('PASS authored routes, local assets/fragments, metadata, sitemap and audience entry points')
