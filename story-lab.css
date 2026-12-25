@@ -505,3 +505,31 @@ body:not(.gerry-pitch) .oracle-card .num {font-size:1rem;}
 .gerry-player #route-title:focus {outline:3px solid var(--gerry-gold);outline-offset:3px;}
 .gerry-player #manual-game summary {cursor:pointer;text-decoration:underline;}
 .gerry-player #manual-game details {border-block-start:1px solid var(--line);padding:.5rem 0;}
+
+/* GerryLand's two test drives: separate surfaces, shared type and navigation. */
+.gerry-player .experience-picker {margin-block:1.5rem;}
+.gerry-player .experience-cards {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,25rem),1fr));gap:1rem;}
+.gerry-player .experience-original {--experience-accent:#ebcc94;--experience-bg:#30291f;--experience-line:#b69a69;}
+.gerry-player .experience-event,.gerry-player .event-mode {--experience-accent:#adede3;--experience-bg:#143339;--experience-line:#73b7b5;--gerry-gold:#adede3;--gerry-surface:#21464b;--gerry-quiet:#10272c;--panel:#162f35;--line:#73b7b5;--accent:#adede3;--ink:#f1fbfa;--muted:#d0e8e5;--bg:#101f25;}
+.gerry-player .experience-card {display:flex;flex-direction:column;gap:.65rem;min-inline-size:0;padding:1.25rem;border:2px solid var(--experience-line);border-radius:1rem;background:var(--experience-bg);color:#fffaf0;text-decoration:none;line-height:1.5;}
+.gerry-player .experience-card strong {font-family:Georgia,serif;font-size:1.55rem;line-height:1.25;color:var(--experience-accent);}
+.gerry-player .experience-label {color:var(--experience-accent);font-weight:800;font-size:1.05rem;letter-spacing:.035em;}
+.gerry-player .experience-action {color:var(--experience-accent);font-weight:750;text-decoration:underline;text-underline-offset:.2em;margin-top:auto;}
+.gerry-player .experience-card[aria-current=true] {border:3px solid var(--experience-accent);}
+.gerry-player .experience-card[aria-current=true] .experience-action::after {content:" · Selected";}
+.gerry-player .experience-card:focus-visible {outline:3px solid var(--experience-accent);outline-offset:3px;}
+.gerry-player .experience-mode[hidden] {display:none!important;}
+.gerry-player .experience-banner {background:var(--experience-bg);border:2px solid var(--experience-line);border-radius:1rem;padding:clamp(1rem,3vw,1.75rem);margin:1.25rem 0;}
+.gerry-player .experience-banner h2 {color:var(--experience-accent);margin-block:.5rem;}
+.gerry-player .experience-banner a {color:var(--experience-accent);}
+.gerry-player .event-mode {color:var(--ink);background:var(--bg);padding:clamp(.65rem,2vw,1.25rem);border:1px solid var(--experience-line);border-radius:1rem;}
+.gerry-player .event-mode .event-steps {display:grid;grid-template-columns:minmax(0,1fr);gap:1rem;}
+.gerry-player .event-mode .event-steps>.panel {margin:0;}
+.gerry-player .event-mode .demo-stops button[aria-pressed=true] {background:#32666a;border-color:var(--experience-accent);}
+.gerry-player .event-mode button:disabled {background:#2b3d42;color:#c6d8d8;border-color:#79999b;}
+.gerry-player .event-mode a:not(.secondary):not(.button) {color:var(--experience-accent);}
+.gerry-player .event-mode .player-jump a {color:var(--ink);}
+.gerry-player .event-mode :is(h3,.status) {scroll-margin-top:1rem;}
+.gerry-player .event-mode .phone-demo {background:var(--gerry-quiet);}
+@media(max-width:35rem){.gerry-player .experience-card{padding:1rem;}.gerry-player .event-mode{padding:.5rem;}}
+.gerry-player .experience-card,.gerry-player .experience-label,.gerry-player .event-mode :is(button,.secondary,.player-jump a,dt,.muted) {font-size:1.25rem;}
