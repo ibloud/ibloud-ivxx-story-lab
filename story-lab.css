@@ -652,3 +652,12 @@ body:not(.gerry-pitch) .deck-heading .deck-reference h2 { font-size:clamp(1.45re
   .lab-main .deck-heading { grid-template-columns:minmax(0,1fr); }
   .deck-heading .deck-reference { justify-self:start; }
 }
+
+/* Phuck's comparison: the archive still has a bounded right-hand column; leave the other brand grids intact. */
+@media (min-width:52.01rem) {
+  .gerry-pitch #comparison .brand-reference {grid-template-columns:minmax(0,1fr) minmax(0,22rem);gap:clamp(1.25rem,3vw,2.5rem);align-items:start;}
+  .gerry-pitch #comparison .brand-reference .gerry-archive-photo {inline-size:100%;max-inline-size:none;justify-self:end;}
+  .gerry-pitch #comparison .brand-reference .gerry-archive-photo > a {display:block;}
+  .gerry-pitch #comparison .brand-reference .gerry-archive-photo > p {max-inline-size:none;}
+  .gerry-pitch #comparison .brand-reference .gerry-archive-photo .button {inline-size:100%;max-inline-size:100%;box-sizing:border-box;justify-content:center;}
+}
