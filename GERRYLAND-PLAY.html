@@ -12,7 +12,7 @@
 <header class="lab-header"><a class="lab-wordmark" href="./">IBLoud IVXX Story Lab</a><nav class="lab-primary-nav" aria-label="Primary"><a href="./#story">Story</a><a href="./#make-your-project">For filmmakers</a><a href="./#sound">Music</a><a href="./#decks">Decks</a><a href="./#source-trace">Research</a></nav></header>
 <main class="lab-main" id="main">
 <div class="player-top"><div><p class="eyebrow">GERRYLAND AFTER HOURS · LAS VEGAS</p><p class="player-hotel-label">ADVENTURE CHECK-IN</p><h1>PIXIE <em>City Companion</em></h1><p>Explore the city. Solve the clues. Recover your lost guest pass.</p></div><a class="secondary" href="GERRYLAND-PITCH.html">Event pitch</a></div>
-<nav class="player-jump" aria-label="Companion sections"><a href="#route">Play</a><a href="#mission">Mission status</a><a href="#contacts">Contacts</a><a href="#options">Your pass</a></nav>
+<nav class="player-jump" aria-label="Companion sections"><a href="#route">Play</a><a href="#mission">Mission status</a><a href="#contacts">Contacts</a><a href="#options">Your pass</a><a href="#birthday-bash">NYE comparison</a></nav>
 <p id="player-readiness" class="status" role="status">Play by opening a city stop and then opening an answer.</p><p class="player-note"><strong>Playable alpha · simulated city.</strong> No login, location permission, background alerts or live participants. Play from anywhere, including at home.</p>
 <noscript><p>All clues work without JavaScript. Count your three correct answers yourself; progress saving and simulated signals are unavailable.</p></noscript>
 <div class="player-grid">
@@ -71,7 +71,80 @@
 <p class="muted">Restoring always resets optional ally sharing. Leaving clears the live session, not a saved pass. Use Forget saved pass to remove the browser copy. Downloaded files remain yours. All status updates are available as text and do not depend on color, sound or vibration.</p>
 </section>
 </div>
+<section class="panel" id="birthday-bash" aria-labelledby="tryp-title">
+<p class="eyebrow">OPTIONAL SCENARIO · REAL EVENT REFERENCE / SIMULATED PLAY</p>
+<h2 id="tryp-title">A night worth remembering</h2>
+<p>Try the same PIXIE companion through a different door: an independent comparison of TrypConnect's December Birthday Bash at Gatsby’s Cocktail Lounge. This is a discussion prototype for the organizer, not their app, RSVP, payment service, rewards program or ticket. No partnership, venue approval, access or purchase is implied.</p>
+<p class="player-note"><strong>The guest’s story:</strong> arrive with a budget, make one meaningful introduction if you want to, decide who may help you capture the memory, and head home with a private keepsake that shows what you would have spent and what you could avoid. You can finish alone, without a purchase, a photo, a drink or a watch.</p>
+<div class="player-grid">
+<section class="panel" aria-labelledby="tryp-before-title">
+<h3 id="tryp-before-title">01 · Before you arrive</h3>
+<p><strong>Organizer advertisement:</strong> Thursday, December 31, 2026 · 5–9 p.m. Pacific · Gatsby’s at Resorts World Las Vegas. The organizer advertises an open bar from 6–8 p.m.; confirm which packages include it. Listed prices are not final totals.</p>
+<div class="demo-stops" role="group" aria-label="Compare advertised event packages">
+<button disabled type="button" data-tryp-package="general" aria-pressed="false">VIP General · $100</button>
+<button disabled type="button" data-tryp-package="access" aria-pressed="false">All Access · $200</button>
+<button disabled type="button" data-tryp-package="birthday" aria-pressed="false">December Birthday · $300</button>
+</div>
+<p id="tryp-package-status" class="status" role="status">Choose one sample package. No ticket has been selected or purchased.</p>
+<h3>One practical phone tip</h3>
+<p>Ask Siri, “Remind me on December 31 at 4:15 p.m. to check my event route.” Set this for Las Vegas local time; confirm the time and location in Reminders. Your paired Apple Watch may receive the alert according to your notification settings. A manual checklist works for any phone.</p>
+<button disabled type="button" class="secondary" id="tryp-watch">Preview the simulated watch reminder</button>
+<p id="tryp-watch-status" class="status" role="status">No reminder is scheduled by this demo.</p>
+<p><a href="https://support.apple.com/en-us/102484">Apple Reminders instructions</a> · <a href="https://support.apple.com/guide/watch/change-notification-settings-apd9b833c9f3/watchos">Apple Watch notification settings</a></p>
+</section>
+<section class="panel" aria-labelledby="tryp-social-title">
+<h3 id="tryp-social-title">02 · Make a connection</h3>
+<div class="phone-demo">
+<p class="demo-chip">SIMULATED CLUE · OPTIONAL</p>
+<svg role="img" aria-labelledby="tryp-avatar-title" viewBox="0 0 100 100" width="80" height="80" xmlns="http://www.w3.org/2000/svg"><title id="tryp-avatar-title">Fictional host avatar with a diamond-shaped gold lapel pin; not a real photograph</title><circle cx="50" cy="50" r="48" fill="#302b24" stroke="#ebcc94" stroke-width="2"/><circle cx="50" cy="32" r="17" fill="#ebcc94"/><path d="M20 83 Q21 53 50 53 Q79 53 80 83Z" fill="#b49a6d"/><path d="M58 61 L65 68 L58 75 L51 68Z" fill="#fbf1db"/></svg>
+<p><strong>The gold-pin host.</strong> Meet a fictional volunteer at the designated welcome point. Say hello and ask what brought them to the celebration. If they would like to join you, ask about a signature mocktail. Never approach an unwilling person or follow a stranger.</p>
+<div class="choices"><button disabled type="button" data-tryp-intro="accepted">Simulate mutual opt-in</button><button disabled type="button" class="secondary" data-tryp-intro="skipped">Skip or decline</button></div>
+<p id="tryp-intro-status" class="status" role="status">Connection: optional, not started.</p>
+</div>
+<p>For a live test, a host photo is available only with the host’s explicit opt-in and permission to show it to participants. No facial recognition, no location tracking, no private contact details. Staff can explain the clue verbally or with a printed card.</p>
+</section>
+<section class="panel" aria-labelledby="tryp-staff-title">
+<h3 id="tryp-staff-title">03 · Guest-directed staff handoff</h3>
+<p>These controls show what an event assistant could see, not a message to real staff. You decide what to request and may withdraw it.</p>
+<div class="player-contact">
+<h3>Photographer</h3><p>Ask for a keepsake only after both fictional participants agree to the photo. No camera or image collection in this prototype.</p>
+<div class="choices"><button disabled type="button" id="tryp-photo">Opt in and request a photo</button><button disabled type="button" class="secondary" id="tryp-photo-cancel">Withdraw photo request</button></div>
+<p id="tryp-photo-status" class="status" role="status">Staff view: no photo request.</p>
+</div>
+<div class="player-contact">
+<h3>Concierge</h3><p>Choose a useful handoff, for example a comfortable route or seating information. The resort already offers human concierge and RED; this is a preview of an optional handoff, not a competing booking system.</p>
+<div class="choices"><button disabled type="button" id="tryp-concierge">Request route/seating help</button><button disabled type="button" class="secondary" id="tryp-concierge-cancel">Withdraw help request</button></div>
+<p id="tryp-concierge-status" class="status" role="status">Staff view: no assistance request.</p>
+<p><a href="https://www.rwlasvegas.com/concierge/">Resorts World concierge</a> · <a href="https://www.rwlasvegas.com/red-digital-concierge/">RED and its privacy disclosure</a> · <a href="https://www.rwlasvegas.com/map/">Official property map</a></p>
+</div>
+</section>
+<section class="panel" aria-labelledby="tryp-savings-title">
+<h3 id="tryp-savings-title">04 · Leave with a memory, not another fee</h3>
+<p>Plan one return journey by RTC after the event, if it works for you. RTC advertises free buses between 6 p.m. December 31 and 9 a.m. January 1. Strip detours begin at 5 p.m.; confirm the actual accessible return route. The regular visitor single ride is $4. Eligible reduced fare is $2; a pass you already paid for has no marginal cost.</p>
+<div class="demo-stops" role="group" aria-label="Compare what you otherwise would have paid for this return ride">
+<button disabled type="button" data-tryp-fare="regular" aria-pressed="false">One regular single ride · normally $4</button>
+<button disabled type="button" data-tryp-fare="reduced" aria-pressed="false">One eligible reduced-fare ride · normally $2</button>
+<button disabled type="button" data-tryp-fare="covered" aria-pressed="false">Ride already covered · $0</button>
+<button disabled type="button" data-tryp-fare="unknown" aria-pressed="false">I’m using another route · not priced</button>
+</div>
+<p><a href="https://www.rtcsnv.com/new-year-free-ride-say-hello-to-2027-in-rtc-style/">RTC free ride announcement</a> · <a href="https://www.rtcsnv.com/transit/passes/">Current RTC fares</a> · <a href="https://www.rtcsnv.com/ways-to-travel/new-years-eve-transit-detours/">Detours and service</a></p>
+<p><strong>Separate costs:</strong> Resorts World’s standard Thursday self-parking is $21, but peak-event pricing may apply. Its standard resort fee is $55 plus tax per room per night; an advertised waiver is limited to qualified bookings and select dates. None is counted as a saving without a confirmed comparable quote. <a href="https://www.rwlasvegas.com/faq/">Official fee policy</a>.</p>
+<div class="phone-demo" aria-labelledby="tryp-memory-title">
+<p class="demo-chip">PIXIE · PRIVATE SAMPLE</p><h3 id="tryp-memory-title">Your Memory Pass</h3>
+<dl class="demo-readouts"><div><dt>Advertised package per guest</dt><dd id="tryp-receipt-package">Not chosen</dd></div><div><dt>Example return fare</dt><dd id="tryp-receipt-fare">Not chosen</dd></div><div><dt>Projected fee avoided</dt><dd id="tryp-receipt-savings">Not calculated</dd></div><div><dt>Known sample subtotal</dt><dd id="tryp-receipt-total">Not calculated</dd></div></dl>
+<p id="tryp-receipt-memory" role="status" aria-live="polite" aria-atomic="true">No purchase, photo, or request recorded.</p>
+<p><strong>Not an event pass.</strong> This is your sample memory and expense comparison. Actual spending is unrecorded. Taxes, package inclusions, fees, arrival fare, food, hotel and other transport are not included. No claimed savings before a real receipt or comparable fare is confirmed.</p>
+<div class="choices"><button disabled type="button" id="tryp-save">Save sample on this device</button><button disabled type="button" class="secondary" id="tryp-restore">Resume saved sample</button><button disabled type="button" class="secondary" id="tryp-reset">Forget sample and reset</button></div>
+<p class="status" id="tryp-save-status" role="status">No personal information is collected.</p>
+</div>
+</section>
+</div>
+<details><summary>Comparison notes for the decision-maker</summary><h3>Existing guest journey vs PIXIE option</h3><p>TrypConnect keeps its member login, invitations, tickets, RSVP, partner payments and rewards. Resorts World keeps its real concierge. PIXIE adds a short story, timely practical guidance, optional social introductions, consent-confirmed staff handoffs, and a private expense/keepsake view. There is no need to issue a new credential or ask the user to join another network.</p><p><strong>Measure during a separately authorized trial:</strong> discovery time, clarity of estimated vs actual cost, duplicate fees avoided using equivalent receipt evidence, optional introductions completed, consent/withdrawal respected, staff-request resolution time, accessibility, satisfaction, and return intent. Do not measure success by time staring at the screen. This prototype generates no real metrics or staff tasks.</p><p>Organizer information: <a href="https://trypconnect.com/birthday-bash">TrypConnect Birthday Bash page</a>, published marketing copy reviewed December 25, 2026. Gatsby separately advertises a <a href="https://www.gatsbysvegas.com/event/nye-2027-celebration/">9 p.m.–3 a.m. NYE event</a>; do not assume the earlier event includes that admission. <a href="https://www.gatsbysvegas.com/faq/">Gatsby’s age restriction is 21+</a>. Venue confirmation of the earlier organizer booking, package inclusions, ticket availability, refund terms, photographer and concierge permissions are outstanding.</p></details>
+<p><a class="secondary" href="#route">Return to the original GerryLand route</a> <a class="secondary" href="https://trypconnect.com/birthday-bash" rel="noopener noreferrer">Organizer’s own event page (external)</a></p>
+<noscript><p>The comparison above is readable without JavaScript. Interactive selections, receipt calculation and optional sample saving require JavaScript; no real event action is performed.</p></noscript>
+</section>
 <p class="muted">Original Loptr Lab fiction and interaction design. No artist, venue, network or sponsor endorsement; no real-world game has been activated. <a href="assets/gerryland/dev-handoff.txt">Read the developer handoff</a>.</p>
 </main><footer><p><a href="GERRYLAND-PITCH.html">GerryLand pitch</a> · <a href="ENDLESS-SUMMER.html">Roadbook</a> · <a href="mailto:questions@loptrlab.com">Contact Loptr Lab</a></p><p>We Build In Public · Original creative direction Dominique Devereaux · AI-assisted prototype.</p></footer>
 <script src="gerryland-city-demo.js?v=4"></script>
+<script src="gerryland-event-comparison.js?v=1"></script>
 </body></html>
