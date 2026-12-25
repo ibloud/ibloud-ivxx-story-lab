@@ -60,6 +60,7 @@
     set('receipt-package', r.pkg === null ? 'Not chosen' : money(r.pkg));
     set('receipt-fare', r.fare === null ? (state.fare === 'unknown' ? 'Unpriced route' : 'Not chosen') : money(r.fare) + ' (free ride window)');
     set('receipt-savings', money(r.saving));
+    if(el('return-result')) set('return-result',state.fare==='unknown'?'No savings estimated for this route. Check your transport price before leaving.':r.saving===null?'Choose your usual ride to see what you could save.':r.saving===0?'Your ride was already covered. No extra saving counted.':'You could keep '+money(r.saving)+' with a free RTC ride during the offer window.');
     set('receipt-total', money(r.total));
     set('receipt-memory', (state.intro === 'accepted' ? 'Sample introduction recorded. ' : 'No introduction required. ') + (state.photo ? 'Sample photo request pending. ' : 'No photo requested. ') + (state.concierge ? 'Sample help request pending. ' : '') + 'No actual purchase or staff message.');
   }
@@ -68,6 +69,12 @@
     set('save-status', 'Sample changes are local and not saved automatically.');
     render();
   }
+  root.querySelectorAll('[data-tryp-role]').forEach(input => input.addEventListener('change', () => {
+    if (!input.checked) return;
+    const owner=input.dataset.trypRole==='operator';
+    set('role-guidance',owner?'Your mission: attend like a first-time guest. Notice one thing you would improve.':'Your mission: make one useful professional connection and keep track of costs.');
+    set('review-guidance',owner?'Would you recommend your own event? What would you improve before promoting it?':'Was this worth your time and money? Could you see yourself returning for work?');
+  }));
   root.querySelectorAll('[data-tryp-package]').forEach(b => b.addEventListener('click', () => apply('package', b.dataset.trypPackage)));
   root.querySelectorAll('[data-tryp-fare]').forEach(b => b.addEventListener('click', () => apply('fare', b.dataset.trypFare)));
   root.querySelectorAll('[data-tryp-intro]').forEach(b => b.addEventListener('click', () => apply('intro', b.dataset.trypIntro)));
