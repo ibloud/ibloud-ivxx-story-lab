@@ -22,3 +22,7 @@ assert.deepEqual(restore({...s,watch:true}),{...empty(),pkg:'access',fare:'regul
 assert.deepEqual(restore({pkg:'constructor',fare:'__proto__'}),empty());
 assert.equal(key,'gerryland-event-comparison-v1');
 console.log('Event comparison: source-backed sample receipts, consent, storage isolation, invalid input checks passed.');
+const {modeFor} = require('../gerryland-experience-selector.js');
+for(const hash of ['#birthday-bash','#tryp-before-title','#tryp-memory-title']) assert.equal(modeFor(hash),'event');
+for(const hash of ['','#route','#options','#original-game','#experience-title']) assert.equal(modeFor(hash),'original');
+console.log('Experience selection and deep link routing passed.');
