@@ -19,6 +19,8 @@
 
 | Leaving GerryLand — Endless, Mended (intergenerational audition) | Original instrumental prompt; generated output | One 2:53 development take | No human performance added | Suno v6 via Pollo, 2026-12-22; eight credits; plan and commercial use unverified | DEVELOPMENT ONLY | Owner authorized one noncommercial educational listening example via provider link; verify motif, source/rights and output terms before commercial synchronization or distribution |
 
+| The Signal Between Us — title track, version 2 | Original AI-assisted lyrics and music direction | Suno v6-mini generated demo, 2:47 | Synthetic vocal; no real artist participation claimed | 26 December 2026; account-tier and authorized off-platform download evidence not verified | DEVELOPMENT ONLY / provider playlist link | Keep synchronized MP4 private until intended public use is authorized; no commercial license claimed |
+
 ## Private evidence fields
 
 Do not publish contracts or personal contact information. Maintain a private record containing agreement date, parties, rights granted, territory, term, media, exclusivity, compensation, recoupment, approval, credit, termination and document location.

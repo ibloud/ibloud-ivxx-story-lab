@@ -6,7 +6,7 @@
   <title>IBLoud IVXX Story Lab | Stories, production and playable experiences</title>
   
   
-  <link rel="stylesheet" href="story-lab.css?v=16">
+  <link rel="stylesheet" href="story-lab.css?v=17">
 
 <link rel="canonical" href="https://mreazy.loptrlab.com/">
 <meta name="description" content="Explore original stories, films, music and playable experiences from Dominique Devereaux’s independent creative-production lab. Review how a project moves from idea to production and audience.">
@@ -34,19 +34,33 @@
   <nav class="lab-primary-nav" aria-label="Primary"><a href="#story">Story</a><a href="#make-your-project">For filmmakers</a><a href="#sound">Music</a><a href="#decks">Decks</a><a href="#source-trace">Research</a></nav>
 </header>
   <main class="lab-main" id="main">
-    <section class="lab-hero" aria-labelledby="hero-title">
-      <div>
-        <p class="eyebrow">IBLOUD IVXX · STORY LAB · WE BUILD IN PUBLIC</p>
-        <h1 id="hero-title">Turn a story into <span class="hero-emphasis">an experience.</span></h1>
-        <p class="lede">Independent stories, music and playable worlds. Follow an idea from the first spark to the screen, stage or city.</p>
-        <div class="lab-actions" aria-label="Choose why you are here">
-          <a class="cta lab-primary" href="#explore-lab">Watch &amp; play</a>
+    <section class="lab-hero film-hero" id="film-trailer" aria-labelledby="hero-title">
+      <div class="film-title-block">
+        <p class="eyebrow">IBLOUD IVXX STORY LAB · ORIGINAL FICTION</p>
+        <p class="film-tagline">What makes us human?</p>
+        <h1 id="hero-title" class="film-title"><span>The Signal</span><span class="hero-emphasis">Between Us</span></h1>
+        <p class="lede">A rapper. A busker. A hacker who helped build the machine. A person is more than a persona.</p>
+        <p>Independent stories, music and playable worlds. Follow an idea from the first spark to the screen, stage or city.</p>
+        <div class="lab-actions" aria-label="Watch and explore Story Lab">
+          <a class="cta lab-primary" href="https://suno.com/hook/25f54d28-4100-4a75-8896-38eae6406f08">Watch trailer with sound</a>
+          <a class="lab-secondary" href="#explore-lab">Watch &amp; play</a>
           <a class="lab-secondary" href="#make-your-project">Develop your project</a>
           <a class="lab-secondary" href="#market">Explore a business pilot</a>
         </div>
-        <p class="editorial-credit">Original creative direction: Dominique Devereaux / IBLoud IVXX. <a href="AI-DISCLOSURE.html">See how AI was used</a>.</p>
+        <p class="editorial-credit">A story by Dominique Devereaux / IBLoud IVXX. Human-created footage and photography; original AI-assisted score and edit. <a href="AI-DISCLOSURE.html">How AI was used</a>.</p>
       </div>
-      <figure class="lab-art"><img src="assets/after-the-light-edit-room.webp" width="1200" height="800" alt="An empty wood-paneled edit room with a warm desk lamp, two chairs and an unplugged microphone."><figcaption>After the Light. Original AI-assisted concept art from the Story Lab.</figcaption></figure>
+      <figure class="lab-art film-trailer">
+        <video class="film-trailer-player" controls playsinline preload="metadata" poster="assets/teaser/the-signal-between-us-film-poster.webp" width="720" height="1280" aria-label="What Makes Us Human? Thirty-second visual trailer, no audio in this copy" aria-describedby="film-trailer-caption">
+          <source src="assets/teaser/what-makes-us-human.mp4" type="video/mp4">
+          <a href="assets/teaser/what-makes-us-human.mp4">Open the visual trailer</a>
+        </video>
+        <figcaption id="film-trailer-caption"><strong>What Makes Us Human?</strong> · 30 seconds. This on-page cut is silent; <a href="https://suno.com/hook/25f54d28-4100-4a75-8896-38eae6406f08">watch the synchronized trailer with its original Suno score</a>. Thumbnail: AI-assisted movie-poster adaptation of the original After the Light artwork, with story and production credits repeated in accessible text below.</figcaption>
+        <details class="teaser-transcript">
+          <summary>Visual description and credits</summary>
+          <p>A performer under a spotlight: “A spotlight can sell a persona.” A guitarist busks in an underpass: “A street corner can carry a song.” A hand adjusts a mixing desk: “Who shapes the signal?” A woman works at a computer: “She helped build the machine.” The performer and busker appear together: “A person is more than a persona.” The title asks “What makes us human?”</p>
+          <p>Footage: <a href="https://www.pexels.com/video/spotlight-on-a-man-rapping-7972016/">cottonbro studio</a>, <a href="https://www.pexels.com/video/man-playing-guitar-in-underpass-8103270/">MART PRODUCTION</a>, <a href="https://www.pexels.com/video/a-woman-working-and-using-a-computer-7967290/">Darlene Alderson</a> (<a href="https://www.pexels.com/license/">Pexels license</a>); photo: <a href="https://unsplash.com/photos/hand-operating-a-professional-audio-mixing-console-Za3Bn2_VNuQ">Elijah Crouch</a> (<a href="https://unsplash.com/license/">Unsplash license</a>). Original score: <a href="https://suno.com/song/5911da2b-50f9-401c-90b3-97831a1cf01f">Signal Without Sender — EP Overture</a>, created with Suno. Edit: OpenAI assistance. Fictional roles; no endorsement or private-life claims.</p>
+        </details>
+      </figure>
     </section>
     <!-- Date-limited editorial feature. The case study remains at its original URL. -->
     <div id="featured-nye" data-feature-until="2027-01-01T05:00:00Z" hidden>
@@ -83,18 +97,17 @@
       </div>
     </section>
     <section class="teaser-section" id="teaser" aria-labelledby="teaser-title">
-      <p class="eyebrow">Original fiction / 24-second teaser</p>
-      <h2 id="teaser-title">The Signal Between Us</h2>
-      <p class="lede"><strong>She wants her name back. His story is not hers to take.</strong> A systems-builder finds her prototype in somebody else’s pitch. She sets out to recover her credit without making the Artist’s private life the price.</p>
+      <p class="eyebrow">Public story / fictionalized development concept</p>
+      <h2 id="teaser-title">Explore the story and soundtrack</h2>
+      <p class="lede"><strong>She wants her name back. His story is not hers to take.</strong> A trusted partner takes the Hacker’s prototype and pitches it as his own. She sets out to recover her credit without making the Artist’s private life the price.</p>
       <div class="teaser-grid">
+        <div>
+          <h3>Watch the 24-second teaser</h3>
         <video class="teaser-player" controls playsinline preload="none" poster="assets/teaser/teaser-poster.webp" width="720" height="1280" aria-label="The Signal Between Us, 24-second teaser">
           <source src="assets/teaser/The-Signal-Between-Us-teaser.mp4" type="video/mp4">
           <track kind="captions" srclang="en" label="English" src="assets/teaser/Story-Lab-teaser-captions.vtt">
           <a href="assets/teaser/The-Signal-Between-Us-teaser.mp4">Open the teaser video</a>
         </video>
-        <div>
-          <p>A label hires a ghostwriter to keep the records coming, even without the artist. What it doesn’t buy is the right to tell either of them how the story ends.</p>
-          <p><a class="cta" href="STORY-TREATMENT.html">Read the story treatment</a></p>
           <details class="teaser-transcript">
             <summary>Read the teaser transcript and visual description</summary>
             <p>A warm lamp lights an empty edit room as an excerpt from “50 Ways to Leave Another” plays. The titles read: “She wants her name back. The label hired a ghostwriter. It wanted a backup, not a person.”</p>
@@ -107,14 +120,20 @@
           </details>
           <p class="status-note">Music: <a href="https://audio.com/ibloud-ivxx/audio/50-ways-to-leave-another-mix-2-11-7-24">“50 Ways to Leave Another,” original demo by I. B. Loud IVXX</a>. Original AI-assisted edit-room concept art. No narration. No named artist appears in the video.</p>
         </div>
-      </div>
-    </section>
-    <section id="story-premise" class="oracle-section">
-      <div class="oracle-content">
-        <div class="eyebrow">Public story / fictionalized development concept</div>
-        <h2>The Signal Between Us</h2>
-        <p>A partner takes the Hacker’s prototype and presents it as his own. She can show what was taken. What she cannot do is treat the Artist’s public life as something she owns.</p>
+        <div id="story-premise" class="oracle-content">
+          <h3>The story</h3>
+          <p>A label hires a ghostwriter to keep the records coming, even without the Artist. What it doesn’t buy is the right to tell either of them how the story ends.</p>
         <p>In the companion <em>After the Light</em>, she corrects the slate and turns off the microphone. He can watch the uncut scene or walk away. She doesn’t need his approval to correct her own credit.</p>
+          <p><a class="cta" href="STORY-TREATMENT.html">Read the story treatment</a></p>
+          <h3 id="title-track">Listen to the title track</h3>
+          <p><em>The Signal Between Us</em> · Version 2 (2:47). An original Suno-assisted development recording.</p>
+          <iframe src="https://suno.com/embed/1c9a0eb9-b142-4a37-b872-1bef6329ec96" width="100%" height="240" title="The Signal Between Us, version 2 — Suno audio player" loading="lazy" allow="encrypted-media; fullscreen" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>
+          <p><a class="lab-secondary" href="https://suno.com/song/1c9a0eb9-b142-4a37-b872-1bef6329ec96">Listen directly on Suno</a> · <a class="lab-secondary" href="https://suno.com/playlist/79789c17-43bc-4931-846c-25a9490b29f7">Leaving GerryLand playlist</a></p>
+          <p class="status-note">This is a free, Suno-hosted listening demonstration, not the separate synchronized 30-second edit. No autoplay, public MP4 upload or commercial-use claim. The existing human-demo teaser remains available.</p>
+        </div>
+      </div>
+      <div class="oracle-content">
+        <h3>Behind the story</h3>
         <p class="story-question"><strong>The fictional Hacker asks:</strong> Who gets the credit, who gets paid, and who gets to keep building when a game made with your work becomes somebody else’s pitch?</p>
         <p class="editorial-credit">Story and project direction: Dominique Devereaux (IBLoud IVXX). <a href="AI-DISCLOSURE.html">Read the AI assistance and human authorship record</a>.</p>
         <p class="context-question">Can two creators recover agency from a system that profits when audiences confuse public signals with private truth?</p>
