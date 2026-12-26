@@ -61,6 +61,8 @@ In *The Folded Note*, she leaves him a way to find himself without asking him to
 
 **Resolution:** She corrects her credit, lets him decide what to do with the note, and chooses a life of her own. We see her walk through the door and cut there. The lost original pitch remains unresolved in the research record.
 
+**Wrong Number / Crossing (26 December 2026):** After the unanswered caller repeats an unverified greeting, the fictional Hacker declines to identify the voice, says “Wrong number” and hangs up. Intercut the Artist mending the mirror with her breaking her own pocket watch as she crosses the open threshold. His repair and her choice are separate. The Folded Note and free exit remain intact. The separate title-track teaser shows the hang-up, not the crossing.
+
 **Let the Signal Fade:** Leaving GerryLand takes a different route to the same freedom as [The Exit Is Still Open](https://playitforward.loptrlab.com/adventure/the-exit-is-still-free/?scene=wolf-sigil#play-story), the existing optional Wolf’s Tavern flashback inside The Exit Is Still Free. She remembers what was beautiful without taking its lingering signal as an invitation. She lets it fade on its own and keeps moving. No additional ending, side quest, or contact with a real artist is required.
 
 ## Musical inheritance — 22 December 2026

@@ -19,6 +19,8 @@
 
 | Leaving GerryLand — Endless, Mended (intergenerational audition) | Original instrumental prompt; generated output | One 2:53 development take | No human performance added | Suno v6 via Pollo, 2026-12-22; eight credits; plan and commercial use unverified | DEVELOPMENT ONLY | Owner authorized one noncommercial educational listening example via provider link; verify motif, source/rights and output terms before commercial synchronization or distribution |
 
+| The Signal Between Us — title track, version 2 | Original AI-assisted lyrics and music direction | Suno v6-mini generated demo, 2:47 | Synthetic vocal; no real artist participation claimed | 26 December 2026; account-tier and authorized off-platform download evidence not verified | DEVELOPMENT ONLY / provider playlist link | Keep synchronized MP4 private until intended public use is authorized; no commercial license claimed |
+
 ## Private evidence fields
 
 Do not publish contracts or personal contact information. Maintain a private record containing agreement date, parties, rights granted, territory, term, media, exclusivity, compensation, recoupment, approval, credit, termination and document location.
@@ -34,3 +36,13 @@ Two third-party photographs on The Long Game have independently documented copyr
 Use them in the independent factual editorial only, with visible photographer and licence attribution. No implication of artist approval, merchandise, endorsement, commercial likeness rights or film clearance. Any adaptation, removal of credit or repurposing requires separate review. Original illustrations are captioned separately.
 
 - The two-page original pitch PDF uses existing original AI-assisted Story Lab room art. No artist photos or music are reproduced in the pitch. The public PDF is a narrative reward only; download does not establish receipt, agreement, endorsement or any license.
+
+## GerryLand city case editorial photographs — 25 December 2026
+
+The following Wikimedia Commons photographs are used exclusively as independent location-history references in the case-file page. The 960px Wikimedia previews are retained without further alteration; each photo remains under its own listed license:
+
+- `assets/gerryland/case-neon-boneyard.jpg`: Gilda, [Neon Museum (12626450914)](https://commons.wikimedia.org/wiki/File:Neon_Museum_(12626450914).jpg), [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/).
+- `assets/gerryland/case-apollo-harlem.jpg`: Phileven, [Apollo Theater Harlem, NYC](https://commons.wikimedia.org/wiki/File:Apollo_Theater_Harlem,_NYC.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+- `assets/gerryland/case-lyric-theater.jpg`: Phillip Pessar, [Lyric Theater Overtown 1913](https://commons.wikimedia.org/wiki/File:Lyric_Theater_Overtown_1913_(8338277959).jpg), [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/).
+
+Credit and license links remain visible alongside each image. The fictional cases are not based on actual incidents at these locations. No venue association or music/video synchronization, distribution or clearance is implied.

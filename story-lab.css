@@ -652,3 +652,28 @@ body:not(.gerry-pitch) .deck-heading .deck-reference h2 { font-size:clamp(1.45re
   .lab-main .deck-heading { grid-template-columns:minmax(0,1fr); }
   .deck-heading .deck-reference { justify-self:start; }
 }
+
+/* Phuck's comparison: the archive still has a bounded right-hand column; leave the other brand grids intact. */
+@media (min-width:52.01rem) {
+  .gerry-pitch #comparison .brand-reference {grid-template-columns:minmax(0,1fr) minmax(0,22rem);gap:clamp(1.25rem,3vw,2.5rem);align-items:start;}
+  .gerry-pitch #comparison .brand-reference .gerry-archive-photo {inline-size:100%;max-inline-size:none;justify-self:end;}
+  .gerry-pitch #comparison .brand-reference .gerry-archive-photo > a {display:block;}
+  .gerry-pitch #comparison .brand-reference .gerry-archive-photo > p {max-inline-size:none;}
+  .gerry-pitch #comparison .brand-reference .gerry-archive-photo .button {inline-size:100%;max-inline-size:100%;box-sizing:border-box;justify-content:center;}
+}
+
+/* Story Lab film-poster hero. Existing palette and type; no moving background. */
+.story-lab-home .film-hero {grid-template-columns:minmax(0,1.25fr) minmax(0,.9fr);align-items:center;gap:clamp(1.5rem,4vw,4rem);}
+.story-lab-home .film-title-block {min-inline-size:0;}
+.story-lab-home .film-tagline {color:var(--uv);font-size:1.25rem;font-weight:650;margin:.75rem 0 1.25rem;}
+.story-lab-home .film-hero .film-title {font-family:var(--md-ref-typeface-brand);font-size:clamp(2.4rem,5.5vw,5.5rem);font-weight:700;line-height:.98;letter-spacing:.025em;text-transform:uppercase;max-inline-size:none;margin:0 0 1.2rem;text-wrap:balance;overflow-wrap:normal;}
+.story-lab-home .film-title > span {display:block;}
+.story-lab-home .film-hero .hero-emphasis {color:var(--accent);font-weight:750;}
+.story-lab-home .film-hero .lede {font-size:1.25rem;line-height:1.7;max-inline-size:38ch;}
+.story-lab-home .film-hero .lab-actions {align-items:flex-start;}
+.story-lab-home .film-trailer {inline-size:min(100%,24rem);justify-self:center;}
+.story-lab-home .film-trailer-player {display:block;inline-size:100%;block-size:auto;aspect-ratio:9/16;object-fit:contain;border:1px solid var(--line);border-radius:var(--md-sys-shape-corner-large);background:var(--bg);box-shadow:0 1.25rem 4rem #0006;}
+.story-lab-home .film-trailer figcaption {font-size:1.125rem;line-height:1.55;margin-block-start:.75rem;overflow-wrap:anywhere;}
+.story-lab-home .film-trailer summary {min-block-size:3rem;padding-block:.5rem;cursor:pointer;color:var(--accent);text-decoration:underline;}
+@media(max-width:52rem){.story-lab-home .film-hero {grid-template-columns:minmax(0,1fr);}.story-lab-home .film-trailer{justify-self:start;}}
+@media(max-width:30rem){.story-lab-home .film-hero .film-title{font-size:clamp(2rem,8vw,3rem);line-height:1.07;letter-spacing:.012em;overflow-wrap:anywhere;}}
