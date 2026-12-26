@@ -1,6 +1,6 @@
 # The Signal Between Us — title track and closing image
 
-**Development handoff, 26 December 2026.** The owner selected the second original Suno version (2:47) and approved the existing 30-second synchronized teaser. Retain the original master privately. The prior 24-second human-demo teaser remains a distinct edit. The public-facing listening reference is the [Leaving GerryLand playlist](https://suno.com/playlist/79789c17-43bc-4931-846c-25a9490b29f7). No third-party artist performance or approval is claimed.
+**Development handoff, 26 December 2026.** The owner selected the second original Suno version (2:47) and approved the existing 30-second synchronized teaser. Retain the original master privately. The prior 24-second human-demo teaser remains a distinct edit. The owner elected the provider-hosted [Suno player for version 2](https://suno.com/embed/1c9a0eb9-b142-4a37-b872-1bef6329ec96) with a direct [song link](https://suno.com/song/1c9a0eb9-b142-4a37-b872-1bef6329ec96) and the [Leaving GerryLand playlist](https://suno.com/playlist/79789c17-43bc-4931-846c-25a9490b29f7). No third-party artist performance or approval is claimed.
 
 ## Closing beat — fictionalized, owner-directed
 
@@ -11,7 +11,7 @@ The unauthenticated caller repeats a greeting; she says “Wrong number” and h
 - [16 June 2024 — GerryLand exit and portal](https://bsky.app/profile/ibloud.xyz/post/3kv2b7k3vlk2b) (documented creator post).
 - [11 July 2025 — watchmaker and rhythm](https://bsky.app/profile/ibloud.xyz/post/3ltpwjmfu5k2i) (documented creator post).
 - [12 December 2026 — he mends the mirror](https://bsky.app/profile/ibloud.xyz/post/3n4isuszwlc22) (documented creator post, The Magicians finale reference).
-- The combined crossing is attributed to the owner's 26 December direction; a separate explicit watch-breaking post was not recovered. No third-party film clip or recording is reproduced or cleared by these research links.
+- The combined crossing is attributed to the owner's 26 December direction; the owner confirmed there is no separate watch-breaking post. No third-party film clip or recording is reproduced or cleared by these research links. The distinct literary and television allusions are [the Season 4 finale of The Magicians](https://www.syfy.com/the-magicians/season-4/blogs/episode-recap-no-better-to-be-safe-than-sorry) (Quentin repairs the mirror) and [the ending of Lev Grossman’s original novel](https://www.supersummary.com/the-magicians/book-4-chapters-23-25/) (Jane destroys the timepiece). In this story his act is repair; hers ends the cycle. He may mend the past without owning her future. Her watch symbolizes her personal journey; do not infer literal time control or death.
 
 ## Approved teaser — edit and credit record
 

@@ -25,7 +25,7 @@ Use the [six original Suno cue prompts](SUNO-CUE-PROMPTS.md) as an arrangement s
 
 For the **Leaving GerryLand** review, start with the [two-cue listening test](SUNO-CUE-PROMPTS.md#leaving-gerryland--two-cue-listening-test): Signal Without Sender first, Endless, Mended second. This is a comparison within the six-cue suite, not an additional track or a release.
 
-**Title-track development — 26 December 2026:** *The Signal Between Us* is the new original AI-assisted title-track demo, selected version 2 (2:47), on the [Leaving GerryLand playlist](https://suno.com/playlist/79789c17-43bc-4931-846c-25a9490b29f7). It is separate from the six-cue suite and the existing human-demo teaser. A 30-second private synchronized development edit uses the closing portion of the selected version; commercial/public synchronization and distribution have not been cleared. See the [development handoff](docs/SIGNAL-TITLE-TRACK-HANDOFF.md).
+**Title-track development — 26 December 2026:** *The Signal Between Us* is the new original AI-assisted title-track demo, selected version 2 (2:47), on the [Leaving GerryLand playlist](https://suno.com/playlist/79789c17-43bc-4931-846c-25a9490b29f7). [Listen to the selected take on Suno](https://suno.com/song/1c9a0eb9-b142-4a37-b872-1bef6329ec96). It is separate from the six-cue suite and the existing human-demo teaser. A 30-second private synchronized development edit uses the closing portion of the selected version; commercial/public synchronization and distribution have not been cleared. See the [development handoff](docs/SIGNAL-TITLE-TRACK-HANDOFF.md).
 
 Create a six-cue original suite:
 
