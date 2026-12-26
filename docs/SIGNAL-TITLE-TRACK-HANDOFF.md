@@ -1,0 +1,31 @@
+# The Signal Between Us — title track and closing image
+
+**Development handoff, 26 December 2026.** The owner selected the second original Suno version (2:47) and approved the existing 30-second synchronized teaser. Retain the original master privately. The prior 24-second human-demo teaser remains a distinct edit. The public-facing listening reference is the [Leaving GerryLand playlist](https://suno.com/playlist/79789c17-43bc-4931-846c-25a9490b29f7). No third-party artist performance or approval is claimed.
+
+## Closing beat — fictionalized, owner-directed
+
+The unauthenticated caller repeats a greeting; she says “Wrong number” and hangs up. Keep the Folded Note, credit correction and free exit. In the script, intercut the Artist mending a mirror against IBLoud breaking her own pocket watch as she crosses the open threshold. The current title-track teaser depicts the hang-up and leaving; the mirror/watch sequence is a separate future production beat, not included in the approved video. Do not silently recut it.
+
+### Source trail
+
+- [16 June 2024 — GerryLand exit and portal](https://bsky.app/profile/ibloud.xyz/post/3kv2b7k3vlk2b) (documented creator post).
+- [11 July 2025 — watchmaker and rhythm](https://bsky.app/profile/ibloud.xyz/post/3ltpwjmfu5k2i) (documented creator post).
+- [12 December 2026 — he mends the mirror](https://bsky.app/profile/ibloud.xyz/post/3n4isuszwlc22) (documented creator post, The Magicians finale reference).
+- The combined crossing is attributed to the owner's 26 December direction; a separate explicit watch-breaking post was not recovered. No third-party film clip or recording is reproduced or cleared by these research links.
+
+## Approved teaser — edit and credit record
+
+| Time | Picture | Source |
+|---|---|---|
+| 0–5s | Neon motel | [Jakob Owens, Unsplash](https://unsplash.com/photos/a-motel-that-is-lit-up-at-night-Tv3cM8PAdVM) |
+| 5–10s | Rotary dialing | [Ron Lach, Pexels](https://www.pexels.com/video/close-up-video-of-a-person-dialing-telephone-10397452/) |
+| 10–15s | Television static | [Zongnan Bao, Unsplash](https://unsplash.com/photos/stack-of-old-televisions-displaying-static-kLTqQ5b8pRc) |
+| 15–22s | Woman hangs up | [KoolShooters, Pexels](https://www.pexels.com/video/young-woman-picking-up-and-hanging-up-retro-phone-7346563/) |
+| 22–27s | Traveler at sunrise | [Burak Bahadır Büyükkılınç, Pexels](https://www.pexels.com/video/silhouette-of-a-traveler-at-sunrise-37470444/) |
+| 27–30s | “Wrong number” and title | Original Story Lab typography |
+
+Original edit: 720×1280, 25fps, H.264/AAC stereo, 30 seconds. No autoplay, flashing or named-artist depiction. Sources licensed under the [Unsplash license](https://unsplash.com/license) or [Pexels license](https://www.pexels.com/license/); do not redistribute the stock files alone or imply model endorsement. The music was generated specifically for this scene from original directions. The private render's SHA-256 is `ddd7a4d7ccf606ceacac82534e945387d4dff27d4c2547fbbb8a737b8dd09ed2`.
+
+## Release boundary
+
+The synchronized development file is held outside this public repository. Suno's [current download and terms FAQ](https://help.suno.com/en/articles/13614785) distinguishes provider streaming/sharing from authorized off-platform downloads and commercial uses; the current [free-plan guidance](https://help.suno.com/en/articles/9601601) limits use to personal noncommercial projects. Account tier and authorized download evidence for this cue are unverified. The user-provided copy permits review, not proof of public distribution or commercial-use clearance. Confirm intended use and applicable Suno authorization, record evidence privately, and review the video/captions before adding the actual MP4 to the public Story Lab. Do not substitute a silent video as the approved synchronized teaser. Existing approved teaser remains unchanged.
