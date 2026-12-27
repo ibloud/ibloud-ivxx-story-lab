@@ -21,6 +21,8 @@
 
 | The Signal Between Us — title track, version 2 | Original AI-assisted lyrics and music direction | Suno v6-mini generated demo, 2:47 | Synthetic vocal; no real artist participation claimed | 26 December 2026; account-tier and authorized off-platform download evidence not verified | DEVELOPMENT ONLY / provider playlist link | Keep synchronized MP4 private until intended public use is authorized; no commercial license claimed |
 
+| What Makes Us Human? — human-demo hero cut | Original 50 Ways to Leave Another by Dominique Devereaux / IBLoud IVXX | Owner’s existing human-recorded rough demo; same source as the separately approved Story Lab teaser | Human original, no added synthetic vocal | No Suno audio is rehosted; original source linked and credited | OWNER-DIRECTED NONCOMMERCIAL DEMO | 27 December 2026: owner directed reuse of an existing download for the homepage; no new commercial license or broader grant asserted |
+
 ## Private evidence fields
 
 Do not publish contracts or personal contact information. Maintain a private record containing agreement date, parties, rights granted, territory, term, media, exclusivity, compensation, recoupment, approval, credit, termination and document location.
