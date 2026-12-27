@@ -51,6 +51,13 @@ These sources document public appearances, footage and resulting speculation. Th
 
 Public listings identify a 23-show tour running September 15 through October 28, 2026. Verify individual dates against the official ticket page before publishing time-sensitive copy.
 
+## Character music and music supervision (27 December 2026)
+
+- **ATTRIBUTED:** Dominique’s identification of [Rapid Fire Regret](https://suno.com/s/FypHWFpJzxr1IkyR) as Violet's theme is documented in the [Violet character bible](https://github.com/ibloud/violets-revenge/blob/main/docs/CHARACTER-BIBLE.md) and [creative-evolution case study](https://ibloud.github.io/ecosystem/creative-evolution.html).
+- **DOCUMENTED:** [PIXIE: Akasha](https://pixie.loptrlab.com/pixie-character.html#akasha) shows the selected trailer, manga and credited Three-Note motif. Its [existing manga panel](https://pixie.loptrlab.com/assets/akasha/page-6.webp) is linked in the public Story Lab feature, not modified. The creative direction and two [creator-provided Suno audition links](https://suno.com/s/H7RsYAFOcQLZRMM7) ([second take](https://suno.com/s/05LPWz1lwq04bpDr)) are preserved in [the cue brief](TRACKLIST.md#character-theme-supervision); exact mapping of the selected audio to either link requires confirmation.
+- **INTERPRETIVE:** the character-theme musical journey describes the dramatic purpose and arrangement intention, not a joint audition of the two recordings, a measured key/tempo analysis, or a clearance claim.
+- **DOCUMENTED guidance:** [U.S. Copyright Office, Musical Compositions and Sound Recordings](https://www.copyright.gov/register/pa-sr.html); [musicians’ income and sync rights](https://www.copyright.gov/music-modernization/educational-materials/musicians-income.pdf); [Suno free-plan guidance](https://help.suno.com/en/articles/9601601), [commercial rights FAQ](https://help.suno.com/en/articles/2425729), and [terms](https://suno.com/terms). Recheck exact-track terms before engagement or synchronization.
+
 ## Rights, waterfall and AI sources
 
 - Lex Nova Lawyer resource hub: <https://linktr.ee/lexnovalawyer>
