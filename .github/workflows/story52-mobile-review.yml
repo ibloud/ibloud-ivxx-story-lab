@@ -1,0 +1,83 @@
+name: "Story Lab #52 isolated mobile review"
+on:
+  push:
+    branches: [qa/story52-mobile-check]
+permissions:
+  contents: read
+jobs:
+  responsive-review:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: fd65f75fd41d4a9a8e6e9ff0af2e54eeb4810c8a
+          persist-credentials: false
+      - name: Install test-only Chromium
+        run: |
+          python -m pip install --disable-pip-version-check playwright==1.51.0
+          python -m playwright install --with-deps chromium
+      - name: Verify exact approved source and responsive rendering
+        run: |
+          test "$(git rev-parse HEAD)" = fd65f75fd41d4a9a8e6e9ff0af2e54eeb4810c8a
+          python scripts/check-site-continuity.py
+          mkdir -p /tmp/story52-screens
+          python - <<'PY'
+          from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
+          from threading import Thread
+          from playwright.sync_api import sync_playwright
+          server=ThreadingHTTPServer(('127.0.0.1', 0), SimpleHTTPRequestHandler)
+          Thread(target=server.serve_forever,daemon=True).start()
+          origin=f'http://127.0.0.1:{server.server_port}'
+          errors=[]
+          with sync_playwright() as p:
+              browser=p.chromium.launch()
+              for width in (320,390,768,1366):
+                  for scale in (100,200):
+                      page=browser.new_page(viewport={'width':width,'height':900})
+                      def route(r):
+                          req=r.request
+                          if req.resource_type=='media' or (not req.url.startswith(origin) and req.url!='https://pixie.loptrlab.com/assets/akasha/page-6.webp'):
+                              r.abort()
+                          else:
+                              r.continue_()
+                      page.route('**/*',route)
+                      page.goto(origin+'/#character-themes',wait_until='domcontentloaded')
+                      if scale==200:
+                          page.add_style_tag(content='html { font-size: 200% !important; }')
+                      sec=page.locator('#character-themes')
+                      sec.scroll_into_view_if_needed()
+                      sec.locator('img').scroll_into_view_if_needed()
+                      page.wait_for_function("document.querySelector('#character-themes img').complete && document.querySelector('#character-themes img').naturalWidth > 0",timeout=15000)
+                      stats=page.evaluate("""() => {
+                         const s=document.querySelector('#character-themes'), image=s.querySelector('img'), bounds=s.getBoundingClientRect();
+                         const links=[...s.querySelectorAll('a,summary')].filter(x=>x.getClientRects().length);
+                         const overflow=links.map(e=>({text:e.textContent.trim(),r:e.getBoundingClientRect()})).filter(o=>o.r.left < -1 || o.r.right > innerWidth+1).map(o=>o.text);
+                         return {width: innerWidth, doc:document.documentElement.scrollWidth, section:s.scrollWidth, sectionClient:s.clientWidth,
+                         imgWidth:image.getBoundingClientRect().width, imgNatural:image.naturalWidth,
+                         columns:getComputedStyle(s).gridTemplateColumns, bodyFont:getComputedStyle(s.querySelector('p:nth-of-type(2)')).fontSize,
+                         linksOverflow:overflow, stylesheetCount:document.querySelectorAll('link[rel=stylesheet]').length};
+                      }""")
+                      summary=sec.locator('summary'); summary.click()
+                      assert sec.locator('details').get_attribute('open') is not None
+                      assert sec.locator('details li').count()==5
+                      summary.click()
+                      assert sec.locator('details').get_attribute('open') is None
+                      sec.screenshot(path=f'/tmp/story52-screens/{width}-{scale}.png')
+                      print(f'CHECK {width}px {scale}%: {stats}',flush=True)
+                      if stats['doc']>width+2 or stats['section']>stats['sectionClient']+2 or stats['linksOverflow'] or stats['stylesheetCount']!=1:
+                          errors.append((width,scale,stats))
+                      if width<=390 and len(stats['columns'].split())!=1:
+                          errors.append((width,scale,'nonstacked feature'))
+                      page.close()
+              browser.close()
+          server.shutdown()
+          if errors: raise AssertionError(errors)
+          print('PASS 8 responsive browser configurations and expandable cue brief')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: story52-responsive-screens
+          path: /tmp/story52-screens
+          retention-days: 1
