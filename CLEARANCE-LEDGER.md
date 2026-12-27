@@ -23,6 +23,15 @@
 
 | What Makes Us Human? — human-demo hero cut | Original 50 Ways to Leave Another by Dominique Devereaux / IBLoud IVXX | Owner’s existing human-recorded rough demo; same source as the separately approved Story Lab teaser | Human original, no added synthetic vocal | No Suno audio is rehosted; original source linked and credited | OWNER-DIRECTED NONCOMMERCIAL DEMO | 27 December 2026: owner directed reuse of an existing download for the homepage; no new commercial license or broader grant asserted |
 
+## Character motifs — music supervisor review (27 December 2026)
+
+| Asset | Composition | Master | Performer | AI/platform | Status | Next action |
+|---|---|---|---|---|---|---|
+| Violet — Rapid Fire Regret | Human direction attributed to Dominique; authorship/splits not documented in this record | Suno reference; exact master and usage evidence required | Performance provenance to confirm | Earlier record identifies free-plan development; no commercial license verified | REFERENCE ONLY / COMMERCIAL SYNC HOLD | Use provider link, confirm exact version, rights and listening/cue sheet; commission a cleared alternative if necessary |
+| PIXIE — Three-Note motif / Akasha | Original character brief, musical authorship/splits to verify | Creator supplied selected recording for existing motion-comic presentation; exact source ID and license to verify | Performance provenance to confirm | Suno alternatives are documented; generation and permitted download terms need evidence | DEVELOPMENT REFERENCE / NEW SYNC HOLD | Link existing character presentation without copying media; confirm take, composition/master, existing presentation authorization and intended future uses before new edits |
+
+See [character-theme supervision](TRACKLIST.md#character-theme-supervision) for creative spotting, audition and talent handoff. No master, lyric, stem or new synchronization is delivered by this update. Source links and approval of a creative direction are not commercial clearance.
+
 ## Private evidence fields
 
 Do not publish contracts or personal contact information. Maintain a private record containing agreement date, parties, rights granted, territory, term, media, exclusivity, compensation, recoupment, approval, credit, termination and document location.
