@@ -774,3 +774,5 @@ body:not(.gerry-pitch) .deck-heading .deck-reference h2 { font-size:clamp(1.45re
 .nye-pilot .nye-journey-tally,.nye-pilot .nye-reflection{border-left:3px solid #9fe0d3;padding:.65rem .9rem;background:rgba(4,20,20,.4);color:#e5f8f3;overflow-wrap:anywhere}
 .nye-pilot [data-nye-stage][hidden],.nye-pilot #tryp-show-all[hidden]{display:none!important}
 .nye-pilot [data-nye-stage] h3[id]{scroll-margin-top:1rem}
+.nye-pilot .event-mode .phone-demo{padding:clamp(.8rem,2vw,1.25rem);background:var(--gerry-quiet);min-width:0}
+.nye-pilot .event-mode .demo-readouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));gap:.75rem}
