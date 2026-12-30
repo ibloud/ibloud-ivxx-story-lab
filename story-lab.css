@@ -709,3 +709,7 @@ body:not(.gerry-pitch) .deck-heading .deck-reference h2 { font-size:clamp(1.45re
 .gerry-player .field-number-keys {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.35rem;margin-block:.5rem;}
 .gerry-player .field-number-keys[hidden] {display:none;}
 .gerry-player .field-number-keys button {margin:0;justify-content:center;padding:.35rem;min-inline-size:0;}
+.gerry-player .equipment-cards {align-items:start;}
+.gerry-player .route-icon {display:block;inline-size:7rem;max-inline-size:100%;block-size:auto;margin-block:0 .8rem;color:var(--gerry-gold);}
+@media(max-width:55rem){.gerry-player #land-sand-sea .equipment-cards{grid-template-columns:minmax(0,1fr);}}
+@media(min-width:70rem){.gerry-player #land-sand-sea .equipment-cards{grid-template-columns:repeat(3,minmax(0,1fr));}}
