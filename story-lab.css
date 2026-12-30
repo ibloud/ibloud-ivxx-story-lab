@@ -729,3 +729,11 @@ body:not(.gerry-pitch) .deck-heading .deck-reference h2 { font-size:clamp(1.45re
 .gerry-pitch #vegas-local-review .cards {grid-template-columns:repeat(auto-fit,minmax(min(100%,26rem),1fr));}
 
 .gerry-pitch:not(.nye-pilot) .player-hero h1 {font-family:"Arial Narrow","Helvetica Neue",Arial,sans-serif;font-weight:750;}
+
+/* Play page: independent rows eliminate the unequal-height route/mission void. */
+.gerry-adventure #original-game .player-grid {grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));align-items:stretch;}
+.gerry-adventure #original-game :is(#route,#mission) {grid-column:1/-1;}
+.gerry-adventure #mission #device-shell {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));gap:clamp(1rem,2vw,1.5rem);align-items:start;}
+.gerry-adventure #mission #field-input,.gerry-adventure #mission .mission-live-status {min-inline-size:0;margin:0;}
+.gerry-adventure .player-related-row {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:clamp(1rem,2vw,1.5rem);margin-block:1.25rem;border-block-start:1px solid var(--line);padding-block:1.25rem;align-items:start;}
+.gerry-adventure .player-related-row .related-experience {margin:0;padding:0;border:0;min-inline-size:0;}

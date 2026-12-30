@@ -106,6 +106,7 @@ let mode=switchEnabled?'guest':'game';
 function setMode(next,{focus=false}={}){
  if(!switchEnabled||!['guest','game'].includes(next))return;
  if(next==='guest'&&mode!=='guest')state=reduce(state,'guest_mode');
+ if(next==='game'&&mode==='guest'&&state.notice.startsWith('Guest Mode.'))state={...state,notice:state.paused?'Game Mode. Your sanctuary pause is still active.':state.active?'Game Mode resumed. '+state.collected.length+' of 3 stamps retained.':'Open a city stop to begin.'};
  mode=next;
  guestPane.hidden=mode!=='guest';
  gamePane.hidden=mode!=='game';
