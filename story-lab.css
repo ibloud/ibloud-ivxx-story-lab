@@ -768,8 +768,8 @@ body:not(.gerry-pitch) .deck-heading .deck-reference h2 { font-size:clamp(1.45re
 .nye-pilot .nye-journey-top{display:flex;align-items:start;justify-content:space-between;gap:1rem;flex-wrap:wrap}
 .nye-pilot .nye-journey-top h2{margin:.35rem 0;font-size:clamp(1.4rem,4vw,2rem)}
 .nye-pilot .nye-journey-top p{margin:.35rem 0}
-.nye-pilot .nye-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,8rem),1fr));gap:.5rem;margin:1rem 0}
-.nye-pilot .event-mode .nye-steps a{display:flex;align-items:center;justify-content:center;min-height:2.9rem;padding:.65rem .7rem;border:1px solid #6c9e9d;border-radius:.55rem;background:#102b2d;color:#effaf6;text-align:center;line-height:1.25;text-decoration:none;overflow-wrap:anywhere}
+.nye-pilot .nye-steps{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0}
+.nye-pilot .event-mode .nye-steps a{display:flex;flex:1 1 min(100%,8rem);min-width:0;align-items:center;justify-content:center;min-height:2.9rem;padding:.65rem .7rem;border:1px solid #6c9e9d;border-radius:.55rem;background:#102b2d;color:#effaf6;text-align:center;line-height:1.25;text-decoration:none;overflow-wrap:anywhere}
 .nye-pilot .event-mode .nye-steps a[aria-current=step]{background:#a1e2d6;color:#0a2b28;border-color:#a1e2d6;font-weight:700}
 .nye-pilot .nye-journey-tally,.nye-pilot .nye-reflection{border-left:3px solid #9fe0d3;padding:.65rem .9rem;background:rgba(4,20,20,.4);color:#e5f8f3;overflow-wrap:anywhere}
 .nye-pilot [data-nye-stage][hidden],.nye-pilot #tryp-show-all[hidden]{display:none!important}
