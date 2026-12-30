@@ -7,19 +7,38 @@ const zones={
  lounge:{label:'Listening room',title:'03 · The missing invitation',message:'Three messages arrive. The host tells you to accept only the invitation you expected from a person you already agreed to contact.',allies:3,quest:true,riddle:'Which message belongs in your pass?',choices:['A confirmed private invitation','A public rumor','An unknown sender’s offer'],answer:0,hint:'Choose the invitation from your trusted, consenting contact.',stamp:'Invitation stamp'},
  sanctuary:{label:'Staffed sanctuary',title:'Gameplay paused.',message:'Challenge alerts are disabled. Rest or choose to leave. This is only a simulated pause, not a physical safety guarantee.',allies:0,quest:false}
 };
-function initial(){return {active:false,zone:null,collected:[],bounty:false,paused:false,social:false,notice:'Open a city stop to begin.'}}
+const cases={
+ 'lost-pass':{title:'The Lost Guest Pass',intro:'Your room key is missing. Three city stops hold the stamps that will get you home.',overrides:{}},
+ 'silver-signal':{title:'The Silver Signal',intro:'A private dispatch was misfiled. Recover its three matching marks before returning to the lounge.',overrides:{
+  gate:{title:'The silver dispatch',message:'PIXIE found a silver envelope with three missing marks: the key tag, the sign and the invitation.'},
+  market:{title:'01 · The silver tag',message:'The host left a receipt marked A8. Three tags remain at the counter.',riddle:'Which tag matches the receipt?',choices:['B8','A3','A8'],answer:2,hint:'Match both the letter A and number 8.'},
+  museum:{title:'02 · The lamp signal',message:'A sign carries the words Light. Aisle. Moon. Passage. Read their first letters.',riddle:'Which word is hidden in the sign?',choices:['LAMP','MAP','PALM'],answer:0,hint:'L, A, M, P in that order.'},
+  lounge:{title:'03 · The sealed invite',message:'You agreed to meet the Curator. The signed invitation says R7.',riddle:'Which invitation should you accept?',choices:['A rumor with code R7','The Curator’s agreed R7 invitation','An unsolicited R9 offer'],answer:1,hint:'Both the agreed person and code must match.'}
+ }},
+ 'midnight-ledger':{title:'The Midnight Ledger',intro:'Three entries disappeared from the evening ledger. Match the fictional receipts and recover the pass.',overrides:{
+  gate:{title:'The missing ledger',message:'Three receipts have been separated from their record. Match them at the city stops.'},
+  market:{title:'01 · The room tag',message:'The checkout card says room C14. The clerk laid out three keys.',riddle:'Which key belongs to the card?',choices:['C14','C41','B14'],answer:0,hint:'Match both the room letter and number.'},
+  museum:{title:'02 · The gold sign',message:'Three fictional sign codes: blue B3, red R2, gold G8. The curator asks for the gold sign.',riddle:'Which code opens the next clue?',choices:['R2','G8','B3'],answer:1,hint:'The gold sign is G8.'},
+  lounge:{title:'03 · The scheduled meeting',message:'Your friend and you agreed to meet in the Listening room at 9. Three messages appear.',riddle:'Which matches both the place and time?',choices:['Listening room at 8','Rooftop at 9','Listening room at 9'],answer:2,hint:'Look for the Listening room and 9 together.'}
+ }}
+};
+const defaultCase='lost-pass';
+function validCase(id){return Object.prototype.hasOwnProperty.call(cases,id);}
+function zoneFor(s,key){const overrides=cases[s.caseId||defaultCase]?.overrides||{};return zones[key]?{...zones[key],...(overrides[key]||{})}:undefined;}
+function initial(caseId=defaultCase){return {active:false,zone:null,collected:[],bounty:false,paused:false,social:false,caseId:validCase(caseId)?caseId:defaultCase,notice:'Open a city stop to begin.'}}
 function reduce(s,event,arg){
- if(event==='join')return s.active?s:{...initial(),active:true,zone:'gate',notice:zones.gate.message};
+ if(event==='new_case'&&validCase(arg))return {...initial(arg),active:true,zone:'gate',notice:zoneFor({caseId:arg},'gate').message};
+ if(event==='join')return s.active?s:{...initial(s.caseId),active:true,zone:'gate',notice:zoneFor(s,'gate').message};
  if(event==='guest_mode')return {...s,bounty:false,social:false,notice:'Guest Mode. Fictional challenge and ally signal are off. Earned stamps remain in this tab.'};
- if(event==='exit')return {...initial(),notice:'Session ended. Presence and challenge cleared. No information was transmitted.'};
+ if(event==='exit')return {...initial(s.caseId),notice:'Session ended. Presence and challenge cleared. No information was transmitted.'};
  if(!s.active){if(event==='zone'&&Object.prototype.hasOwnProperty.call(zones,arg)&&arg!=='sanctuary')return reduce(reduce(s,'join'),'zone',arg);return s;}
  if(event==='social'&&!s.paused)return {...s,social:!s.social,notice:s.social?'Optional ally signal disabled.':'Optional synthetic ally signal enabled. No information is transmitted.'};
  if(event==='zone'&&Object.prototype.hasOwnProperty.call(zones,arg)){
    if(s.paused&&arg!=='sanctuary')return {...s,notice:'Session paused. Resume first or leave.'};
-   return {...s,zone:arg,bounty:arg==='sanctuary'?false:s.bounty,paused:arg==='sanctuary',social:arg==='sanctuary'?false:s.social,notice:zones[arg].message};
+   return {...s,zone:arg,bounty:arg==='sanctuary'?false:s.bounty,paused:arg==='sanctuary',social:arg==='sanctuary'?false:s.social,notice:zoneFor(s,arg).message};
  }
- if(event==='answer'&&!s.paused&&zones[s.zone].quest&&!s.collected.includes(s.zone)){
-   const z=zones[s.zone];
+ if(event==='answer'&&!s.paused&&zoneFor(s,s.zone).quest&&!s.collected.includes(s.zone)){
+   const z=zoneFor(s,s.zone);
    if(!Number.isInteger(arg)||arg<0||arg>=z.choices.length)return s;
    if(arg!==z.answer)return {...s,notice:'Not quite. '+z.hint};
    const completed=[...s.collected,s.zone];
@@ -33,45 +52,55 @@ function reduce(s,event,arg){
 }
 function restore(obj){
  if(!obj||obj.schema!=='loptrlab.synthetic-checkpoint.v1'||obj.story!=='gerryland-after-hours'||obj.version!==1||!Object.prototype.hasOwnProperty.call(zones,obj.zone)||!Array.isArray(obj.completed)||obj.completed.length>3||typeof obj.challenge!=='boolean'||typeof obj.paused!=='boolean')throw Error('Invalid checkpoint');
+ const caseId=obj.caseId===undefined?defaultCase:obj.caseId;
+ if(!validCase(caseId))throw Error('Invalid checkpoint');
  const completed=obj.completed;
  if(new Set(completed).size!==completed.length||completed.some(k=>!Object.prototype.hasOwnProperty.call(zones,k)||!zones[k].quest)||obj.paused!==(obj.zone==='sanctuary')||(obj.paused&&obj.challenge))throw Error('Invalid checkpoint');
- return {...initial(),active:true,zone:obj.zone,collected:[...completed],bounty:obj.challenge,paused:obj.paused,notice:'Fictional checkpoint restored. Optional ally signal remains off.'};
+ return {...initial(caseId),active:true,zone:obj.zone,collected:[...completed],bounty:obj.challenge,paused:obj.paused,notice:'Fictional checkpoint restored. Optional ally signal remains off.'};
 }
-function checkpoint(s){return {schema:'loptrlab.synthetic-checkpoint.v1',story:'gerryland-after-hours',version:1,zone:s.zone,completed:[...s.collected],challenge:s.bounty,paused:s.paused};}
+function checkpoint(s){return {schema:'loptrlab.synthetic-checkpoint.v1',story:'gerryland-after-hours',version:1,caseId:s.caseId||defaultCase,zone:s.zone,completed:[...s.collected],challenge:s.bounty,paused:s.paused};}
 function companionModeForHash(hash){
  if(hash==='#guest-mode'||hash==='')return 'guest';
  if(/^#(?:original-game|route|route-title|mission|contacts|germ-handoff|options|city-cases|demo-finish)$/.test(hash))return 'game';
  return null;
 }
-if(typeof module!=='undefined')module.exports={initial,reduce,checkpoint,restore,zones,companionModeForHash};
+if(typeof module!=='undefined')module.exports={initial,reduce,checkpoint,restore,zones,cases,zoneFor,companionModeForHash};
 if(!root||!root.document||!root.document.getElementById('manual-game'))return;
 const $=id=>root.document.getElementById(id);let state=initial();
 const stops=[...root.document.querySelectorAll('[data-zone]')];const player=!!$('demo-social');
 const terminal=$('field-input'), device=$('field-device');
 const terminalEnabled=!!(terminal&&device&&$('field-select'));
-let menu='stops', index=0, lastZone=null;
+let menu='stops', index=0, lastZone=null, lastCase=defaultCase;
 const stopKeys=Object.keys(zones);
 const profiles={
- dial:{hint:'Rotary-inspired: cycle through one item at a time, then select.',prev:'Turn back',next:'Turn forward',select:'Press select'},
- slide:{hint:'Slide-phone-inspired: browse the short dispatch list and confirm with a key.',prev:'Previous',next:'Next',select:'Confirm'},
- keyboard:{hint:'Communicator-inspired: review the message and select a listed response.',prev:'Previous',next:'Next',select:'Enter'},
- arcade:{hint:'Game-deck-inspired: use the directional buttons and confirm.',prev:'Left',next:'Right',select:'Confirm'},
- standard:{hint:'Plain-language buttons. The full clue route is always available.',prev:'Previous',next:'Next',select:'Select'}
+ dial:{engraving:'ROTARY SIGNAL',hint:'Turn left or right, then press the centre to select.',prev:'‹',next:'›',select:'●',prevLabel:'Turn back',nextLabel:'Turn forward',selectLabel:'Press select'},
+ slide:{engraving:'KEYPAD DISPATCH',hint:'Choose a numbered stop or reply directly using the numbered keys.',prev:'‹',next:'›',select:'OK',prevLabel:'Previous',nextLabel:'Next',selectLabel:'Confirm'},
+ keyboard:{engraving:'ARCHIVE CONSOLE',hint:'Use numbered stop keys or the lettered reply keys. Enter confirms the highlighted choice.',prev:'‹',next:'›',select:'Enter',prevLabel:'Previous',nextLabel:'Next'},
+ arcade:{engraving:'ARCADE SIGNAL',hint:'Use the directional controls and A to confirm.',prev:'‹',next:'›',select:'A',prevLabel:'Left',nextLabel:'Right',selectLabel:'Confirm'},
+ standard:{engraving:'ACCESS TERMINAL',hint:'Plain-language buttons. The full clue route is always available.',prev:'Previous',next:'Next',select:'Select'}
 };
-function fieldItems(){return menu==='answers'&&zones[state.zone]?.quest?zones[state.zone].choices:stopKeys.map(k=>zones[k].label)}
+function fieldItems(){return menu==='answers'&&zoneFor(state,state.zone)?.quest?zoneFor(state,state.zone).choices:stopKeys.map(k=>zones[k].label)}
 function fieldRender(){
  if(!terminalEnabled)return;
- const z=zones[state.zone];
+ const z=zoneFor(state,state.zone);
  if(lastZone!==state.zone){lastZone=state.zone;menu=z?.quest&&!state.collected.includes(state.zone)?'answers':'stops';index=0;}
  if(!state.active||state.paused||!z?.quest||state.collected.includes(state.zone)) {if(menu!=='stops'){menu='stops';index=0;}}
  const items=fieldItems(); index=(index+items.length)%items.length;
  const profile=Object.prototype.hasOwnProperty.call(profiles,device.value)?device.value:'dial';
  $('device-shell').dataset.profile=profile;
  $('field-style').textContent=profiles[profile].hint+' This is a browser simulation, not original firmware.';
+ if($('field-engraving'))$('field-engraving').textContent=profiles[profile].engraving;
+ if($('field-progress'))$('field-progress').textContent=state.collected.length+' / 3 stamps · Virtual';
+ if($('field-case-title'))$('field-case-title').textContent=cases[state.caseId||defaultCase].title;
  $('field-prev').textContent=profiles[profile].prev;
  $('field-next').textContent=profiles[profile].next;
  $('field-select').textContent=profiles[profile].select;
- if($('field-number-keys'))$('field-number-keys').hidden=!(menu==='answers'&&['keyboard','slide'].includes(profile));
+ for(const key of ['prev','next','select'])$('field-'+key).setAttribute('aria-label',profiles[profile][key+'Label']||profiles[profile][key]);
+ if($('field-feedback'))$('field-feedback').textContent=/Not quite|stamp earned|Guest pass restored/i.test(state.notice)?state.notice:'';
+ const directKeys=['keyboard','slide'].includes(profile);
+ if($('field-answer-options')){const numbered=directKeys;$('field-answer-options').hidden=!numbered;$('field-answer-options').textContent=numbered?items.map((x,i)=>(menu==='answers'&&profile==='keyboard'?String.fromCharCode(65+i):i+1)+'. '+x).join('\n'):'';}
+ if($('field-number-keys'))$('field-number-keys').hidden=!directKeys;
+ for(let n=1;n<=5;n++){const key=$('field-key-'+n);if(!key)continue;key.hidden=!directKeys||n>items.length;const letter=menu==='answers'&&profile==='keyboard'?String.fromCharCode(64+n):String(n);key.textContent=letter;key.setAttribute('aria-label',(menu==='answers'?'Choose answer ':'Choose stop ')+letter);}
  $('field-menu-label').textContent=menu==='answers'?'Choose an answer':'Choose a stop';
  $('field-selection').textContent=(index+1)+' of '+items.length+' · '+items[index];
  $('field-prompt').textContent=menu==='answers'?z.message+' '+z.riddle:'Choose a stop or return to your existing route.';
@@ -79,10 +108,24 @@ function fieldRender(){
 if(terminalEnabled){
  terminal.hidden=false;
  device.addEventListener('change',fieldRender);
- for(let n=1;n<=3;n++){
-   const key=$('field-key-'+n);
-   if(key)key.addEventListener('click',()=>{if(menu==='answers'&&['keyboard','slide'].includes(device.value)){index=n-1;dispatch('answer',index);}});
+ if($('start-case')&&$('field-case'))$('start-case').addEventListener('click',()=>{if(mode!=='game')return;const next=$('field-case').value;if(!validCase(next))return;closeRoute();lastZone=null;menu='stops';index=0;dispatch('new_case',next);if($('field-selection')?.focus)$('field-selection').focus();});
+ function chooseDirect(n){
+   if(mode!=='game'||!['keyboard','slide'].includes(device.value)||n<1||n>fieldItems().length)return;
+   index=n-1;
+   if(menu==='answers')dispatch('answer',index);
+   else{const key=stopKeys[index];selectZone(key);menu=zoneFor(state,key).quest&&!state.collected.includes(key)?'answers':'stops';index=0;fieldRender();}
  }
+ for(let n=1;n<=5;n++){
+   const key=$('field-key-'+n);
+   if(key)key.addEventListener('click',()=>chooseDirect(n));
+ }
+ const handset=$('field-handset');
+ if(handset)handset.addEventListener('keydown',e=>{
+   if(e.altKey||e.ctrlKey||e.metaKey||!['keyboard','slide'].includes(device.value)||mode!=='game')return;
+   const v=e.key.toUpperCase();
+   const n=/^[1-5]$/.test(v)?Number(v):menu==='answers'&&device.value==='keyboard'&&/^[ABC]$/.test(v)?v.charCodeAt(0)-64:0;
+   if(n&&n<=fieldItems().length){e.preventDefault();chooseDirect(n);}
+ });
  $('field-prev').addEventListener('click',()=>{index--;fieldRender();});
  $('field-next').addEventListener('click',()=>{index++;fieldRender();});
  $('field-stops').addEventListener('click',()=>{menu='stops';index=0;fieldRender();});
@@ -93,7 +136,7 @@ if(terminalEnabled){
    }else{
      const key=stopKeys[index];
      selectZone(key);
-     menu=zones[key].quest&&!state.collected.includes(key)?'answers':'stops';
+     menu=zoneFor(state,key).quest&&!state.collected.includes(key)?'answers':'stops';
      index=0;fieldRender();
    }
  });
@@ -145,7 +188,7 @@ if(switchEnabled){
 }
 
 function render(){
- const z=zones[state.zone];$('demo-state').textContent=switchEnabled&&mode==='guest'?'GUEST MODE · GAME HELD':!state.active?'OFFLINE · JOIN WHEN READY':state.paused?'SANCTUARY · PAUSED':state.collected.length===3?'PASS RESTORED':'ONLINE · SIMULATED';
+ const z=zoneFor(state,state.zone);$('demo-state').textContent=switchEnabled&&mode==='guest'?'GUEST MODE · GAME HELD':!state.active?'OFFLINE · JOIN WHEN READY':state.paused?'SANCTUARY · PAUSED':state.collected.length===3?'PASS RESTORED':'ONLINE · SIMULATED';
  $('demo-title').textContent=z?z.title:'Welcome, traveler.';
  $('demo-alert').textContent=state.notice;
  $('demo-zone').textContent=z?z.label:'Not joined';
@@ -153,7 +196,27 @@ function render(){
  $('demo-tokens').textContent=state.collected.length;
  $('demo-bounty').textContent=state.paused?'Paused':state.bounty?'Fictional bounty active':'Inactive';
  $('demo-exit').disabled=!state.active;$('demo-save').disabled=!state.active;
- // Native disclosure controls are the only clue UI. Never replace or hide their answer content.
+ // Preserve the native clue disclosures; update their contents for explicitly selected cases.
+ const caseId=state.caseId||defaultCase;
+ if(lastCase!==caseId){
+   lastCase=caseId;lastZone=null;
+   if($('field-case'))$('field-case').value=caseId;
+   if($('original-title'))$('original-title').textContent=cases[caseId].title;
+   if($('case-intro'))$('case-intro').textContent=cases[caseId].intro+' Pause whenever you like; Guest Mode retains earned stamps in this tab.';
+   stops.forEach(stop=>{
+     const k=stop.dataset.zone,z=zoneFor(state,k);
+     if(!z?.quest)return;
+     const prompt=stop.querySelector('.player-clue > p'),question=stop.querySelector('.player-clue > h3');
+     if(prompt)prompt.textContent=z.message;if(question)question.textContent=z.riddle;
+     stop.querySelectorAll('details[data-answer]').forEach(answer=>{
+       const n=Number(answer.dataset.answer),summary=answer.querySelector('summary'),feedback=answer.querySelector('p');
+       if(summary)summary.textContent=z.choices[n];
+       if(feedback)feedback.textContent=n===z.answer?'Correct. '+z.stamp+' earned.':'Not quite. '+z.hint;
+       answer.open=false;
+     });
+     stop.open=false;
+   });
+ }
  $('route-progress').textContent=state.collected.length+' of 3 stamps collected. '+state.notice;
  stops.forEach(stop=>{const label=stop.querySelector('.stamp-label');if(label)label.textContent=state.collected.includes(stop.dataset.zone)?' · Stamp earned':'';});
  $('demo-finish').hidden=state.collected.length!==3;
@@ -219,5 +282,6 @@ if(player){
 }
 $('demo-save').onclick=()=>{if(!state.active)return;const blob=new Blob([JSON.stringify(checkpoint(state),null,2)],{type:'application/json'});const u=URL.createObjectURL(blob);const a=document.createElement('a'); a.href=u;a.download='gerryland-checkpoint.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);};
 if(switchEnabled)setMode(companionModeForHash(root.location.hash)||'guest');else render();
-$('player-readiness').textContent='Ready. Open a city stop, then tap an answer. Feedback appears beneath it.';
+if(mode==='game'&&root.location.hash&&root.requestAnimationFrame){const target=$(root.location.hash.slice(1));if(target&&target.scrollIntoView)root.requestAnimationFrame(()=>target.scrollIntoView({block:'start'}));}
+$('player-readiness').textContent='Ready. Choose a virtual handset or the plain-language route. Answer feedback is inside the handset and below each clue.';
 })(typeof window==='undefined'?null:window);
