@@ -138,3 +138,27 @@ b['field-stops'].click();b['field-next'].click();b['field-select'].click();
 b['field-select'].click();assert.equal(b['demo-tokens'].textContent,0);
 b['field-next'].click();b['field-select'].click();assert.equal(b['demo-tokens'].textContent,1);
 console.log('PASS: five field control styles, direct numbered replies, wrong-answer recovery, shared stamps, guest suppression and clear');
+
+
+// Three original case sets, not just the same correct-answer order.
+const {cases,zoneFor}=require('../gerryland-city-demo.js');
+const patterns=[];
+for(const id of Object.keys(cases)){
+ let v=reduce(initial(),'new_case',id);assert.equal(v.caseId,id);assert.equal(v.zone,'gate');
+ const answers=[];
+ for(const k of ['market','museum','lounge']){
+  v=reduce(v,'zone',k);const z=zoneFor(v,k);answers.push(z.answer);
+  const count=v.collected.length;
+  const wrong=reduce(v,'answer',(z.answer+1)%3);assert.equal(wrong.collected.length,count);assert.match(wrong.notice,/Not quite/);
+  v=reduce(wrong,'answer',z.answer);assert.equal(v.collected.length,count+1);
+  assert.deepEqual(reduce(v,'answer',z.answer),v);
+  assert.equal(restore(checkpoint(v)).caseId,id);
+ }
+ assert.equal(v.collected.length,3);patterns.push(answers.join(','));
+ assert.equal(reduce(v,'new_case','lost-pass').collected.length,0);
+}
+assert.equal(new Set(patterns).size,3);
+assert.throws(()=>restore({...checkpoint(reduce(initial(),'join')),caseId:'__proto__'}));
+const legacy=checkpoint(reduce(initial(),'join'));delete legacy.caseId;assert.equal(restore(legacy).caseId,'lost-pass');
+assert.notEqual(cases['silver-signal'].overrides.market.riddle,cases['midnight-ledger'].overrides.market.riddle);
+console.log('PASS: 3 distinct case answer patterns, wrong/duplicate rejection, case-preserving checkpoint, restart and legacy checkpoint');

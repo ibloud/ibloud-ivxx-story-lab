@@ -703,6 +703,54 @@ body:not(.gerry-pitch) .deck-heading .deck-reference h2 { font-size:clamp(1.45re
 .gerry-player .route-icon {display:block;inline-size:7rem;max-inline-size:100%;block-size:auto;margin-block:0 .8rem;color:var(--gerry-gold);}
 @media(max-width:55rem){.gerry-player #land-sand-sea .equipment-cards{grid-template-columns:minmax(0,1fr);}}
 @media(min-width:70rem){.gerry-player #land-sand-sea .equipment-cards{grid-template-columns:repeat(3,minmax(0,1fr));}}
+/* GerryLand v5 virtual handset studio: original control families, not vendor firmware. */
+.gerry-adventure #field-case {display:block;inline-size:100%;min-inline-size:0;max-inline-size:100%;min-block-size:3rem;margin-block:.35rem;border:1px solid var(--line);border-radius:.5rem;background:var(--bg);color:var(--ink);font:inherit;padding:.5rem;}
+.gerry-adventure .field-case-picker {padding-block:.6rem;border-block-end:1px solid var(--line);margin-block-end:1rem;}
+.gerry-adventure .field-case-picker button {margin:.4rem 0;max-inline-size:100%;white-space:normal;}
+.gerry-adventure .field-handset {box-sizing:border-box;inline-size:min(100%,28rem);max-inline-size:100%;padding:clamp(.65rem,2vw,1.05rem);background:#1b1b1d;color:#fff;border:3px solid #dbdce0;box-shadow:inset 0 0 0 3px #050505,0 .6rem 1.3rem #0005;}
+.gerry-adventure .field-device-top {display:flex;align-items:center;justify-content:space-between;gap:.25rem;min-inline-size:0;}
+.gerry-adventure .field-device-top .field-engraving {flex:1;min-inline-size:0;color:#f5f5f5;letter-spacing:.04em;}
+.gerry-adventure .field-speaker {inline-size:1.4rem;block-size:.28rem;border-radius:1rem;background:repeating-linear-gradient(90deg,#777 0 2px,#272727 2px 4px);flex-shrink:1;}
+.gerry-adventure .field-indicator {inline-size:.55rem;block-size:.55rem;flex:none;border-radius:50%;background:#f65a69;border:1px solid white;}
+.gerry-adventure .field-handset .device-display {background:#12161b;color:#f5f6f8;border:2px solid #8b9099;padding:clamp(.5rem,2vw,.85rem);box-shadow:inset 0 0 0 2px #08090a;overflow-wrap:anywhere;}
+.gerry-adventure .field-handset .device-display :is(.eyebrow,#field-selection) {color:#f7f8fa;}
+.gerry-adventure .field-progress {margin:0;color:#f99ba1;font-size:.875rem;line-height:1.4;}
+.gerry-adventure .field-case-title {margin:.4rem 0 .65rem;font-weight:750;font-size:1rem;line-height:1.35;}
+.gerry-adventure .field-handset #field-menu-label {font-size:.875rem;letter-spacing:.03em;margin:.4rem 0;}
+.gerry-adventure .field-handset #field-selection {font-size:1.2rem;line-height:1.45;margin:.5rem 0;}
+.gerry-adventure .field-handset #field-prompt {margin:.55rem 0;font-size:1rem;line-height:1.55;}
+.gerry-adventure .field-handset #field-answer-options {white-space:pre-line;font-size:1rem;line-height:1.55;margin:.5rem 0;}
+.gerry-adventure .field-feedback:not(:empty) {border-block-start:1px solid #91949a;margin:.7rem 0 0;padding-block-start:.65rem;color:#ffd3d6;font-weight:650;font-size:1rem;line-height:1.45;}
+.gerry-adventure .field-keys button {min-block-size:3rem;overflow-wrap:anywhere;white-space:normal;}
+.gerry-adventure [data-profile="dial"] .field-handset {inline-size:min(100%,22rem);max-inline-size:22rem;border-radius:2.8rem 2.8rem 2rem 2rem;border-color:#e2e3e6;box-shadow:inset 0 0 0 3px #080808,inset 0 -5px 0 2px #b83c49,0 .6rem 1.3rem #0005;}
+.gerry-adventure [data-profile="dial"] .field-keys {grid-template-columns:repeat(3,minmax(0,1fr));grid-template-areas:'prev select next' 'stops stops stops';border:2px solid #bfc1c5;border-radius:2rem;padding:.45rem;background:#2b2c2f;gap:.25rem;}
+.gerry-adventure [data-profile="dial"] #field-prev,.gerry-adventure [data-profile="arcade"] #field-prev {grid-area:prev;}
+.gerry-adventure [data-profile="dial"] #field-next,.gerry-adventure [data-profile="arcade"] #field-next {grid-area:next;}
+.gerry-adventure [data-profile="dial"] #field-select,.gerry-adventure [data-profile="arcade"] #field-select {grid-area:select;}
+.gerry-adventure [data-profile="dial"] #field-stops,.gerry-adventure [data-profile="arcade"] #field-stops {grid-area:stops;}
+.gerry-adventure [data-profile="dial"] :is(#field-prev,#field-select,#field-next) {aspect-ratio:1;border-radius:50%;padding:.15rem;font-size:1.25rem;min-block-size:48px;}
+.gerry-adventure [data-profile="dial"] #field-select,.gerry-adventure [data-profile="arcade"] #field-select {background:#f05a69;color:#171719;border-color:#ffd7db;}
+.gerry-adventure [data-profile="dial"] #field-stops {border-radius:.7rem;}
+.gerry-adventure [data-profile="slide"] .field-handset {inline-size:min(100%,21rem);border-radius:1.4rem;background:#30343a;}
+.gerry-adventure [data-profile="slide"] .device-display {border-block-end:6px solid #bfc1c5;background:#18231f;}
+.gerry-adventure [data-profile="slide"] .field-number-keys button {border-radius:.6rem;background:#19211e;color:#f1f6f2;border-color:#a9bab0;}
+.gerry-adventure [data-profile="keyboard"] .field-handset {inline-size:min(100%,32rem);max-inline-size:32rem;border-color:#c4a6dc;border-radius:.8rem;background:#292236;}
+.gerry-adventure [data-profile="keyboard"] .device-display {background:#1b1728;border-color:#ad94c9;}
+.gerry-adventure [data-profile="keyboard"] .field-number-keys button {border-radius:.15rem;background:#2f273c;color:#fff;border-color:#b1a0c6;}
+.gerry-adventure [data-profile="arcade"] .field-handset {inline-size:min(100%,32rem);max-inline-size:32rem;background:#202b33;border:3px solid #9eaebb;border-radius:2rem;}
+.gerry-adventure [data-profile="arcade"] .device-display {background:#101d25;border-color:#9eaebb;}
+.gerry-adventure [data-profile="arcade"] .field-keys {grid-template-columns:repeat(3,minmax(0,1fr));grid-template-areas:'prev select next' 'stops stops stops';gap:.35rem;}
+.gerry-adventure [data-profile="arcade"] :is(#field-prev,#field-next,#field-select) {border-radius:.7rem;padding:.25rem;min-block-size:48px;}
+.gerry-adventure [data-profile="standard"] .field-handset {border-radius:.7rem;border-color:#999;background:#202020;box-shadow:none;}
+.gerry-adventure #field-selection:focus {outline:3px solid #f99ba1;outline-offset:3px;}
+@media(max-width:26rem){.gerry-adventure .field-handset{padding:.45rem;}.gerry-adventure .field-handset .device-display{padding:.45rem;}.gerry-adventure [data-profile="dial"] .field-keys{padding:.25rem;gap:.2rem;}}
+
+/* Direct-access keys make the keypad and communicator functional, not cosmetic. */
+.gerry-adventure .field-number-keys button[hidden] {display:none;}
+.gerry-adventure [data-profile="slide"] .field-number-keys {grid-template-columns:repeat(3,minmax(0,1fr));padding:.4rem;background:#1a1b1d;border:1px solid #777;border-radius:.6rem;}
+.gerry-adventure [data-profile="keyboard"] .field-number-keys {grid-template-columns:repeat(auto-fit,minmax(min(100%,3rem),1fr));padding:.5rem;background:#18141e;border:1px solid #9b88ad;border-radius:.3rem;}
+@media(min-width:55rem){.gerry-adventure [data-profile="keyboard"] .field-handset {display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);grid-template-areas:'top top' 'screen keys' 'screen direct';gap:.5rem;align-items:start;}.gerry-adventure [data-profile="keyboard"] .field-device-top{grid-area:top;}.gerry-adventure [data-profile="keyboard"] .device-display{grid-area:screen;margin:0;}.gerry-adventure [data-profile="keyboard"] .field-keys{grid-area:keys;margin:0;}.gerry-adventure [data-profile="keyboard"] .field-number-keys{grid-area:direct;margin:0;}.gerry-adventure [data-profile="arcade"] .field-handset{max-inline-size:32rem;}}
+
 /* Field equipment image evidence and original proposal; keep source photo aspect ratios. */
 .gerry-player .equipment-proposal {margin:1.2rem 0;min-inline-size:0;}
 .gerry-player .equipment-proposal img {display:block;width:100%;height:auto;border-radius:.85rem;}
@@ -762,3 +810,17 @@ body:not(.gerry-pitch) .deck-heading .deck-reference h2 { font-size:clamp(1.45re
 .gerry-overview .pitch-detail>.panel {margin:.25rem 0 1rem;border:0;border-radius:0;padding:0;background:transparent;}
 .gerry-overview .pitch-detail-body {padding:.5rem 0 1rem;}
 .gerry-overview .pitch-detail>summary:focus-visible {outline:3px solid var(--bellboy-red);outline-offset:3px;}
+
+/* NYE guest journey: independent teal hospitality experience, not the GerryLand rental game. */
+.nye-pilot .nye-journey{background:linear-gradient(145deg,#143f40,#0b2629);border:1px solid #4b9092;border-radius:1.25rem;padding:clamp(1rem,2vw,1.75rem);margin-block:1.5rem;min-width:0}
+.nye-pilot .nye-journey-top{display:flex;align-items:start;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.nye-pilot .nye-journey-top h2{margin:.35rem 0;font-size:clamp(1.4rem,4vw,2rem)}
+.nye-pilot .nye-journey-top p{margin:.35rem 0}
+.nye-pilot .nye-steps{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0}
+.nye-pilot .event-mode .nye-steps a{display:flex;flex:1 1 min(100%,8rem);min-width:0;align-items:center;justify-content:center;min-height:2.9rem;padding:.65rem .7rem;border:1px solid #6c9e9d;border-radius:.55rem;background:#102b2d;color:#effaf6;text-align:center;line-height:1.25;text-decoration:none;overflow-wrap:anywhere}
+.nye-pilot .event-mode .nye-steps a[aria-current=step]{background:#a1e2d6;color:#0a2b28;border-color:#a1e2d6;font-weight:700}
+.nye-pilot .nye-journey-tally,.nye-pilot .nye-reflection{border-left:3px solid #9fe0d3;padding:.65rem .9rem;background:rgba(4,20,20,.4);color:#e5f8f3;overflow-wrap:anywhere}
+.nye-pilot [data-nye-stage][hidden],.nye-pilot #tryp-show-all[hidden]{display:none!important}
+.nye-pilot [data-nye-stage] h3[id]{scroll-margin-top:1rem}
+.nye-pilot .event-mode .phone-demo{padding:clamp(.8rem,2vw,1.25rem);background:var(--gerry-quiet);min-width:0}
+.nye-pilot .event-mode .demo-readouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));gap:.75rem}

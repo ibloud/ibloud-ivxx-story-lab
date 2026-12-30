@@ -5,7 +5,9 @@
   const fares = Object.freeze({ regular: 4, reduced: 2, covered: 0 });
   const key = 'gerryland-event-comparison-v1';
   const own = (obj, value) => typeof value === 'string' && Object.prototype.hasOwnProperty.call(obj, value);
-  const empty = () => ({ pkg: null, fare: null, watch: false, intro: null, photo: false, concierge: false });
+  const roles = Object.freeze({ 'artist-client': 'Creative guest', quiet: 'Quiet guest', operator: 'Venue operator' });
+  const reflections = Object.freeze({ pilot: 'A discussion could be worthwhile. Your choice remains private; no meeting is booked.', revise: 'Take one lesson back to the design. No unsolicited follow-up is triggered.', 'no-fit': 'It is fine to leave with what you learned. No follow-up is triggered.' });
+  const empty = () => ({ role: null, reflection: null, pkg: null, fare: null, watch: false, intro: null, photo: false, concierge: false });
   const validFare = value => value === 'unknown' || own(fares, value);
   function checkpoint(state) {
     return { pkg: own(packages, state.pkg) ? state.pkg : null, fare: validFare(state.fare) ? state.fare : null };
@@ -15,6 +17,8 @@
   }
   function change(state, action, value) {
     switch (action) {
+      case 'role': return own(roles, value) ? { ...state, role: value } : state;
+      case 'reflection': return own(reflections, value) ? { ...state, reflection: value } : state;
       case 'package': return own(packages, value) ? { ...state, pkg: value } : state;
       case 'fare': return validFare(value) ? { ...state, fare: value } : state;
       case 'watch': return { ...state, watch: true };
@@ -31,8 +35,15 @@
     const saving = own(fares, state.fare) ? fares[state.fare] : null;
     return { pkg, fare: saving === null ? null : 0, saving, total: pkg === null || saving === null ? null : pkg };
   }
+  function guestStory(state) {
+    const opening = state.role === 'artist-client' ? 'A creative night out.' : state.role === 'quiet' ? 'An evening entirely your own.' : state.role === 'operator' ? 'A guest-eye review of the venue.' : 'An evening yet to be written.';
+    const connection = state.intro === 'accepted' ? ' You chose a mutual introduction.' : state.intro === 'skipped' ? ' You kept the evening to yourself.' : ' Social introductions remain optional.';
+    const keepsake = state.photo ? ' A sample keepsake request is pending.' : state.concierge ? ' You chose practical assistance instead of a keepsake.' : ' No keepsake or assistance is required.';
+    const ride = state.fare === 'unknown' ? ' Your return route still needs a price.' : state.fare === 'covered' ? ' Your example ride was already covered.' : state.fare ? ' You compared the cost of a return bus ride.' : ' Decide how you will get home.';
+    return opening + connection + keepsake + ride;
+  }
   if (typeof module === 'object' && module.exports) {
-    module.exports = { empty, change, checkpoint, restore, receipt, key };
+    module.exports = { empty, change, checkpoint, restore, receipt, guestStory, key };
     return;
   }
   const root = document.getElementById('birthday-bash');
@@ -41,8 +52,49 @@
   const el = id => root.querySelector('#tryp-' + id);
   const set = (id, value) => { const node = el(id); if (node.textContent !== value) node.textContent = value; };
   const money = value => value === null ? 'Not calculated' : '$' + value.toFixed(2);
+  const stages = [...root.querySelectorAll('[data-nye-stage]')];
+  const sceneLinks = [...root.querySelectorAll('.nye-steps a')];
+  let active = 0, showAll = false;
+  function selectScene(index, focus = false) {
+    active = index;
+    stages.forEach((panel, i) => { panel.hidden = !showAll && i !== active; });
+    sceneLinks.forEach((link, i) => { if (i === active) link.setAttribute('aria-current', 'step'); else link.removeAttribute('aria-current'); });
+    set('scene-caption', 'Scene ' + (active + 1) + ' of ' + stages.length + ' · ' + sceneLinks[active].textContent);
+    if (focus) {
+      const heading = document.getElementById(stages[active].getAttribute('aria-labelledby'));
+      heading.focus({ preventScroll: true });
+    }
+  }
+  function sceneAtHash(hash) {
+    if (!hash || !hash.startsWith('#')) return -1;
+    let id; try { id = decodeURIComponent(hash.slice(1)); } catch (_) { return -1; }
+    const target = document.getElementById(id);
+    return target ? stages.indexOf(target.closest('[data-nye-stage]')) : -1;
+  }
+  root.addEventListener('click', event => {
+    const link = event.target.closest('a[href^="#"]');
+    if (!link || event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    const index = sceneAtHash(link.hash);
+    if (index >= 0) selectScene(index, !showAll);
+  });
+  window.addEventListener('hashchange', () => {
+    const index = sceneAtHash(location.hash);
+    if (index >= 0) { selectScene(index); document.getElementById(decodeURIComponent(location.hash.slice(1))).scrollIntoView(); }
+  });
+  el('show-all').hidden = false;
+  el('show-all').addEventListener('click', () => {
+    showAll = !showAll; el('show-all').textContent = showAll ? 'Focus this scene' : 'Read all scenes';
+    selectScene(active);
+  });
   function render() {
     const r = receipt(state);
+    root.querySelectorAll('[data-tryp-role]').forEach(input => { input.checked = input.dataset.trypRole === state.role; });
+    root.querySelectorAll('[name="tryp-b2b-next"]').forEach(input => { input.checked = input.value === state.reflection; });
+    set('role-guidance', state.role === 'operator' ? 'Your mission: attend as a first-time guest. Notice one thing you would improve.' : state.role === 'quiet' ? 'Your mission: enjoy the evening at your pace. No introduction, photo or professional connection is required.' : state.role === 'artist-client' ? 'Your mission: explore a useful professional connection, if you wish, and keep track of costs.' : 'Choose a perspective, or just explore.');
+    set('review-guidance', state.role === 'operator' ? 'Would you recommend your own event? What would you improve before promoting it?' : state.role === 'quiet' ? 'Did the evening feel comfortable, useful and yours to shape?' : state.role === 'artist-client' ? 'Did you find a connection worth keeping or a reason to return?' : 'What made this evening worth your time?');
+    set('journey-reflection', guestStory(state));
+    set('journey-tally', (roles[state.role] || 'Guest perspective open') + ' · ' + (r.pkg === null ? 'No ticket budget selected' : 'Ticket sample ' + money(r.pkg)) + ' · ' + (state.intro === 'accepted' ? 'Mutual chat' : state.intro === 'skipped' ? 'Quiet time' : 'Connection optional'));
+    set('review-outcome', reflections[state.reflection] || 'Choose a reflection if you like. Nothing is sent.');
     root.querySelectorAll('button[data-tryp-package]').forEach(b => { b.disabled = false; b.setAttribute('aria-pressed', String(b.dataset.trypPackage === state.pkg)); });
     root.querySelectorAll('button[data-tryp-fare]').forEach(b => { b.disabled = false; b.setAttribute('aria-pressed', String(b.dataset.trypFare === state.fare)); });
     root.querySelectorAll('button[data-tryp-intro]').forEach(b => { b.disabled = false; b.setAttribute('aria-pressed', String(b.dataset.trypIntro === state.intro)); });
@@ -71,10 +123,9 @@
   }
   root.querySelectorAll('[data-tryp-role]').forEach(input => input.addEventListener('change', () => {
     if (!input.checked) return;
-    const owner=input.dataset.trypRole==='operator';
-    set('role-guidance',owner?'Your mission: attend like a first-time guest. Notice one thing you would improve.':'Your mission: make one useful professional connection and keep track of costs.');
-    set('review-guidance',owner?'Would you recommend your own event? What would you improve before promoting it?':'Was this worth your time and money? Could you see yourself returning for work?');
+    apply('role', input.dataset.trypRole);
   }));
+  root.querySelectorAll('[name="tryp-b2b-next"]').forEach(input => input.addEventListener('change', () => { if (input.checked) apply('reflection', input.value); }));
   root.querySelectorAll('[data-tryp-package]').forEach(b => b.addEventListener('click', () => apply('package', b.dataset.trypPackage)));
   root.querySelectorAll('[data-tryp-fare]').forEach(b => b.addEventListener('click', () => apply('fare', b.dataset.trypFare)));
   root.querySelectorAll('[data-tryp-intro]').forEach(b => b.addEventListener('click', () => apply('intro', b.dataset.trypIntro)));
@@ -84,7 +135,7 @@
     catch (_) { set('save-status', 'This browser cannot save the sample. You can continue without saving.'); }
   });
   el('restore').addEventListener('click', () => {
-    try { const raw = localStorage.getItem(key); if (!raw) { set('save-status', 'No saved sample on this device.'); return; } state = restore(JSON.parse(raw)); render(); set('save-status', 'Sample resumed. All introduction and staff-request choices reset.'); }
+    try { const raw = localStorage.getItem(key); if (!raw) { set('save-status', 'No saved sample on this device.'); return; } state = restore(JSON.parse(raw)); render(); set('save-status', 'Sample resumed. Perspective, reflection, introductions and staff-request choices reset.'); }
     catch (_) { set('save-status', 'The saved sample could not be loaded. You can start again.'); }
   });
   el('reset').addEventListener('click', () => {
@@ -93,4 +144,5 @@
     catch (_) { set('save-status', 'Sample reset, but browser storage could not be cleared.'); }
   });
   render();
+  selectScene(Math.max(0, sceneAtHash(location.hash)));
 })();
