@@ -105,3 +105,36 @@ h.win.location.hash='#mission';assert(guest.hidden&&!game.hidden);
 h.win.location.hash='#companion-help';assert(guest.hidden&&!game.hidden&&!e['companion-help'].hidden);
 assert.match(playerHtml,/<noscript><p>The mode switch is unavailable without JavaScript/);
 console.log('PASS: Guest default; explicit Game opt-in; retained progress; cleared signals; focus/ARIA state; return; old deep links; help outside both panes; explicit checkpoint save/restore');
+// All browser control profiles operate the same canonical reducer. Direct-access keypad
+// actions are checked separately. This DOM harness is not native emulation or rendering.
+for(const profile of ['dial','slide','keyboard','arcade','standard']){
+ const run=harness('#mission'), e=run.els;
+ e['field-device'].value=profile;
+ for(const [stop,answer] of [[1,1],[2,2],[3,0]]){
+   e['field-stops'].click();
+   for(let i=0;i<stop;i++)e['field-next'].click();
+   e['field-select'].click();
+   assert.equal(e['field-menu-label'].textContent,'Choose an answer',profile);
+   if(['slide','keyboard'].includes(profile)){
+     assert.equal(e['field-number-keys'].hidden,false,profile);
+     e['field-key-'+(answer+1)].click();
+   }else{
+     assert.equal(e['field-number-keys'].hidden,true,profile);
+     for(let i=0;i<answer;i++)e['field-next'].click();
+     e['field-select'].click();
+   }
+   assert.equal(e['demo-tokens'].textContent,stop,profile);
+ }
+ assert.equal(e['device-shell'].dataset.profile,profile);
+ e['demo-social'].click(); e['mode-guest-control'].click();
+ assert.equal(e['demo-social'].attrs['aria-pressed'],'false');
+ e['field-select'].click();
+ assert.equal(e['demo-tokens'].textContent,3);
+ e['mode-game-control'].click();e['demo-exit'].click();
+ assert.equal(e['demo-tokens'].textContent,0);
+}
+const bad=harness('#mission'), b=bad.els;
+b['field-stops'].click();b['field-next'].click();b['field-select'].click();
+b['field-select'].click();assert.equal(b['demo-tokens'].textContent,0);
+b['field-next'].click();b['field-select'].click();assert.equal(b['demo-tokens'].textContent,1);
+console.log('PASS: five field control styles, direct numbered replies, wrong-answer recovery, shared stamps, guest suppression and clear');
