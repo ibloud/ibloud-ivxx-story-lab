@@ -60,7 +60,7 @@
     set('receipt-package', r.pkg === null ? 'Not chosen' : money(r.pkg));
     set('receipt-fare', r.fare === null ? (state.fare === 'unknown' ? 'Unpriced route' : 'Not chosen') : money(r.fare) + ' (free ride window)');
     set('receipt-savings', money(r.saving));
-    if(el('return-result')) set('return-result',state.fare==='unknown'?'No savings estimated for this route. Check your transport price before leaving.':r.saving===null?'Choose your usual ride to see what you could save.':r.saving===0?'Your ride was already covered. No extra saving counted.':'You could keep '+money(r.saving)+' with a free RTC ride during the offer window.');
+    if(el('return-result')) set('return-result',state.fare==='unknown'?'No fare comparison for this route. Check your transport price before leaving.':r.saving===null?'Choose a sample fare to compare return costs.':r.saving===0?'Your sample ride was already covered. No fare difference.':'Sample fare difference: '+money(r.saving)+' during the free-fare window. Choose a route that suits your access and timing.');
     set('receipt-total', money(r.total));
     set('receipt-memory', (state.intro === 'accepted' ? 'Sample introduction recorded. ' : 'No introduction required. ') + (state.photo ? 'Sample photo request pending. ' : 'No photo requested. ') + (state.concierge ? 'Sample help request pending. ' : '') + 'No actual purchase or staff message.');
   }
