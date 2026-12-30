@@ -1,0 +1,19 @@
+# Equipment image credits — December 30, 2026
+
+Photographs are editorial references, not product endorsement or licensing of trade dress, brands or firmware. Source display-size renditions downloaded from Wikimedia Commons (no local creative edits). Each file retains its own license; the original concept art is separate. Verify license and version before further use.
+
+- `7280.jpg`: Nokia 7280, 2005 photograph — Pål Berge, [Nokia 7280.jpg](https://commons.wikimedia.org/wiki/File:Nokia_7280.jpg), [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/). Wikimedia display rendition; no additional crop or retouch.
+- `8110.jpg`: Nokia 8110 NHE-6BX — Mustaraamattu, [Nokia 8110 NHE-6BX.jpg](https://commons.wikimedia.org/wiki/File:Nokia_8110_NHE-6BX.jpg), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). Wikimedia display rendition; no additional crop or retouch.
+- `9110.jpg`: Nokia 9110 Communicator — Oldmobil, [Nokia-9110-2.jpg](https://commons.wikimedia.org/wiki/File:Nokia-9110-2.jpg), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). Wikimedia display rendition; no additional crop or retouch.
+- `n900.jpg`: Nokia N900 — Georgy90; colour balance by Ubcule, [Nokia N900.JPG](https://commons.wikimedia.org/wiki/File:Nokia_N900.JPG), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). Wikimedia display rendition; no additional crop or retouch.
+- `3300-family.png`: Related Nokia 3300 shown; the proposed 3300b has a different keyboard. — Neverender 899, [Nokia3300.png](https://commons.wikimedia.org/wiki/File:Nokia3300.png), [Public domain](https://creativecommons.org/publicdomain/mark/1.0/). Wikimedia display rendition; no additional crop or retouch.
+- `ngage.jpg`: Nokia N-Gage (original 2003 model) — Evan-Amos / Vanamo Media, [Nokia-NGage-Front-Flat.jpg](https://commons.wikimedia.org/wiki/File:Nokia-NGage-Front-Flat.jpg), [Public domain](https://creativecommons.org/publicdomain/mark/1.0/). Wikimedia display rendition; no additional crop or retouch.
+- `5210.jpg`: Nokia 5210 with removable case — Alaa Souqi (Aladdin80), [Nokia 5210.jpg](https://commons.wikimedia.org/wiki/File:Nokia_5210.jpg), [Public domain](https://creativecommons.org/publicdomain/mark/1.0/). Wikimedia display rendition; no additional crop or retouch.
+- `sidekick-ii.jpg`: Sidekick II, photographed 2006 — Mediaguru, [SidekickII.jpg](https://commons.wikimedia.org/wiki/File:SidekickII.jpg), [Public domain](https://creativecommons.org/publicdomain/mark/1.0/). Wikimedia display rendition; no additional crop or retouch.
+- `pinephone.jpg`: PinePhone running Ubuntu Touch — Avisando, [PinePhone.jpg](https://commons.wikimedia.org/wiki/File:PinePhone.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Wikimedia display rendition; no additional crop or retouch.
+- `fairphone-5.png`: Fairphone 5 (repair reference, not Gen 6+) — Fairphone, [Fairphone 5.png](https://commons.wikimedia.org/wiki/File:Fairphone_5.png), [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/). Wikimedia display rendition; no additional crop or retouch.
+- `islander.jpg`: Margaritaville at Sea Islander, photographed November 27, 2024 — Bassfish22; crop by HenSti, [Margaritaville at Sea Islander in November 2024 (cropped).jpg](https://commons.wikimedia.org/wiki/File:Margaritaville_at_Sea_Islander_in_November_2024_%28cropped%29.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Wikimedia display rendition; no additional crop or retouch.
+
+- `by-land-sand-sea.webp`: original AI-assisted fictional event concept, creative direction Dominique Devereaux, generated December 30, 2026. WebP compression and resize only; no actual event, ship, person, or product representation. Candidate art awaiting owner review.
+
+- Nokia 810 and HMD Fusion: source galleries linked, no republishing rights confirmed. Related 3300 photo is explicitly labeled a different keyboard/model from the 3300b.

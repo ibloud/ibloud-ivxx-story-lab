@@ -713,3 +713,16 @@ body:not(.gerry-pitch) .deck-heading .deck-reference h2 { font-size:clamp(1.45re
 .gerry-player .route-icon {display:block;inline-size:7rem;max-inline-size:100%;block-size:auto;margin-block:0 .8rem;color:var(--gerry-gold);}
 @media(max-width:55rem){.gerry-player #land-sand-sea .equipment-cards{grid-template-columns:minmax(0,1fr);}}
 @media(min-width:70rem){.gerry-player #land-sand-sea .equipment-cards{grid-template-columns:repeat(3,minmax(0,1fr));}}
+/* Field equipment image evidence and original proposal; keep source photo aspect ratios. */
+.gerry-player .equipment-proposal {margin:1.2rem 0;min-inline-size:0;}
+.gerry-player .equipment-proposal img {display:block;width:100%;height:auto;border-radius:.85rem;}
+.gerry-player .equipment-proposal figcaption {font-size:1rem;}
+.gerry-player .equipment-photo,.gerry-player .equipment-ship {margin:.7rem 0 1rem;min-inline-size:0;}
+.gerry-player .equipment-photo img {display:block;width:100%;height:auto;max-block-size:14rem;object-fit:contain;background:var(--bg);border-radius:.5rem;}
+.gerry-player .equipment-photo figcaption,.gerry-player .equipment-ship figcaption {font-size:1rem;line-height:1.5;overflow-wrap:anywhere;}
+.gerry-player .equipment-ship img {display:block;width:100%;height:auto;border-radius:.6rem;}
+.gerry-player .sea-evidence {margin:1.5rem 0;padding:1rem;border:1px solid var(--line);border-radius:.85rem;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem;align-items:start;}
+.gerry-player .sea-evidence>* {min-inline-size:0;}
+.gerry-player .equipment-design-legend {margin:1rem 0;}
+.gerry-player .equipment-design-legend svg {display:block;max-inline-size:20rem;width:100%;height:auto;color:var(--gerry-gold);}
+@media(max-width:55rem){.gerry-player .sea-evidence{grid-template-columns:minmax(0,1fr);}.gerry-player .equipment-photo img{max-block-size:16rem;}}
