@@ -66,3 +66,6 @@ The case-file page's existing city picker becomes the fictional hotel concierge 
 
 ### Field terminal presentation — 30 December 2026
 The pitch hero uses an actual browser capture of the original rotary-inspired terminal after an accepted fictional key-stamp answer; the next selection is Listening room. The capture is original Loptr Lab UI, not a physical handset, a Nokia emulator, or a generated screen. The credited GerryLand Hotel jacket reference remains on the original game entrance and in the brand history.
+
+### Living pop-up dev studio — proposed event format
+A free pre-hackathon browser mission or optional concurrent public track leads into a two-hour event: 15 min play, 15 min triage, 60 min stable consumer floor and isolated maker track, 20 min independent comparison, 10 min evidence and handoff. No uncontrolled release, private data, mandatory networking or free specialist labor. Use the existing game, consented playtest methodology and owning work orders; not a new marketplace or game engine. The Novo is a proposed destination after local Vegas pilot evidence, not a booking.
