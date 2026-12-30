@@ -737,3 +737,28 @@ body:not(.gerry-pitch) .deck-heading .deck-reference h2 { font-size:clamp(1.45re
 .gerry-adventure #mission #field-input,.gerry-adventure #mission .mission-live-status {min-inline-size:0;margin:0;}
 .gerry-adventure .player-related-row {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:clamp(1rem,2vw,1.5rem);margin-block:1.25rem;border-block-start:1px solid var(--line);padding-block:1.25rem;align-items:start;}
 .gerry-adventure .player-related-row .related-experience {margin:0;padding:0;border:0;min-inline-size:0;}
+
+/* GerryLand pitch only: compact story-first flow and expandable reviewer desk. */
+.gerry-overview #pitch-entry {align-items:start;gap:clamp(1rem,4vw,2rem);padding-block:clamp(1rem,2vw,1.5rem);}
+.gerry-overview #pitch-entry .gerry-archive-photo img {max-block-size:24rem;}
+.gerry-overview #pitch-entry figure {max-inline-size:22rem;}
+.gerry-overview .pitch-primary {margin-block:1rem;padding:clamp(1rem,3vw,1.75rem);}
+.gerry-overview .pitch-primary h2 {margin-block:.25rem .55rem;}
+.gerry-overview .pitch-primary .cards {margin-block:.5rem;}
+.gerry-overview #choose-your-role {container-type:inline-size;}
+.gerry-overview #choose-your-role .cards {grid-template-columns:minmax(0,1fr);}
+.gerry-overview #choose-your-role .cards article {display:flex;flex-direction:column;align-items:start;}
+.gerry-overview #choose-your-role .cards article a {margin-block-start:auto;}
+@container (min-width:54rem) {.gerry-overview #choose-your-role .cards {grid-template-columns:repeat(3,minmax(0,1fr));}}
+.gerry-overview :is(.pitch-pair,.pitch-strip) {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,23rem),1fr));gap:clamp(.75rem,2vw,1.25rem);align-items:start;}
+.gerry-overview .pitch-strip {border-block:1px solid var(--line);padding-block:1rem;margin-block:.5rem 1rem;}
+.gerry-overview .pitch-strip p {margin:.25rem 0 0;}
+.gerry-overview .pitch-pair article {padding:1rem;background:var(--gerry-quiet);border:1px solid var(--line);border-radius:.75rem;min-inline-size:0;}
+.gerry-overview #living-pop-up .pitch-pair {align-items:stretch;}
+.gerry-overview .pitch-sequence {margin-block:1rem;border-inline-start:.25rem solid var(--bellboy-red);padding:.6rem .8rem;background:var(--gerry-quiet);}
+.gerry-overview .pitch-detail {border-block-start:1px solid var(--line);padding:0;margin:0;scroll-margin-top:1rem;}
+.gerry-overview .pitch-detail>summary {display:list-item;cursor:pointer;min-block-size:3rem;padding:.85rem .35rem;font-weight:700;color:var(--ink);}
+.gerry-overview .pitch-detail[open]>summary {color:var(--bellboy-red);}
+.gerry-overview .pitch-detail>.panel {margin:.25rem 0 1rem;border:0;border-radius:0;padding:0;background:transparent;}
+.gerry-overview .pitch-detail-body {padding:.5rem 0 1rem;}
+.gerry-overview .pitch-detail>summary:focus-visible {outline:3px solid var(--bellboy-red);outline-offset:3px;}
