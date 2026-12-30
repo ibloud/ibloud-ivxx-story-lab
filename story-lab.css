@@ -730,3 +730,8 @@ body:not(.gerry-pitch) .deck-heading .deck-reference h2 { font-size:clamp(1.45re
 .gerry-player .equipment-design-legend {margin:1rem 0;}
 .gerry-player .equipment-design-legend svg {display:block;max-inline-size:20rem;width:100%;height:auto;color:var(--gerry-gold);}
 @media(max-width:55rem){.gerry-player .sea-evidence{grid-template-columns:minmax(0,1fr);}.gerry-player .equipment-photo img{max-block-size:16rem;}}
+
+/* GerryLand entry: show the credited archive visual, never a recreated wordmark. */
+.gerry-pitch #pitch-entry {align-items:start;padding-block:clamp(1rem,3vw,2rem);}
+.gerry-pitch #pitch-entry .gerry-archive-photo {width:min(100%,25rem);justify-self:center;}
+.gerry-pitch #pitch-entry .gerry-archive-photo img {max-block-size:32rem;object-fit:contain;}
