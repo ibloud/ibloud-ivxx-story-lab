@@ -47,6 +47,58 @@ if(typeof module!=='undefined')module.exports={initial,reduce,checkpoint,restore
 if(!root||!root.document||!root.document.getElementById('manual-game'))return;
 const $=id=>root.document.getElementById(id);let state=initial();
 const stops=[...root.document.querySelectorAll('[data-zone]')];const player=!!$('demo-social');
+const terminal=$('field-input'), device=$('field-device');
+const terminalEnabled=!!(terminal&&device&&$('field-select'));
+let menu='stops', index=0, lastZone=null;
+const stopKeys=Object.keys(zones);
+const profiles={
+ dial:{hint:'Rotary-inspired: cycle through one item at a time, then select.',prev:'Turn back',next:'Turn forward',select:'Press select'},
+ slide:{hint:'Slide-phone-inspired: browse the short dispatch list and confirm with a key.',prev:'Previous',next:'Next',select:'Confirm'},
+ keyboard:{hint:'Communicator-inspired: review the message and select a listed response.',prev:'Previous',next:'Next',select:'Enter'},
+ arcade:{hint:'Game-deck-inspired: use the directional buttons and confirm.',prev:'Left',next:'Right',select:'Confirm'},
+ standard:{hint:'Plain-language buttons. The full clue route is always available.',prev:'Previous',next:'Next',select:'Select'}
+};
+function fieldItems(){return menu==='answers'&&zones[state.zone]?.quest?zones[state.zone].choices:stopKeys.map(k=>zones[k].label)}
+function fieldRender(){
+ if(!terminalEnabled)return;
+ const z=zones[state.zone];
+ if(lastZone!==state.zone){lastZone=state.zone;menu=z?.quest&&!state.collected.includes(state.zone)?'answers':'stops';index=0;}
+ if(!state.active||state.paused||!z?.quest||state.collected.includes(state.zone)) {if(menu!=='stops'){menu='stops';index=0;}}
+ const items=fieldItems(); index=(index+items.length)%items.length;
+ const profile=Object.prototype.hasOwnProperty.call(profiles,device.value)?device.value:'dial';
+ $('device-shell').dataset.profile=profile;
+ $('field-style').textContent=profiles[profile].hint+' This is a browser simulation, not original firmware.';
+ $('field-prev').textContent=profiles[profile].prev;
+ $('field-next').textContent=profiles[profile].next;
+ $('field-select').textContent=profiles[profile].select;
+ if($('field-number-keys'))$('field-number-keys').hidden=!(menu==='answers'&&['keyboard','slide'].includes(profile));
+ $('field-menu-label').textContent=menu==='answers'?'Choose an answer':'Choose a stop';
+ $('field-selection').textContent=(index+1)+' of '+items.length+' · '+items[index];
+ $('field-prompt').textContent=menu==='answers'?z.message+' '+z.riddle:'Choose a stop or return to your existing route.';
+}
+if(terminalEnabled){
+ terminal.hidden=false;
+ device.addEventListener('change',fieldRender);
+ for(let n=1;n<=3;n++){
+   const key=$('field-key-'+n);
+   if(key)key.addEventListener('click',()=>{if(menu==='answers'&&['keyboard','slide'].includes(device.value)){index=n-1;dispatch('answer',index);}});
+ }
+ $('field-prev').addEventListener('click',()=>{index--;fieldRender();});
+ $('field-next').addEventListener('click',()=>{index++;fieldRender();});
+ $('field-stops').addEventListener('click',()=>{menu='stops';index=0;fieldRender();});
+ $('field-select').addEventListener('click',()=>{
+   if(mode!=='game')return;
+   if(menu==='answers'){
+     dispatch('answer',index);
+   }else{
+     const key=stopKeys[index];
+     selectZone(key);
+     menu=zones[key].quest&&!state.collected.includes(key)?'answers':'stops';
+     index=0;fieldRender();
+   }
+ });
+}
+
 const guestPane=$('guest-mode'), gamePane=$('original-game'), modeStatus=$('companion-mode-status');
 const modeLinks=[...root.document.querySelectorAll('[data-companion-mode]')];
 const switchEnabled=!!(guestPane&&gamePane&&modeStatus&&$('mode-guest-control')&&$('mode-game-control'));
@@ -113,6 +165,7 @@ function render(){
    $('demo-social').textContent=state.social?'Disable simulated ally signal':'Enable simulated ally signal';
    $('social-status').textContent=state.social?'On · synthetic count only; no information is shared.':'Off · no player presence is shared.';
  }
+ fieldRender();
 }
 function dispatch(e,arg){if(switchEnabled&&mode!=='game')return;state=reduce(state,e,arg);render();}
 function selectZone(key){

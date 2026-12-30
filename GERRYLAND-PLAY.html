@@ -5,7 +5,7 @@
 <meta name="description" content="Try one PIXIE companion for Las Vegas guest services and optional GerryLand game mode. An accessible browser proof, with no account or live integrations.">
 <title>PIXIE City Companion | GerryLand After Hours</title>
 <link rel="canonical" href="https://mreazy.loptrlab.com/GERRYLAND-PLAY.html">
-<link rel="stylesheet" href="story-lab.css?v=17">
+<link rel="stylesheet" href="story-lab.css?v=18">
 
 <meta property="og:title" content="PIXIE City Companion | GerryLand After Hours">
 <meta property="og:description" content="Try one PIXIE companion for Las Vegas guest services and optional GerryLand game mode. An accessible browser proof, with no account or live integrations.">
@@ -43,7 +43,7 @@
 </section>
 <section id="original-game" class="experience-mode" aria-labelledby="original-title">
 <div class="panel"><p class="eyebrow">GAME MODE · OPTIONAL FICTION</p><h2 id="original-title" tabindex="-1">The Lost Guest Pass</h2><p>Your room key is missing. Three city stops hold the stamps that will get you home. Pause whenever you like; Guest Mode retains earned stamps in this tab and switches the fictional challenge and ally signal off.</p><p><a class="button" href="#route">Choose your next stop</a> <a class="secondary" href="#guest-mode" data-companion-mode="guest">Pause and return to Guest Mode</a></p></div>
-<nav class="player-jump" aria-label="Original adventure sections"><a href="#route">1. Explore</a><a href="#mission">2. Mission status</a><a href="#contacts">3. Contacts</a><a href="#options">4. Save your pass</a></nav>
+<nav class="player-jump" aria-label="Original adventure sections"><a href="#route">1. Explore</a><a href="#mission">2. Mission status</a><a href="#contacts">3. Contacts</a><a href="#options">4. Save your pass</a><a href="GERRYLAND-EQUIPMENT.html#collection">Field equipment</a></nav>
 <p id="player-readiness" class="status" role="status">Open a city stop, read the clue and choose your answer.</p><p class="player-note"><strong>Simulated city.</strong> No location permission, live participants or background alerts.</p>
 <noscript><p>All clues work without JavaScript. Count your three correct answers yourself; progress saving and simulated signals are unavailable.</p></noscript>
 <div class="player-grid">
@@ -71,7 +71,32 @@
 </section>
 <section class="panel" id="mission">
 <p class="eyebrow">YOUR GUEST PASS</p><h2>Mission status</h2><p id="mission-objective">Recover three stamps to unlock your pass. Visit the three clue stops in any order, or start at the arrival gate to orient yourself.</p>
-<div class="phone-demo player-hud">
+<div class="phone-demo player-hud" id="device-shell" data-profile="dial">
+<div id="field-input" hidden>
+<p class="eyebrow">FIELD TERMINAL · BROWSER SIMULATION</p>
+<label for="field-device">Choose a control style</label>
+<select id="field-device">
+<option value="dial">Rotary · 7280 / 810</option>
+<option value="slide">Keypad · 8110 / 5210</option>
+<option value="keyboard">Keyboard · 9110 / N900</option>
+<option value="arcade">Arcade · N-Gage</option>
+<option value="standard">Standard controls</option>
+</select>
+<p id="field-style" class="muted">Inspired by legacy controls, not original firmware or an exact physical replica.</p>
+<div class="field-handset"><p class="field-engraving">FIELD TERMINAL</p><div class="device-display">
+<p class="eyebrow" id="field-menu-label">Select a stop</p>
+<p id="field-selection" role="status" aria-live="polite" aria-atomic="true">01 · Arrival gate</p>
+<p id="field-prompt"></p>
+</div>
+<div class="field-keys" aria-label="Field terminal controls">
+<button id="field-prev" class="secondary" type="button">Previous</button><button id="field-next" class="secondary" type="button">Next</button><button id="field-select" type="button">Select</button><button id="field-stops" type="button" class="secondary">Stops</button>
+</div>
+<div id="field-number-keys" class="field-number-keys" hidden aria-label="Direct answer keys">
+<button type="button" id="field-key-1" class="secondary" aria-label="Choose answer 1">1</button><button type="button" id="field-key-2" class="secondary" aria-label="Choose answer 2">2</button><button type="button" id="field-key-3" class="secondary" aria-label="Choose answer 3">3</button>
+</div></div>
+<p class="muted">Use these buttons or the plain-language clues. Both use the same pass and stamps. No real SMS, radio or location.</p>
+<a class="secondary" href="GERRYLAND-EQUIPMENT.html#collection">Explore character equipment</a>
+</div>
 <div class="demo-chip" id="demo-state">OFFLINE · JOIN WHEN READY</div>
 <h3 id="demo-title" tabindex="-1">Welcome, traveler.</h3>
 <p id="demo-alert" role="status" aria-live="polite" aria-atomic="true">Open a city stop to begin. All characters and team activity are synthetic.</p>
@@ -108,6 +133,6 @@
 <aside class="related-experience" id="birthday-bash" aria-label="Separate professional test"><h2>Planning an event?</h2><p>Our New Year’s Eve business test now has its own page.</p><a class="secondary" href="GERRYLAND-NYE.html#birthday-bash">Try the NYE business comparison</a> <a class="secondary" id="tryp-savings-title" href="GERRYLAND-NYE.html#tryp-savings-title">See the savings example</a></aside>
 <p class="muted">Original Loptr Lab fiction and interaction design. No artist, venue, network or sponsor endorsement; no real-world game has been activated. <a href="assets/gerryland/dev-handoff.txt">Read the developer handoff</a>.</p>
 </main><footer><p><a href="./#explore-lab">All Story Lab experiences</a> · <a href="GERRYLAND-PITCH.html">GerryLand pitch</a> · <a href="ENDLESS-SUMMER.html">Roadbook</a> · <a href="mailto:questions@loptrlab.com">Contact Loptr Lab</a></p><p>We Build In Public · Original creative direction Dominique Devereaux · AI-assisted prototype.</p></footer>
-<script src="gerryland-city-demo.js?v=5"></script>
+<script src="gerryland-city-demo.js?v=6"></script>
 <script src="gerryland-experience-selector.js?v=2"></script>
 </body></html>

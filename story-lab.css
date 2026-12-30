@@ -677,3 +677,52 @@ body:not(.gerry-pitch) .deck-heading .deck-reference h2 { font-size:clamp(1.45re
 .story-lab-home .film-trailer summary {min-block-size:3rem;padding-block:.5rem;cursor:pointer;color:var(--accent);text-decoration:underline;}
 @media(max-width:52rem){.story-lab-home .film-hero {grid-template-columns:minmax(0,1fr);}.story-lab-home .film-trailer{justify-self:start;}}
 @media(max-width:30rem){.story-lab-home .film-hero .film-title{font-size:clamp(2rem,8vw,3rem);line-height:1.07;letter-spacing:.012em;overflow-wrap:anywhere;}}
+
+/* Field terminal: original, accessible control studies; no copied handset trade dress. */
+.gerry-player #field-input {margin-block-end:1.1rem;min-inline-size:0;}
+.gerry-player #field-device {display:block;width:100%;min-inline-size:0;max-inline-size:100%;min-block-size:3rem;margin-block:.35rem;border:1px solid var(--line);border-radius:.5rem;background:var(--bg);color:var(--ink);font:inherit;padding:.5rem;}
+.gerry-player #device-shell {border:2px solid var(--gerry-gold);padding:clamp(.65rem,2vw,1.2rem);}
+.gerry-player .device-display {border:2px solid var(--line);border-radius:.65rem;padding:.8rem;margin-block:.75rem;background:var(--bg);color:var(--ink);overflow-wrap:anywhere;}
+.gerry-player #field-selection {font-weight:750;color:var(--ink);}
+.gerry-player .field-keys {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,7.5rem),1fr));gap:.4rem;margin-block:.6rem;}
+.gerry-player .field-keys button {margin:0;min-inline-size:0;justify-content:center;text-align:center;}
+.gerry-player [data-profile="dial"] .field-keys button {border-radius:1.5rem;}
+.gerry-player [data-profile="slide"] .device-display {border-block-end:5px solid var(--gerry-gold);}
+.gerry-player [data-profile="keyboard"] .field-keys button {border-radius:.2rem;}
+.gerry-player [data-profile="arcade"] .field-keys button {border-radius:.85rem;}
+.gerry-player .equipment-cards {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));gap:1rem;}
+.gerry-player .equipment-cards article {border:1px solid var(--line);border-radius:.85rem;padding:1rem;min-inline-size:0;background:var(--gerry-quiet);}
+.gerry-player .equipment-cards h3 {margin-block:.3rem;}
+.gerry-player .equipment-figure {margin:0;max-inline-size:100%;}
+.gerry-player .equipment-figure svg {display:block;width:100%;height:auto;max-inline-size:32rem;color:var(--gerry-gold);margin-inline:auto;}
+.gerry-player .equipment-lede {font-size:1.25rem;line-height:1.7;}
+.gerry-player .equipment-figure figcaption {font-size:1rem;}
+.gerry-player .field-handset {background:var(--gerry-surface);border:3px solid var(--gerry-gold);border-radius:1.7rem;padding:clamp(.5rem,2vw,1rem);box-shadow:inset 0 0 0 3px var(--bg);max-inline-size:27rem;margin:1rem auto;min-inline-size:0;}
+.gerry-player .field-engraving {font-weight:750;text-align:center;color:var(--gerry-gold);font-size:1rem;letter-spacing:.08em;margin:.2rem 0;overflow-wrap:anywhere;}
+.gerry-player [data-profile="dial"] .field-handset {border-radius:2.8rem;max-inline-size:20rem;}
+.gerry-player [data-profile="dial"] .device-display {border-radius:.65rem;box-shadow:inset 0 0 0 2px var(--gerry-gold);}
+.gerry-player [data-profile="dial"] .field-keys {grid-template-columns:repeat(auto-fit,minmax(min(100%,6.5rem),1fr));border:2px solid var(--line);border-radius:1.6rem;padding:.4rem;}
+.gerry-player [data-profile="slide"] .field-handset {border-radius:.9rem;max-inline-size:21rem;}
+.gerry-player [data-profile="slide"] .device-display {margin-bottom:1rem;}
+.gerry-player [data-profile="keyboard"] .field-handset {border-radius:.6rem;}
+.gerry-player [data-profile="arcade"] .field-handset {border-radius:1.8rem;}
+.gerry-player .field-number-keys {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.35rem;margin-block:.5rem;}
+.gerry-player .field-number-keys[hidden] {display:none;}
+.gerry-player .field-number-keys button {margin:0;justify-content:center;padding:.35rem;min-inline-size:0;}
+.gerry-player .equipment-cards {align-items:start;}
+.gerry-player .route-icon {display:block;inline-size:7rem;max-inline-size:100%;block-size:auto;margin-block:0 .8rem;color:var(--gerry-gold);}
+@media(max-width:55rem){.gerry-player #land-sand-sea .equipment-cards{grid-template-columns:minmax(0,1fr);}}
+@media(min-width:70rem){.gerry-player #land-sand-sea .equipment-cards{grid-template-columns:repeat(3,minmax(0,1fr));}}
+/* Field equipment image evidence and original proposal; keep source photo aspect ratios. */
+.gerry-player .equipment-proposal {margin:1.2rem 0;min-inline-size:0;}
+.gerry-player .equipment-proposal img {display:block;width:100%;height:auto;border-radius:.85rem;}
+.gerry-player .equipment-proposal figcaption {font-size:1rem;}
+.gerry-player .equipment-photo,.gerry-player .equipment-ship {margin:.7rem 0 1rem;min-inline-size:0;}
+.gerry-player .equipment-photo img {display:block;width:100%;height:auto;max-block-size:14rem;object-fit:contain;background:var(--bg);border-radius:.5rem;}
+.gerry-player .equipment-photo figcaption,.gerry-player .equipment-ship figcaption {font-size:1rem;line-height:1.5;overflow-wrap:anywhere;}
+.gerry-player .equipment-ship img {display:block;width:100%;height:auto;border-radius:.6rem;}
+.gerry-player .sea-evidence {margin:1.5rem 0;padding:1rem;border:1px solid var(--line);border-radius:.85rem;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem;align-items:start;}
+.gerry-player .sea-evidence>* {min-inline-size:0;}
+.gerry-player .equipment-design-legend {margin:1rem 0;}
+.gerry-player .equipment-design-legend svg {display:block;max-inline-size:20rem;width:100%;height:auto;color:var(--gerry-gold);}
+@media(max-width:55rem){.gerry-player .sea-evidence{grid-template-columns:minmax(0,1fr);}.gerry-player .equipment-photo img{max-block-size:16rem;}}
