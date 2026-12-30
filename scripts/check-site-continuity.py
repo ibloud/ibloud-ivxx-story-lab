@@ -131,3 +131,28 @@ assert 'Sitemap: '+ORIGIN+'/sitemap.xml' in (ROOT/'robots.txt').read_text()
 home_refs=set(route_pages[ROOT/'index.html'].refs)
 assert {'GERRYLAND-PLAY.html#guest-mode','GERRYLAND-PLAY.html#original-game','GERRYLAND-CASES.html#dispatch','GERRYLAND-NYE.html#birthday-bash','GERRYLAND-PHUCK-PITCH.html','GERRYLAND-PITCH.html','jupiter-lenormand.html','g-eazy-solo-oracle.html','gemini-shadow-oracle.html'} <= home_refs
 print('PASS authored routes, local assets/fragments, metadata, sitemap and audience entry points')
+
+# Equipment PNGs can exist at valid URLs yet fail to decode when corrupt.
+# Check the PNG signature, complete chunks, CRCs and terminator without new dependencies.
+import struct
+import zlib
+
+for path in sorted((ROOT / 'assets/gerryland/equipment').glob('*.png')):
+    data = path.read_bytes()
+    assert data.startswith(b'\x89PNG\r\n\x1a\n'), (path, 'invalid PNG signature')
+    pos = 8
+    ended = False
+    while pos < len(data):
+        assert pos + 12 <= len(data), (path, 'truncated PNG chunk')
+        length, kind = struct.unpack_from('>I4s', data, pos)
+        end = pos + 12 + length
+        assert end <= len(data), (path, 'truncated PNG chunk data', kind)
+        expected, = struct.unpack_from('>I', data, end - 4)
+        assert zlib.crc32(data[pos+4:end-4]) == expected, (path, 'bad PNG chunk CRC', kind)
+        pos = end
+        if kind == b'IEND':
+            assert length == 0 and pos == len(data), (path, 'invalid PNG terminator')
+            ended = True
+            break
+    assert ended, (path, 'missing PNG terminator')
+    print('PASS equipment PNG integrity', path.name)
