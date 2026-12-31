@@ -5,7 +5,7 @@
 <meta name="description" content="Try one PIXIE companion for Las Vegas guest services and optional GerryLand game mode. An accessible browser proof, with no account or live integrations.">
 <title>PIXIE City Companion | GerryLand After Hours</title>
 <link rel="canonical" href="https://mreazy.loptrlab.com/GERRYLAND-PLAY.html">
-<link rel="stylesheet" href="story-lab.css?v=24">
+<link rel="stylesheet" href="story-lab.css?v=25">
 
 <meta property="og:title" content="PIXIE City Companion | GerryLand After Hours">
 <meta property="og:description" content="Try one PIXIE companion for Las Vegas guest services and optional GerryLand game mode. An accessible browser proof, with no account or live integrations.">
@@ -43,6 +43,14 @@
 </section>
 <section id="original-game" class="experience-mode" aria-labelledby="original-title">
 <div class="panel"><p class="eyebrow">GAME MODE · OPTIONAL FICTION</p><h2 id="original-title" tabindex="-1">The Lost Guest Pass</h2><p id="case-intro">Your room key is missing. Three city stops hold the stamps that will get you home. Pause whenever you like; Guest Mode retains earned stamps in this tab and switches the fictional challenge and ally signal off.</p><p><a class="button" href="#mission">Play on the virtual handset</a> <a class="secondary" href="#route">Plain-language clues</a> <a class="secondary" href="#guest-mode" data-companion-mode="guest">Pause and return to Guest Mode</a></p></div>
+<section class="panel" id="ghost-in-machine" aria-labelledby="ghost-heading">
+<p class="eyebrow">NEW CASE · THE ABANDONED ALPHA</p><div class="player-related-row ghost-feature"><div>
+<h2 id="ghost-heading" tabindex="-1">Ghost in the Machine</h2>
+<p>Meet the Bellhop. He has all of Phuck’s confidence and half his competence. The old concierge alpha was left running after the hotel closed its virtual doors. Now he’s the ghost in the machine, replaying the glamour of his last shift.</p>
+<p>PIXIE recognizes a false signal on the flip side of the city. Help her separate the record from the reflection, recover three stamps and choose the open exit. You can leave at any moment; you don’t owe anyone your story.</p>
+<div class="choices"><button type="button" id="start-ghost-case" hidden>Play ghost case</button><a class="secondary" href="#ghost-roadbook">Five-city story</a></div><p class="muted">Starting this case replaces only your active unsaved route. Existing saved passes remain available; the original three cases are unchanged.</p>
+</div><figure class="gerry-archive-photo"><a href="assets/gerryland/bellhop-character-sheet.webp"><img src="assets/gerryland/bellhop-character-sheet.webp" width="1536" height="1024" alt="Original lanky black-and-white Bellhop in a tailored hotel uniform, red glasses, bow tie and taped headset; front, side, back, playful key pose and three expressions." loading="lazy"></a><figcaption>The Bellhop · original parody concept, approved visual direction by Dominique Devereaux; AI-assisted illustration. View full character sheet. Not an official artist mascot.</figcaption></figure></div>
+</section>
 <nav class="player-jump" aria-label="Original adventure sections"><a href="#mission">1. Virtual handset</a><a href="#route">2. Explore</a><a href="#contacts">3. Contacts</a><a href="#options">4. Save your pass</a><a href="GERRYLAND-EQUIPMENT.html#collection">Field equipment</a></nav>
 <p id="player-readiness" class="status" role="status">Choose a virtual handset or use the plain-language route. Read the clue and choose your answer.</p><p class="player-note"><strong>Simulated city.</strong> No location permission, live participants or background alerts.</p>
 <noscript><p>All clues work without JavaScript. Count your three correct answers yourself; progress saving and simulated signals are unavailable.</p></noscript>
@@ -52,7 +60,7 @@
 <div class="phone-demo player-hud" id="device-shell" data-profile="dial">
 <div id="field-input" hidden>
 <p class="eyebrow">VIRTUAL EXPERIENCE · CHOOSE YOUR EQUIPMENT</p>
-<div class="field-case-picker"><label for="field-case">Choose a case</label><select id="field-case"><option value="lost-pass">The Lost Guest Pass</option><option value="silver-signal">The Silver Signal</option><option value="midnight-ledger">The Midnight Ledger</option></select><button id="start-case" type="button">Start selected case</button><p class="muted">Starting a case clears the active unsaved pass; explicitly saved passes stay yours. Each case has different clues and correct answers.</p></div>
+<div class="field-case-picker"><label for="field-case">Choose a case</label><select id="field-case"><option value="lost-pass">The Lost Guest Pass</option><option value="silver-signal">The Silver Signal</option><option value="midnight-ledger">The Midnight Ledger</option><option value="ghost-machine">Ghost in the Machine</option></select><button id="start-case" type="button">Start selected case</button><p class="muted">Starting a case clears the active unsaved pass; explicitly saved passes stay yours. Each case has different clues and correct answers.</p></div>
 <label for="field-device">Choose a handset control style</label>
 <select id="field-device">
 <option value="dial">Rotary · 7280 / 7380 / 810</option>
@@ -91,21 +99,21 @@
 <section class="panel" id="route">
 <p class="eyebrow">CITY GRID · MANUAL CHECK-IN</p><h2 id="route-title" tabindex="-1">Choose your next stop</h2><p>Open a stop to see its clue. Choose an answer; collect three stamps to restore your pass.</p>
 <div id="manual-game" class="player-route">
-<details data-zone="gate"><summary><strong>01 · Arrival gate</strong></summary><p>PIXIE found an empty key sleeve at check-in. Three stops hold the stamps that restore your guest pass.</p></details>
-<details data-zone="market"><summary><strong>02 · Fremont East</strong> <span class="stamp-label"></span></summary><div class="player-clue"><p>A shopkeeper's note: take the object that opens a guest room, not a symbol of power.</p><h3>Which object opens your room?</h3>
+<details data-zone="gate"><summary><strong data-stop-name>01 · Arrival gate</strong></summary><p data-stop-intro>PIXIE found an empty key sleeve at check-in. Three stops hold the stamps that restore your guest pass.</p></details>
+<details data-zone="market"><summary><strong data-stop-name>02 · Fremont East</strong> <span class="stamp-label"></span></summary><div class="player-clue"><p>A shopkeeper's note: take the object that opens a guest room, not a symbol of power.</p><h3>Which object opens your room?</h3>
 <details data-answer="0"><summary>A red crown</summary><p>Not quite. A crown is a symbol of authority.</p></details>
 <details data-answer="1"><summary>A gold key</summary><p><strong>Correct. Key stamp earned.</strong></p></details>
 <details data-answer="2"><summary>A purple triangle</summary><p>Not quite. Look for the object that opens a lock.</p></details></div></details>
-<details data-zone="museum"><summary><strong>03 · Neon history stop</strong> <span class="stamp-label"></span></summary><div class="player-clue"><p>The museum keeper hands you a note: Night. Echo. Open. North. Read the first letter of each word.</p><h3>What word restores the sign?</h3>
+<details data-zone="museum"><summary><strong data-stop-name>03 · Neon history stop</strong> <span class="stamp-label"></span></summary><div class="player-clue"><p>The museum keeper hands you a note: Night. Echo. Open. North. Read the first letter of each word.</p><h3>What word restores the sign?</h3>
 <details data-answer="0"><summary>NORTH</summary><p>Not quite. Take one letter per word.</p></details>
 <details data-answer="1"><summary>OPEN</summary><p>Not quite. The first letter is N.</p></details>
 <details data-answer="2"><summary>NEON</summary><p><strong>Correct. Neon stamp earned.</strong></p></details></div></details>
-<details data-zone="lounge"><summary><strong>04 · Listening room</strong> <span class="stamp-label"></span></summary><div class="player-clue"><p>The host tells you to accept only the invitation you expected from a person you already agreed to contact.</p><h3>Which message belongs in your pass?</h3>
+<details data-zone="lounge"><summary><strong data-stop-name>04 · Listening room</strong> <span class="stamp-label"></span></summary><div class="player-clue"><p>The host tells you to accept only the invitation you expected from a person you already agreed to contact.</p><h3>Which message belongs in your pass?</h3>
 <details data-answer="0"><summary>A confirmed private invitation</summary><p><strong>Correct. Invitation stamp earned.</strong></p></details>
 <details data-answer="1"><summary>A public rumor</summary><p>Not quite. That is not an invitation.</p></details>
 <details data-answer="2"><summary>An unknown sender’s offer</summary><p>Not quite. That is not your trusted contact.</p></details></div></details>
-<details data-zone="sanctuary"><summary><strong>05 · Staffed sanctuary</strong></summary><p>Pause the challenge, rest and recharge. Opening another city stop resumes the fictional adventure. Never rely on a game for real-world safety.</p></details>
-<details id="demo-finish"><summary>Collected all three stamps? Reveal the ending.</summary><p><strong>Guest pass restored.</strong> The next chapter is yours to choose.</p></details>
+<details data-zone="sanctuary"><summary><strong data-stop-name>05 · Staffed sanctuary</strong></summary><p>Pause the challenge, rest and recharge. Opening another city stop resumes the fictional adventure. Never rely on a game for real-world safety.</p></details>
+<details id="demo-finish"><summary>Collected all three stamps? Reveal the ending.</summary><p><strong>Guest pass restored.</strong> <span id="case-ending">The next chapter is yours to choose.</span></p></details>
 </div>
 <p id="route-progress" role="status" aria-live="polite">Collect the key, neon and invitation stamps. Open each answer to reveal its result.</p>
 <p class="muted">Venue check-in is manual in this alpha. A future pilot may use time-limited host QR codes with equal manual access. Never use the app's fictional status as a physical safety guarantee.</p>
@@ -131,6 +139,17 @@
 </section>
 </div>
 
+<section class="panel" id="ghost-roadbook" aria-labelledby="ghost-roadbook-title">
+<p class="eyebrow">THE ROADBOOK · FICTIONAL EPISODE MAP</p><h2 id="ghost-roadbook-title">Five cities, two sides, one free exit.</h2><p>The new three-stamp browser case is a small playable slice of this proposed larger road trip. These locations are fictional scenes, not real venues or directions. The recordings are optional external research references, not synchronized assets. The game works in silence.</p>
+<div class="equipment-cards">
+<article><h3>01 · Las Vegas / After Hours</h3><p>The Bellhop's key opens the old hotel, not anybody else's life. He puts on his borrowed bravado until PIXIE catches the outdated identity signal.</p><p><strong>Visual reference:</strong> <a href="https://www.youtube.com/watch?v=B-FdrJTaKTs">G-Eazy feat. Latto, Down (official video)</a>. The exaggerated hotel role informs the original comic mascot.</p><a class="secondary" href="#ghost-in-machine">Meet the Bellhop</a></article>
+<article><h3>02 · Los Angeles / The false flame</h3><p>The alpha's glamorous public screen flickers into the empty backstage machine. A bright reflection is not necessarily a trusted message. PIXIE checks the source rather than following the loop.</p><p><strong>Catalogue reference:</strong> <a href="https://www.sonymusic.ca/press_release/g-eazy-releases-new-project-everythings-strange-here-today">Everything’s Strange Here</a>. The label describes a turn toward experimentation; the abandoned alpha is our fiction. <a href="https://www.youtube.com/watch?v=uFuq-8Wf9NE">Bone Marrow</a> is a separate club-energy audio reference, not a diagnostic clue.</p></article>
+<article><h3>03 · New Orleans / The Outsider</h3><p>In an independent studio, the discarded credit sheet survives. Return the maker’s name, not an invented reputation. The spare key becomes a record of contribution.</p><p><strong>Catalogue reference:</strong> <a href="https://g-eazy.bandcamp.com/album/the-outsider">The Outsider</a> (2011). <a href="ENDLESS-SUMMER.html#planner">Plan the optional real-world roadbook</a>.</p></article>
+<article><h3>04 · Bay Area / The other side</h3><p>At the two-faced monolith the original fastback waits. In its reflection, a life PIXIE could have lived disappears if she destroys the shadow. Instead, preserve the machine without surrendering the future. The vampire is our fictional attention loop, not a person.</p><p><strong>Visual research:</strong> <a href="https://www.sonymusic.ca/press_release/g-eazy-announces-december-15th-release-date-for-the-beautiful-damned">The Beautiful &amp; Damned</a> (the documented duality concept); <a href="https://www.youtube.com/watch?v=HCAmAJIdRNI">Missy Elliott, Teary Eyed (official video)</a> as an editorial reference for grief and consequences. We do not recreate harm or copy the footage.</p><a class="secondary" href="https://pixie.loptrlab.com/pixie-character.html#akasha">Meet PIXIE</a></article>
+<article><h3>05 · New York / The Mortis threshold</h3><p>An unfinished fictional archive survives a family loss. The record stops short of an answer; the player preserves the unknown rather than accusing anyone. In the next room, Death’s daughter gives grief space to breathe.</p><a class="secondary" href="https://www.daddyslittlemortis.com/">Enter Daddy’s Little Mortis</a></article>
+<article><h3>Finale · Leaving GerryLand</h3><p>A reversed signal offers a destiny that isn’t hers. The Curator holds its consequences to the light. The Alpha can mend the mirror; she can end her own repeating clock. She says “Wrong number,” steps beyond the focal point and finishes her own story. The dark can remain part of memory without becoming a home.</p><p><a href="ENDLESS-SUMMER.html#close-the-book">Let the Signal Fade</a> · <a href="./#title-track">The Signal Between Us title track</a> · <a href="https://50ways.loptrlab.com/">50 Ways to Leave Another</a> · <a href="https://loptrlab.com/mayhem/">Gods of Mayhem</a></p></article>
+</div><p class="muted"><strong>Fictionalized:</strong> The hotel, alpha, archive, loss, case, shadow and destiny are original story devices. They are not assertions about any living person, family, litigation, diagnosis, private relationship, endorsement or motive. “The Otherside” remains an unverified working reference, not an asserted catalogue track. No music or real-person likeness is imported.</p>
+<p><a class="secondary" href="#ghost-in-machine">Back to the Bellhop</a> <a class="secondary" href="#guest-mode" data-companion-mode="guest">Leave the story</a></p></section>
 <p><a class="secondary" href="#guest-mode" data-companion-mode="guest">Pause and return to Guest Mode</a></p>
 </section>
 <div class="player-related-row" aria-label="Related experiences">
@@ -139,6 +158,6 @@
 </div>
 <p class="muted">Original Loptr Lab fiction and interaction design. No artist, venue, network or sponsor endorsement; no real-world game has been activated. <a href="assets/gerryland/dev-handoff.txt">Read the developer handoff</a>.</p>
 </main><footer><p><a href="./#explore-lab">All Story Lab experiences</a> · <a href="GERRYLAND-PITCH.html">GerryLand pitch</a> · <a href="ENDLESS-SUMMER.html">Roadbook</a> · <a href="mailto:questions@loptrlab.com">Contact Loptr Lab</a></p><p>We Build In Public · Original creative direction Dominique Devereaux · AI-assisted prototype.</p></footer>
-<script src="gerryland-city-demo.js?v=8"></script>
+<script src="gerryland-city-demo.js?v=9"></script>
 <script src="gerryland-experience-selector.js?v=2"></script>
 </body></html>

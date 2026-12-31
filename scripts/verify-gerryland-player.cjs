@@ -140,7 +140,7 @@ b['field-next'].click();b['field-select'].click();assert.equal(b['demo-tokens'].
 console.log('PASS: five field control styles, direct numbered replies, wrong-answer recovery, shared stamps, guest suppression and clear');
 
 
-// Three original case sets, not just the same correct-answer order.
+// Four distinct case sets, including the independent fictional ghost route.
 const {cases,zoneFor}=require('../gerryland-city-demo.js');
 const patterns=[];
 for(const id of Object.keys(cases)){
@@ -157,8 +157,36 @@ for(const id of Object.keys(cases)){
  assert.equal(v.collected.length,3);patterns.push(answers.join(','));
  assert.equal(reduce(v,'new_case','lost-pass').collected.length,0);
 }
-assert.equal(new Set(patterns).size,3);
+assert.equal(new Set(patterns).size,4);
 assert.throws(()=>restore({...checkpoint(reduce(initial(),'join')),caseId:'__proto__'}));
 const legacy=checkpoint(reduce(initial(),'join'));delete legacy.caseId;assert.equal(restore(legacy).caseId,'lost-pass');
 assert.notEqual(cases['silver-signal'].overrides.market.riddle,cases['midnight-ledger'].overrides.market.riddle);
-console.log('PASS: 3 distinct case answer patterns, wrong/duplicate rejection, case-preserving checkpoint, restart and legacy checkpoint');
+console.log('PASS: 4 distinct case answer patterns, wrong/duplicate rejection, case-preserving checkpoint, restart and legacy checkpoint');
+
+// Ghost route is optional; all five handset control profiles use the same case.
+for(const anchor of ['#ghost-in-machine','#ghost-roadbook'])assert.equal(companionModeForHash(anchor),'game');
+assert.match(playerHtml,/value="ghost-machine"/);
+assert.match(playerHtml,/bellhop-character-sheet\.webp/);
+assert.match(playerHtml,/id="ghost-roadbook"/);
+for(const profile of ['dial','slide','keyboard','arcade','standard']){
+ const {els:e,storage}=harness('#ghost-in-machine');
+ e['field-device'].value=profile;
+ e['start-ghost-case'].click();
+ assert.equal(e['field-case-title'].textContent,'Ghost in the Machine');
+ assert.match(e['field-selection'].textContent,/Las Vegas/);
+ for(const [stop,answer] of [[1,2],[2,1],[3,0]]){
+   e['field-stops'].click();
+   for(let n=0;n<stop;n++)e['field-next'].click();
+   e['field-select'].click();
+   assert.equal(e['field-menu-label'].textContent,'Choose an answer');
+   if(['slide','keyboard'].includes(profile))e['field-key-'+(answer+1)].click();
+   else{for(let n=0;n<answer;n++)e['field-next'].click();e['field-select'].click();}
+   assert.equal(e['demo-tokens'].textContent,stop);
+ }
+ assert.match(e['case-ending'].textContent,/exit is still free/);
+ e['demo-local-save'].click();assert.equal(JSON.parse(storage.values().next().value).caseId,'ghost-machine');
+ e['mode-guest-control'].click();assert.equal(e['demo-tokens'].textContent,3);assert.equal(e['demo-social'].attrs['aria-pressed'],'false');
+ e['mode-game-control'].click();e['demo-exit'].click();e['demo-local-restore'].click();assert.equal(e['demo-tokens'].textContent,3);assert.equal(e['field-case-title'].textContent,'Ghost in the Machine');
+ e['field-case'].value='lost-pass';e['start-case'].click();assert.equal(e['demo-tokens'].textContent,0);assert.equal(e['field-case-title'].textContent,'The Lost Guest Pass');assert.equal(e['case-ending'].textContent,'The next chapter is yours to choose.');
+}
+console.log('PASS: Ghost in the Machine across five virtual controls; free exit, local save/restore, original case return and deep links');

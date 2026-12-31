@@ -69,3 +69,58 @@ The pitch hero uses an actual browser capture of the original rotary-inspired te
 
 ### Living pop-up dev studio — proposed event format
 A free pre-hackathon browser mission or optional concurrent public track leads into a two-hour event: 15 min play, 15 min triage, 60 min stable consumer floor and isolated maker track, 20 min independent comparison, 10 min evidence and handoff. No uncontrolled release, private data, mandatory networking or free specialist labor. Use the existing game, consented playtest methodology and owning work orders; not a new marketplace or game engine. The Novo is a proposed destination after local Vegas pilot evidence, not a booking.
+
+### December 31, 2026 — Ghost in the Machine (review candidate)
+
+The original Bellhop character is an abandoned hotel-concierge software alpha,
+not the Artist or a real person. His swagger is deliberately inept Phuck
+cosplay: a taped headset, red glasses, comic expression and polished hotel
+kit. The character is a fictional companion, not an official GerryLand
+merchandise mascot. Owner direction and AI-assisted original turnaround
+sheet are linked from [the new playable case](GERRYLAND-PLAY.html#ghost-in-machine).
+
+The new fourth case uses the existing three-stamp/handset reducer: source,
+credit and exit. The five-city journey remains a proposed production map,
+not five completed game levels or actual travel. Vegas introduces the
+Bellhop, LA tests the false flame, NOLA returns the creator's credit, the Bay
+holds the two-face monolith and fastback reflection, and an optional New York
+side trip leads to Daddy's Little Mortis through an unresolved fictional
+archive of loss. No real court case, death circumstances, diagnosis, or
+relationship is asserted. The vampire is a fictional attention-draining
+loop. PIXIE can see its shadow without equating it with any real performer;
+the user chooses their own next life rather than harming or possessing
+anyone. The fictional false flame and destiny swap concern consent and agency.
+
+The original title-track closing stays locked: she says Wrong number, the
+Alpha can repair his mirror, and she breaks the repeating cycle through her
+own personal watch/threshold. Do not reinterpret Violet's personal watch as
+the Observatory clock or change the existing ending. See the [title track
+handoff](docs/SIGNAL-TITLE-TRACK-HANDOFF.md). The five-city episode map in
+the playable page links to the existing Mortis, PIXIE, Mayhem and 50 Ways
+doors. It neither changes the independent NYE comparison nor the Story Lab
+homepage.
+
+#### Production references (not imported footage or licensed music)
+
+| City / beat | Source | Original visual study |
+| --- | --- | --- |
+| Vegas / the Bellhop | [Down, official video](https://www.youtube.com/watch?v=B-FdrJTaKTs), [2022 hotel campaign](https://bedwintokyo.com/en/blogs/journal/when-youre-here-youre-home-gerryland-hotel) | Original hotel lobby, stylized wink, taped headset, key; no copying artist likeness or logo |
+| LA / false flame | [Everything's Strange Here, label announcement](https://www.sonymusic.ca/press_release/g-eazy-releases-new-project-everythings-strange-here-today), [Bone Marrow, official audio](https://www.youtube.com/watch?v=uFuq-8Wf9NE) | Contrast club bravado with a malfunctioning display. An audio reference is not a sourced visual or a health clue |
+| NOLA / origins | [The Outsider, official Bandcamp](https://g-eazy.bandcamp.com/album/the-outsider), [Endless Summer roadbook](ENDLESS-SUMMER.html#planner) | Maker credit and working studio |
+| Bay / return | [The Beautiful & Damned, label announcement](https://www.sonymusic.ca/press_release/g-eazy-announces-december-15th-release-date-for-the-beautiful-damned), [Teary Eyed, official video](https://www.youtube.com/watch?v=HCAmAJIdRNI) | Original split screen/two-faced stone, generic classic fastback as future lost or preserved; grief and consequences, no recreation of harmful acts |
+| New York / Mortis | [Daddy's Little Mortis](https://www.daddyslittlemortis.com/) | Invented incomplete family archive; choose to leave unresolved rather than infer |
+| Threshold / exit | [Existing title-track cue](docs/SIGNAL-TITLE-TRACK-HANDOFF.md) | No edit or re-synchronization authorized; preserve approved final beat |
+
+"The Otherside" is a working cue pending verified primary release details.
+The user's thematic phrase about a harmful attachment is not a verified
+track title, lyric, artist intent, or endorsement. Use it only to frame
+the fictional choice to live and leave. Familiar films and characters are
+private craft references, not imported canon, logos or dialogue.
+
+**Optional object reference:** the [1973 Hamilton Pulsar P2](https://www.hamiltonwatch.com/psr)
+informs an on-demand red digital signal display; the [1931 Reverso](https://press.jaeger-lecoultre.com/the-genesis-of-reverso/)
+informs the notion of one object with two sides, with later Duoface variants
+using one movement for two dials. Neither is a modeled, purchased, licensed or
+supported hardware feature. Violet's pocket watch remains separate. Use
+an original device form, no brand imitation, with text/keyboard-equivalent
+interaction if implemented.

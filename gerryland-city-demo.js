@@ -20,6 +20,12 @@ const cases={
   market:{title:'01 · The room tag',message:'The checkout card says room C14. The clerk laid out three keys.',riddle:'Which key belongs to the card?',choices:['C14','C41','B14'],answer:0,hint:'Match both the room letter and number.'},
   museum:{title:'02 · The gold sign',message:'Three fictional sign codes: blue B3, red R2, gold G8. The curator asks for the gold sign.',riddle:'Which code opens the next clue?',choices:['R2','G8','B3'],answer:1,hint:'The gold sign is G8.'},
   lounge:{title:'03 · The scheduled meeting',message:'Your friend and you agreed to meet in the Listening room at 9. Three messages appear.',riddle:'Which matches both the place and time?',choices:['Listening room at 8','Rooftop at 9','Listening room at 9'],answer:2,hint:'Look for the Listening room and 9 together.'}
+ }},
+ 'ghost-machine':{title:'Ghost in the Machine',intro:'The Bellhop is an abandoned concierge alpha. Three stamps help PIXIE tell the record from its reflection and leave the loop.',ending:'The Alpha stays free to repair his mirror. PIXIE closes the repeating clock, leaves the signal behind, and takes her own unfinished story with her. The exit is still free.',overrides:{
+  gate:{label:'Las Vegas · Old hotel',title:'The abandoned alpha',message:'The Bellhop tips his crooked hat. “VIP access? Naturally. I’m just waiting for the doors to remember me.” PIXIE checks the archive rather than promising him a new identity.'},
+  market:{label:'Los Angeles · False flame',title:'01 · The false flame',message:'A glamorous screen replays a familiar silhouette. There is also a signed, dated maintenance card from the fictional hotel. The recording is not permission to follow the signal.',riddle:'What can PIXIE rely on?',choices:['A reflection in a dark screen','An anonymous invitation','The signed maintenance record'],answer:2,hint:'A dated record establishes the machine’s status; a reflection cannot establish intent.',stamp:'Source stamp'},
+  museum:{label:'New Orleans / Bay · Two faces',title:'02 · The monolith and the fastback',message:'A record of a maker’s work survives beside a car’s mirrored image. One face of the stone praises the persona; the other keeps the creator’s actual credit. The shadow feeds on keeping them in a loop.',riddle:'How can the work survive without trapping its makers?',choices:['Erase the original record','Keep the credited record and let the shadow go','Give the shadow ownership of the work'],answer:1,hint:'Preserve the evidence and the creators’ agency without destroying the machine.',stamp:'Credit stamp'},
+  lounge:{label:'New York · Mortis threshold',title:'03 · The unanswered archive',message:'The family archive ends at an unresolved page. In the doorway two clocks offer different futures. PIXIE does not need an answer to another person’s story to continue her own.',riddle:'What is the honest way through?',choices:['Mark the archive unresolved and take the open exit','Invent an ending to the missing record','Stay until the reflection promises a future'],answer:0,hint:'An unanswered question can remain unanswered. The exit belongs to you.',stamp:'Exit stamp'},
  }}
 };
 const defaultCase='lost-pass';
@@ -42,7 +48,7 @@ function reduce(s,event,arg){
    if(!Number.isInteger(arg)||arg<0||arg>=z.choices.length)return s;
    if(arg!==z.answer)return {...s,notice:'Not quite. '+z.hint};
    const completed=[...s.collected,s.zone];
-   return {...s,collected:completed,notice:completed.length===3?'Guest pass restored! All three stamps collected. Save your pass or choose a new route.':z.stamp+' earned. Choose another stop, or take a break.'};
+   return {...s,collected:completed,notice:completed.length===3?('Guest pass restored! '+(s.caseId==='ghost-machine'?'Source, credit and exit stamps collected. The next chapter belongs to you.':'All three stamps collected. Save your pass or choose a new route.')):z.stamp+' earned. Choose another stop, or take a break.'};
  }
  if(event==='challenge'&&!s.paused&&s.zone!=='sanctuary'){
    return {...s,bounty:!s.bounty,notice:s.bounty?'The fictional challenge has been resolved.':'Story bounty active: an NPC is looking for the story artifact. This is narrative state only; no person is being tracked.'};
@@ -61,7 +67,7 @@ function restore(obj){
 function checkpoint(s){return {schema:'loptrlab.synthetic-checkpoint.v1',story:'gerryland-after-hours',version:1,caseId:s.caseId||defaultCase,zone:s.zone,completed:[...s.collected],challenge:s.bounty,paused:s.paused};}
 function companionModeForHash(hash){
  if(hash==='#guest-mode'||hash==='')return 'guest';
- if(/^#(?:original-game|route|route-title|mission|contacts|germ-handoff|options|city-cases|demo-finish)$/.test(hash))return 'game';
+ if(/^#(?:original-game|route|route-title|mission|contacts|germ-handoff|options|city-cases|demo-finish|ghost-in-machine|ghost-roadbook)$/.test(hash))return 'game';
  return null;
 }
 if(typeof module!=='undefined')module.exports={initial,reduce,checkpoint,restore,zones,cases,zoneFor,companionModeForHash};
@@ -79,7 +85,7 @@ const profiles={
  arcade:{engraving:'ARCADE SIGNAL',hint:'Use the directional controls and A to confirm.',prev:'‹',next:'›',select:'A',prevLabel:'Left',nextLabel:'Right',selectLabel:'Confirm'},
  standard:{engraving:'ACCESS TERMINAL',hint:'Plain-language buttons. The full clue route is always available.',prev:'Previous',next:'Next',select:'Select'}
 };
-function fieldItems(){return menu==='answers'&&zoneFor(state,state.zone)?.quest?zoneFor(state,state.zone).choices:stopKeys.map(k=>zones[k].label)}
+function fieldItems(){return menu==='answers'&&zoneFor(state,state.zone)?.quest?zoneFor(state,state.zone).choices:stopKeys.map(k=>zoneFor(state,k).label)}
 function fieldRender(){
  if(!terminalEnabled)return;
  const z=zoneFor(state,state.zone);
@@ -108,7 +114,9 @@ function fieldRender(){
 if(terminalEnabled){
  terminal.hidden=false;
  device.addEventListener('change',fieldRender);
- if($('start-case')&&$('field-case'))$('start-case').addEventListener('click',()=>{if(mode!=='game')return;const next=$('field-case').value;if(!validCase(next))return;closeRoute();lastZone=null;menu='stops';index=0;dispatch('new_case',next);if($('field-selection')?.focus)$('field-selection').focus();});
+ function startCase(next){if(mode!=='game'||!validCase(next))return;closeRoute();lastZone=null;menu='stops';index=0;dispatch('new_case',next);if($('field-selection')?.focus)$('field-selection').focus();}
+ if($('start-case')&&$('field-case'))$('start-case').addEventListener('click',()=>startCase($('field-case').value));
+ if($('start-ghost-case')){$('start-ghost-case').hidden=false;$('start-ghost-case').addEventListener('click',()=>startCase('ghost-machine'));}
  function chooseDirect(n){
    if(mode!=='game'||!['keyboard','slide'].includes(device.value)||n<1||n>fieldItems().length)return;
    index=n-1;
@@ -203,8 +211,11 @@ function render(){
    if($('field-case'))$('field-case').value=caseId;
    if($('original-title'))$('original-title').textContent=cases[caseId].title;
    if($('case-intro'))$('case-intro').textContent=cases[caseId].intro+' Pause whenever you like; Guest Mode retains earned stamps in this tab.';
+   if($('case-ending'))$('case-ending').textContent=cases[caseId].ending||'The next chapter is yours to choose.';
    stops.forEach(stop=>{
      const k=stop.dataset.zone,z=zoneFor(state,k);
+     const name=stop.querySelector('[data-stop-name]');if(name&&z)name.textContent=String(stopKeys.indexOf(k)+1).padStart(2,'0')+' · '+z.label;
+     const intro=stop.querySelector('[data-stop-intro]');if(intro&&k==='gate')intro.textContent=z.message;
      if(!z?.quest)return;
      const prompt=stop.querySelector('.player-clue > p'),question=stop.querySelector('.player-clue > h3');
      if(prompt)prompt.textContent=z.message;if(question)question.textContent=z.riddle;

@@ -25,3 +25,15 @@ For any date-limited feature, verify the actual event source, show the local dat
 
 Read the actual repo guidance and approved references; inspect the affected page, existing components and overlapping PRs. Ask before changing palette, art, character traits, scope or hosting. Make the smallest coherent correction, run `python scripts/check-site-continuity.py` for HTML/CSS/navigation changes, test real links and interaction states, and inspect rendered small/mobile, tablet and desktop layouts at normal/enlarged type. Report the exact results, including any blockers; physical iPad/Safari/VoiceOver acceptance is separate tester work. Preserve GitHub Pages at [mreazy.loptrlab.com](https://mreazy.loptrlab.com/) as production; Vercel is review-only. Avoid unnecessary previews and use an existing exact-commit review build when required. Do not merge or change infrastructure without the owner's explicit approval.
 
+
+### Ghost in the Machine case (31 December 2026)
+The Bellhop's approved black/white/red concept belongs only to GerryLand's game
+mode. Keep the illustration proportional, the full character sheet accessible
+by its image link, and its caption visible. Do not use the sheet title as a new
+site wordmark. Reuse a single stylesheet and matched action groups: the new
+case's primary play button and secondary story link have equal geometry, 48px
+minimum targets, a 1rem gap, and stack at enlarged text. Keep Guest Mode,
+existing cases, saved-pass behavior and free exit intact. Test
+`node scripts/verify-gerryland-player.cjs`, site continuity, and the optional
+`scripts/verify-gerryland-ghost-browser.cjs` with existing Playwright/Chromium.
+No new runtime or package dependency.
