@@ -838,3 +838,12 @@ body:not(.gerry-pitch) .deck-heading .deck-reference h2 { font-size:clamp(1.45re
 .gerry-adventure .gerry-house-spot>a {display:block;min-block-size:48px;}
 .gerry-adventure .gerry-house-spot img {inline-size:100%;block-size:auto;aspect-ratio:3/2;object-fit:contain;}
 .gerry-adventure .gerry-house-spot figcaption {margin-block-start:.65rem;overflow-wrap:anywhere;}
+
+/* Entry choices and safety share one row on tablet/desktop. At narrow widths
+   or enlarged text, auto-fit stacks both independently accessible panels. */
+.gerry-adventure .companion-entry-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));gap:1rem;align-items:stretch;margin-block:1.25rem;}
+.gerry-adventure .companion-entry-grid>.panel {margin:0;min-inline-size:0;display:flex;flex-direction:column;}
+.gerry-adventure .companion-entry-grid h2 {font-size:clamp(1.5rem,2.4vw,1.85rem);line-height:1.25;margin-block:.4rem .8rem;overflow-wrap:anywhere;}
+.gerry-adventure .companion-entry-grid .choices {display:flex;flex-wrap:wrap;gap:.65rem;margin-block:.8rem;}
+.gerry-adventure .companion-entry-grid>.panel a {max-inline-size:100%;white-space:normal;overflow-wrap:anywhere;}
+.gerry-adventure .companion-entry-grid .status {margin-block-start:auto;}

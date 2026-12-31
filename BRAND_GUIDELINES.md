@@ -47,3 +47,9 @@ and proportionate 3:2 imagery with live captions and accessible equivalent
 links. Do not turn them into fake sponsor offers, gameplay controls, overlays,
 or merchandise listings. Guest Mode and the separate Story Lab section stay
 unchanged. Linked ads point to the existing Phuck pitch and roadbook exit.
+
+Entry layout: pair the mode chooser and safety/help panels in one equal-width
+row at tablet/desktop sizes (owner direction after viewing the iPad preview);
+stack in reading order at narrow widths or enlarged text. Both panels use
+matching heading hierarchy, flexible buttons and independent anchors; help
+remains available in both modes and is never subordinated to gameplay.
