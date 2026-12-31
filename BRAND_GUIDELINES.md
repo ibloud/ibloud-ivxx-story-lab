@@ -37,3 +37,13 @@ existing cases, saved-pass behavior and free exit intact. Test
 `node scripts/verify-gerryland-player.cjs`, site continuity, and the optional
 `scripts/verify-gerryland-ghost-browser.cjs` with existing Playwright/Chromium.
 No new runtime or package dependency.
+
+### Bellhop house spots (31 December 2026)
+Owner requested two fictional parody ads in actual spare game-page space, after
+mission status and checkpoint controls: Mayhem-Lite jokes about the Bellhop's
+borrowed confidence, and One More Encore? makes the free exit explicit. Keep
+the original rubber-hose figure, taped headset, black/white/crimson palette,
+and proportionate 3:2 imagery with live captions and accessible equivalent
+links. Do not turn them into fake sponsor offers, gameplay controls, overlays,
+or merchandise listings. Guest Mode and the separate Story Lab section stay
+unchanged. Linked ads point to the existing Phuck pitch and roadbook exit.

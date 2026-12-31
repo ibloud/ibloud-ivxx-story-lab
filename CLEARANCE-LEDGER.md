@@ -69,3 +69,7 @@ Credit and license links remain visible alongside each image. The fictional case
   third-party property. The turnarounds are design candidates, not a rigged
   asset or clearance. The label and artists' external links are voluntary
   editorial references; footage and audio require separate authorization.
+
+### GerryLand original house spots — 31 December 2026
+- `assets/gerryland/mayhem-lite-house-spot.webp`: original AI-assisted illustration parodying Loptr Lab's own Phuck sales-agent image with the approved Bellhop concept. Owner creative direction: Dominique Devereaux / IBLoud IVXX. Editorial house spot in review, not a paid sponsor, real product or artist endorsement.
+- `assets/gerryland/one-more-encore-house-spot.webp`: original AI-assisted Bellhop at the disconnected telephone with daylight and the freely chosen exit. Owner creative direction: Dominique Devereaux / IBLoud IVXX. Editorial house spot in review; no real music, footage, likeness, external brand asset, contact number or purchase offer. Both use WebP delivery copies of the generated original PNGs, no new commercial grant.
