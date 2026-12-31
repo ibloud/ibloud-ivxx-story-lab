@@ -824,3 +824,26 @@ body:not(.gerry-pitch) .deck-heading .deck-reference h2 { font-size:clamp(1.45re
 .nye-pilot [data-nye-stage] h3[id]{scroll-margin-top:1rem}
 .nye-pilot .event-mode .phone-demo{padding:clamp(.8rem,2vw,1.25rem);background:var(--gerry-quiet);min-width:0}
 .nye-pilot .event-mode .demo-readouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));gap:.75rem}
+
+/* Ghost in the Machine: reuse the noir palette, shared grid and action roles.
+   Both routes have matched dimensions without reducing reading text. */
+.gerry-adventure #ghost-in-machine .ghost-feature {margin:0;padding:0;border:0;align-items:start;}
+.gerry-adventure #ghost-in-machine .choices {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,max(10rem,calc(50% - .5rem))),1fr));grid-auto-rows:1fr;gap:1rem;align-items:stretch;margin-block:1rem;}
+.gerry-adventure #ghost-in-machine .choices>:is(button,a) {display:flex;align-items:center;justify-content:center;min-block-size:48px;width:100%;min-width:0;max-width:100%;padding:.7em .8em;margin:0;font:inherit;font-weight:700;line-height:1.4;text-align:center;white-space:normal;overflow-wrap:anywhere;}
+.gerry-adventure #ghost-in-machine .choices button[hidden] {display:none;}
+
+/* Original fictional house spots occupy spare room after controls; no overlay,
+   tracking, paid sponsor or gameplay role. Keep images proportional and captions live. */
+.gerry-adventure .gerry-house-spot {margin-block:1.25rem .25rem;max-inline-size:28rem;inline-size:100%;margin-inline:auto;padding-block-start:1rem;border-block-start:1px solid var(--line);}
+.gerry-adventure .gerry-house-spot>a {display:block;min-block-size:48px;}
+.gerry-adventure .gerry-house-spot img {inline-size:100%;block-size:auto;aspect-ratio:3/2;object-fit:contain;}
+.gerry-adventure .gerry-house-spot figcaption {margin-block-start:.65rem;overflow-wrap:anywhere;}
+
+/* Entry choices and safety share one row on tablet/desktop. At narrow widths
+   or enlarged text, auto-fit stacks both independently accessible panels. */
+.gerry-adventure .companion-entry-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));gap:1rem;align-items:stretch;margin-block:1.25rem;}
+.gerry-adventure .companion-entry-grid>.panel {margin:0;min-inline-size:0;display:flex;flex-direction:column;}
+.gerry-adventure .companion-entry-grid h2 {font-size:clamp(1.5rem,2.4vw,1.85rem);line-height:1.25;margin-block:.4rem .8rem;overflow-wrap:anywhere;}
+.gerry-adventure .companion-entry-grid .choices {display:flex;flex-wrap:wrap;gap:.65rem;margin-block:.8rem;}
+.gerry-adventure .companion-entry-grid>.panel a {max-inline-size:100%;white-space:normal;overflow-wrap:anywhere;}
+.gerry-adventure .companion-entry-grid .status {margin-block-start:auto;}

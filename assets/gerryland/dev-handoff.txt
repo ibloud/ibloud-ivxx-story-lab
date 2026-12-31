@@ -185,3 +185,15 @@ Clarification check: Grad Student = Socialite / 7280; PIXIE = Curator / 7380. 16
 - Original rotary, keypad, communicator, arcade and standard visual control studies: direct numbered stops/replies, letter keys for keyboard replies, screen feedback and virtual stamp counter. Text remains readable, controls large, and ordinary fallback covers the original case without JS. No native device installer exists.
 - Existing field-terminal-demo.png retained as historical screenshot; field-terminal-v5.png is an actual local rendered UI capture (612 × 914, pixel-scaled from 390px browser viewport), original Loptr Lab interface directed by Dominique Devereaux; not device photography or generated imagery. Pitch links to the shared player; no duplicate game.
 - Source reducer/legacy 107 checks preserved; added three-case tests. Actual Chromium: five profiles × eight width/text configurations pass (40); 3 cases × five profiles complete 3/3, wrong-answer feedback, save/restore; direct keyboard + native plain-language alternate path tested. Physical iPad/VoiceOver, a real handset port and genuine hardware emulation remain untested.
+
+## Ghost in the Machine case — December 31, 2026 review
+- Fourth fictional case in existing reducer, id ghost-machine, three stamps:
+  source, credit, exit; no new schema, service, save mechanism, real location,
+  player targets, or required listening. Existing v1 checkpoints without
+  caseId remain the Lost Guest Pass. All five handset styles and the one
+  plain-language clue route use identical state; the ghost case has its own
+  labels and ending. New-case action replaces unsaved state only.
+- Character/episode crosslinks are narrative navigation. The five-city
+  field story is a proposed map, not five production levels. Guest Mode
+  is unchanged; the free exit need not be earned. Do not add a timed,
+  compulsory, or real-person tracking interaction.

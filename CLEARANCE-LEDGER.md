@@ -57,3 +57,19 @@ The following Wikimedia Commons photographs are used exclusively as independent 
 - `assets/gerryland/case-lyric-theater.jpg`: Phillip Pessar, [Lyric Theater Overtown 1913](https://commons.wikimedia.org/wiki/File:Lyric_Theater_Overtown_1913_(8338277959).jpg), [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/).
 
 Credit and license links remain visible alongside each image. The fictional cases are not based on actual incidents at these locations. No venue association or music/video synchronization, distribution or clearance is implied.
+
+### Ghost in the Machine / Bellhop — 31 December 2026
+- Original AI-assisted fictional bellhop concept sheet,
+  `assets/gerryland/bellhop-character-sheet.webp`. Creative direction
+  Dominique Devereaux; OpenAI-assisted illustration; owner approved concept
+  for development, not commercial merchandise or brand endorsement.
+- Visual research: 2022 BEDWIN/G-Eazy hotel apparel editorial and the
+  existing original Phuck comic character; no logo asset, artist likeness,
+  third-party recording or video was imported. All source marks remain
+  third-party property. The turnarounds are design candidates, not a rigged
+  asset or clearance. The label and artists' external links are voluntary
+  editorial references; footage and audio require separate authorization.
+
+### GerryLand original house spots — 31 December 2026
+- `assets/gerryland/mayhem-lite-house-spot.webp`: original AI-assisted illustration parodying Loptr Lab's own Phuck sales-agent image with the approved Bellhop concept. Owner creative direction: Dominique Devereaux / IBLoud IVXX. Editorial house spot in review, not a paid sponsor, real product or artist endorsement.
+- `assets/gerryland/one-more-encore-house-spot.webp`: original AI-assisted Bellhop at the disconnected telephone with daylight and the freely chosen exit. Owner creative direction: Dominique Devereaux / IBLoud IVXX. Editorial house spot in review; no real music, footage, likeness, external brand asset, contact number or purchase offer. Both use WebP delivery copies of the generated original PNGs, no new commercial grant.
