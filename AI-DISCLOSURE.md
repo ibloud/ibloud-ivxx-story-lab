@@ -54,3 +54,6 @@ Dominique Devereaux / IBLoud IVXX directed the fictional inquiry into persona, c
 ### Trailer poster / thumbnail
 
 The film-poster thumbnail is an AI-assisted portrait adaptation of the existing After the Light edit-room concept art (the microphone, loose lead, two empty chairs and practical lamp). Dominique requested colors matching the Story Lab’s ink, jade, deep blue and violet palette and a movie-poster title and credit block. No actor likeness, third-party brand, new soundtrack or new production claim is introduced. The original art remains unchanged; the web poster uses the generated design with a format-only WebP encoding. Title and production credit information are also available as live page text.
+
+### GerryLand Bellhop motion-comic — January 1, 2027
+Dominique directed the original 15-second retro-future hotel intro and approved its inclusion in the review page. OpenAI assisted the original illustration, camera movement, title cards and edit; the soundtrack is a credited historical recording, not synthetic music or an artist replica. Its provenance and exact excerpt are recorded in [CLEARANCE-LEDGER.md](CLEARANCE-LEDGER.md). No creative claim is made to the archival music.

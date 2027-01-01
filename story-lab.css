@@ -583,7 +583,7 @@ body {
 .story-lab-home .lab-discovery-card .lab-secondary {font-size:1.1rem;}
 .story-lab-home .music-feature,.gerry-pitch .brand-reference {display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(1rem,4vw,2.75rem);align-items:center;}
 .story-lab-home .music-feature figure,.gerry-archive-photo,.event-hero-art {margin:0;min-inline-size:0;}
-.story-lab-home .music-feature img,.gerry-archive-photo img,.event-hero-art img {display:block;inline-size:100%;block-size:auto;object-fit:contain;border-radius:var(--md-sys-shape-corner-large);}
+.story-lab-home .music-feature img,.gerry-archive-photo :is(img,video),.event-hero-art img {display:block;inline-size:100%;block-size:auto;object-fit:contain;border-radius:var(--md-sys-shape-corner-large);}
 .story-lab-home .music-feature figcaption,.gerry-archive-photo figcaption,.event-hero-art figcaption {margin-block-start:.55rem;color:var(--muted);font-size:1rem;line-height:1.5;}
 .gerry-pitch .brand-reference {align-items:start;margin-block:1.25rem;}
 .gerry-pitch .brand-reference .gerry-archive-photo {max-inline-size:22rem;}

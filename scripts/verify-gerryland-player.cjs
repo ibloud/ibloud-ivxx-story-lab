@@ -164,7 +164,7 @@ assert.notEqual(cases['silver-signal'].overrides.market.riddle,cases['midnight-l
 console.log('PASS: 4 distinct case answer patterns, wrong/duplicate rejection, case-preserving checkpoint, restart and legacy checkpoint');
 
 // Ghost route is optional; all five handset control profiles use the same case.
-for(const anchor of ['#ghost-in-machine','#ghost-roadbook'])assert.equal(companionModeForHash(anchor),'game');
+for(const anchor of ['#ghost-in-machine','#bellhop-blues','#ghost-roadbook'])assert.equal(companionModeForHash(anchor),'game');
 assert.match(playerHtml,/value="ghost-machine"/);
 assert.match(playerHtml,/bellhop-character-sheet\.webp/);
 assert.match(playerHtml,/id="ghost-roadbook"/);
@@ -190,3 +190,21 @@ for(const profile of ['dial','slide','keyboard','arcade','standard']){
  e['field-case'].value='lost-pass';e['start-case'].click();assert.equal(e['demo-tokens'].textContent,0);assert.equal(e['field-case-title'].textContent,'The Lost Guest Pass');assert.equal(e['case-ending'].textContent,'The next chapter is yours to choose.');
 }
 console.log('PASS: Ghost in the Machine across five virtual controls; free exit, local save/restore, original case return and deep links');
+
+// Optional media stays outside game requirements, starts silent and pauses on safe exit.
+const mediaMarkup=playerHtml.match(/<video id="bellhop-intro-player"[^>]*>/)[0];
+assert.match(mediaMarkup,/\bcontrols\b/);
+assert.match(mediaMarkup,/\bplaysinline\b/);
+assert.match(mediaMarkup,/preload="none"/);
+assert.ok(!/\bautoplay\b/.test(mediaMarkup));
+assert.match(playerHtml,/id="bellhop-intro-alternative"/);
+assert.match(playerHtml,/assets\/gerryland\/bellhop-intro\.mp4/);
+assert.match(playerHtml,/assets\/gerryland\/bellhop-intro-poster\.jpg/);
+const mediaTest=harness('#bellhop-blues');
+assert(!mediaTest.els['original-game'].hidden);
+let pauses=0;mediaTest.els['bellhop-intro-player'].pause=()=>{pauses++;};
+mediaTest.els['mode-guest-control'].click();assert.equal(pauses,1);
+mediaTest.els['mode-game-control'].click();assert.equal(pauses,1);
+mediaTest.els['start-ghost-case'].click();
+mediaTest.els['demo-exit'].click();assert.equal(pauses,2);
+console.log('PASS: Bellhop archive anchor, optional native video controls, no autoplay, text alternative and pause on guest/exit');
