@@ -67,7 +67,7 @@ function restore(obj){
 function checkpoint(s){return {schema:'loptrlab.synthetic-checkpoint.v1',story:'gerryland-after-hours',version:1,caseId:s.caseId||defaultCase,zone:s.zone,completed:[...s.collected],challenge:s.bounty,paused:s.paused};}
 function companionModeForHash(hash){
  if(hash==='#guest-mode'||hash==='')return 'guest';
- if(/^#(?:original-game|route|route-title|mission|contacts|germ-handoff|options|city-cases|demo-finish|ghost-in-machine|ghost-roadbook)$/.test(hash))return 'game';
+ if(/^#(?:original-game|route|route-title|mission|contacts|germ-handoff|options|city-cases|demo-finish|ghost-in-machine|bellhop-blues|ghost-roadbook)$/.test(hash))return 'game';
  return null;
 }
 if(typeof module!=='undefined')module.exports={initial,reduce,checkpoint,restore,zones,cases,zoneFor,companionModeForHash};
@@ -156,7 +156,10 @@ const switchEnabled=!!(guestPane&&gamePane&&modeStatus&&$('mode-guest-control')&
 let mode=switchEnabled?'guest':'game';
 function setMode(next,{focus=false}={}){
  if(!switchEnabled||!['guest','game'].includes(next))return;
- if(next==='guest'&&mode!=='guest')state=reduce(state,'guest_mode');
+ if(next==='guest'){
+   $('bellhop-intro-player')?.pause?.();
+   if(mode!=='guest')state=reduce(state,'guest_mode');
+ }
  if(next==='game'&&mode==='guest'&&state.notice.startsWith('Guest Mode.'))state={...state,notice:state.paused?'Game Mode. Your sanctuary pause is still active.':state.active?'Game Mode resumed. '+state.collected.length+' of 3 stamps retained.':'Open a city stop to begin.'};
  mode=next;
  guestPane.hidden=mode!=='guest';
@@ -252,7 +255,7 @@ function closeRoute(){
  $('demo-finish').open=false;
 }
 $('choose-next-stop').onclick=e=>{e.preventDefault();$('route-title').focus();};
-$('demo-exit').onclick=()=>{closeRoute();dispatch('exit');};
+$('demo-exit').onclick=()=>{$('bellhop-intro-player')?.pause?.();closeRoute();dispatch('exit');};
 $('demo-challenge').onclick=()=>dispatch('challenge');$('demo-resume').onclick=()=>dispatch('resume');
 stops.forEach(stop=>{
  const key=stop.dataset.zone;
